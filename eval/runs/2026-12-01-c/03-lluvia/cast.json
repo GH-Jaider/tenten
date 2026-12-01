@@ -1,0 +1,410 @@
+{
+ "palette": {
+  "B": "#d28d6f",
+  "E": "#090200",
+  "U": "#e9c46a",
+  "D": "#b98a35",
+  "H": "#e8e4da"
+ },
+ "parts": [
+  {
+   "name": "clawd",
+   "at": [36, 40],
+   "scale": 2,
+   "frames": {
+    "body": [
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB",
+     "BB..BB....BB..BB"
+    ]
+   }
+  },
+  {
+   "name": "eyes",
+   "parent": "clawd",
+   "at": [3, 2],
+   "frames": {
+    "open": [
+     "EE........EE",
+     "EE........EE"
+    ],
+    "shut": [
+     "BB........BB",
+     "EE........EE"
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "open",
+     "at": [0, 0]
+    },
+    {
+     "t": 1.2,
+     "at": [1, -1],
+     "ease": "hold"
+    },
+    {
+     "t": 2.08,
+     "at": [0, 0],
+     "ease": "hold"
+    },
+    {
+     "t": 2.8,
+     "frame": "shut"
+    },
+    {
+     "t": 2.96,
+     "frame": "open"
+    }
+   ]
+  },
+  {
+   "name": "arm-left",
+   "parent": "clawd",
+   "at": [-2, 6],
+   "frames": {
+    "nub": [
+     "BB",
+     "BB",
+     "BB",
+     "BB"
+    ]
+   }
+  },
+  {
+   "name": "umbrella",
+   "parent": "clawd",
+   "at": [-2, -13],
+   "frames": {
+    "s0": [
+     "..................H..................",
+     "...............DDUDUDU...............",
+     "...........DUDUUUUDUUUUDUU...........",
+     "........DUUDUUUUUUDUUUUUUDUUU........",
+     ".....DUUUDUUUUUUUUDUUUUUUUUDUUUU.....",
+     "...DUUUDUUUUUUUUUUDUUUUUUUUUUDUUUU...",
+     "..DUUUUDUUUUUUUUUUDUUUUUUUUUUDUUUUU..",
+     ".DUUUUDUUUUUUUUUUUDUUUUUUUUUUUDUUUUU.",
+     "DUUUUDUUUUUUUUUUUUDUUUUUUUUUUUUDUUUUU",
+     "DUUUUDUUUUUUUUUUUUDUUUUUUUUUUUUDUUUUU",
+     "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H.................."
+    ],
+    "s1": [
+     "..................H..................",
+     "...............DDUDUDU...............",
+     "...........DUDUUUUUDUUUDUU...........",
+     "........DUUUDUUUUUUDUUUUUUDUU........",
+     ".....DUUUUDUUUUUUUUDUUUUUUUUDUUU.....",
+     "...DUUUUDUUUUUUUUUUDUUUUUUUUUDUUUU...",
+     "..DUUUUUDUUUUUUUUUUDUUUUUUUUUUDUUUU..",
+     ".DUUUUUDUUUUUUUUUUUDUUUUUUUUUUUDUUUU.",
+     "DUUUUUDUUUUUUUUUUUUDUUUUUUUUUUUUDUUUU",
+     "DUUUUUDUUUUUUUUUUUUDUUUUUUUUUUUUDUUUU",
+     "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H.................."
+    ],
+    "s2": [
+     "..................H..................",
+     "...............DDUDUDU...............",
+     "...........DUUDUUUUDUUUUDU...........",
+     "........DUUUDUUUUUUUDUUUUUDUU........",
+     ".....DUUUUDUUUUUUUUUDUUUUUUUUDUU.....",
+     "...DUUUUUDUUUUUUUUUUDUUUUUUUUUDUUU...",
+     "..DUUUUUUDUUUUUUUUUUUDUUUUUUUUUDUUU..",
+     ".DUUUUUUDUUUUUUUUUUUUDUUUUUUUUUUDUUU.",
+     "DUUUUUUDUUUUUUUUUUUUUDUUUUUUUUUUUDUUU",
+     "DUUUUUUDUUUUUUUUUUUUUDUUUUUUUUUUUDUUU",
+     "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H.................."
+    ],
+    "s3": [
+     "..................H..................",
+     "...............DDUUDUD...............",
+     "...........DUUDUUUUUDUUUDU...........",
+     "........DUUUUDUUUUUUDUUUUUUDU........",
+     ".....DUUUUUDUUUUUUUUUDUUUUUUUDUU.....",
+     "...DUUUUUUDUUUUUUUUUUUDUUUUUUUUDUU...",
+     "..DUUUUUUUDUUUUUUUUUUUDUUUUUUUUUDUU..",
+     ".DUUUUUUUDUUUUUUUUUUUUDUUUUUUUUUDUUU.",
+     "DUUUUUUUUDUUUUUUUUUUUUDUUUUUUUUUUDUUU",
+     "DUUUUUUUUDUUUUUUUUUUUUDUUUUUUUUUUDUUU",
+     "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H.................."
+    ],
+    "s4": [
+     "..................H..................",
+     "...............DUDUDUD...............",
+     "...........DUUUDUUUUDUUUDU...........",
+     "........DUUUUDUUUUUUUDUUUUUDU........",
+     ".....UDUUUUUDUUUUUUUUUDUUUUUUUDU.....",
+     "...UDUUUUUUDUUUUUUUUUUUDUUUUUUUDUU...",
+     "..UDUUUUUUUDUUUUUUUUUUUDUUUUUUUUDUU..",
+     ".UDUUUUUUUDUUUUUUUUUUUUDUUUUUUUUUDUU.",
+     "UDUUUUUUUUDUUUUUUUUUUUUUDUUUUUUUUUDUU",
+     "UDUUUUUUUUDUUUUUUUUUUUUUDUUUUUUUUUDUU",
+     "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H.................."
+    ],
+    "s5": [
+     "..................H..................",
+     "...............DUDUDUD...............",
+     "...........UDUUDUUUUUDUUDU...........",
+     "........UDUUUUDUUUUUUUDUUUUDU........",
+     ".....UDUUUUUUDUUUUUUUUUDUUUUUUDU.....",
+     "...UDUUUUUUUDUUUUUUUUUUUDUUUUUUUDU...",
+     "..UDUUUUUUUUDUUUUUUUUUUUDUUUUUUUUDU..",
+     ".UDUUUUUUUUDUUUUUUUUUUUUUDUUUUUUUUDU.",
+     "UDUUUUUUUUUDUUUUUUUUUUUUUDUUUUUUUUUDU",
+     "UDUUUUUUUUUDUUUUUUUUUUUUUDUUUUUUUUUDU",
+     "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H.................."
+    ],
+    "s6": [
+     "..................H..................",
+     "...............DUDUDUD...............",
+     "...........UDUUUDUUUUDUUUD...........",
+     "........UDUUUUUDUUUUUUUDUUUUD........",
+     ".....UDUUUUUUUDUUUUUUUUUDUUUUUDU.....",
+     "...UUDUUUUUUUDUUUUUUUUUUUDUUUUUUDU...",
+     "..UUDUUUUUUUUDUUUUUUUUUUUDUUUUUUUDU..",
+     ".UUDUUUUUUUUUDUUUUUUUUUUUUDUUUUUUUDU.",
+     "UUDUUUUUUUUUDUUUUUUUUUUUUUDUUUUUUUUDU",
+     "UUDUUUUUUUUUDUUUUUUUUUUUUUDUUUUUUUUDU",
+     "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H.................."
+    ],
+    "s7": [
+     "..................H..................",
+     "...............DUDUUDD...............",
+     "...........UDUUUDUUUUUDUUD...........",
+     "........UDUUUUUUDUUUUUUDUUUUD........",
+     ".....UUDUUUUUUUDUUUUUUUUUDUUUUUD.....",
+     "...UUDUUUUUUUUDUUUUUUUUUUUDUUUUUUD...",
+     "..UUDUUUUUUUUUDUUUUUUUUUUUDUUUUUUUD..",
+     ".UUUDUUUUUUUUUDUUUUUUUUUUUUDUUUUUUUD.",
+     "UUUDUUUUUUUUUUDUUUUUUUUUUUUDUUUUUUUUD",
+     "UUUDUUUUUUUUUUDUUUUUUUUUUUUDUUUUUUUUD",
+     "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H.................."
+    ],
+    "s8": [
+     "..................H..................",
+     "...............UDUDUDD...............",
+     "...........UDUUUUDUUUUDUUD...........",
+     "........UUDUUUUUDUUUUUUUDUUUD........",
+     ".....UUDUUUUUUUUDUUUUUUUUUDUUUUD.....",
+     "...UUUDUUUUUUUUUDUUUUUUUUUUDUUUUUD...",
+     "..UUUDUUUUUUUUUDUUUUUUUUUUUDUUUUUUD..",
+     ".UUUDUUUUUUUUUUDUUUUUUUUUUUUDUUUUUUD.",
+     "UUUDUUUUUUUUUUUDUUUUUUUUUUUUUDUUUUUUD",
+     "UUUDUUUUUUUUUUUDUUUUUUUUUUUUUDUUUUUUD",
+     "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H.................."
+    ],
+    "s9": [
+     "..................H..................",
+     "...............UDUDUDD...............",
+     "...........UUDUUUDUUUUUDUD...........",
+     "........UUDUUUUUUDUUUUUUDUUUD........",
+     ".....UUUDUUUUUUUUDUUUUUUUUDUUUUD.....",
+     "...UUUUDUUUUUUUUUDUUUUUUUUUUDUUUUD...",
+     "..UUUUDUUUUUUUUUUDUUUUUUUUUUDUUUUUD..",
+     ".UUUUDUUUUUUUUUUUDUUUUUUUUUUUDUUUUUD.",
+     "UUUUDUUUUUUUUUUUUDUUUUUUUUUUUUDUUUUUD",
+     "UUUUDUUUUUUUUUUUUDUUUUUUUUUUUUDUUUUUD",
+     "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H..................",
+     "..................H.................."
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "s0"
+    },
+    {
+     "t": 0.08,
+     "frame": "s1"
+    },
+    {
+     "t": 0.16,
+     "frame": "s2"
+    },
+    {
+     "t": 0.24,
+     "frame": "s3"
+    },
+    {
+     "t": 0.32,
+     "frame": "s4"
+    },
+    {
+     "t": 0.4,
+     "frame": "s5"
+    },
+    {
+     "t": 0.48,
+     "frame": "s6"
+    },
+    {
+     "t": 0.56,
+     "frame": "s7"
+    },
+    {
+     "t": 0.64,
+     "frame": "s8"
+    },
+    {
+     "t": 0.72,
+     "frame": "s9"
+    }
+   ],
+   "repeat": 5
+  },
+  {
+   "name": "arm-right",
+   "parent": "clawd",
+   "at": [16, 6],
+   "frames": {
+    "nub": [
+     "BB",
+     "BB",
+     "BB",
+     "BB"
+    ]
+   }
+  }
+ ]
+}

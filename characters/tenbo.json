@@ -1,0 +1,103 @@
+{
+ "palette": {
+  "T": "#d6c6a2",
+  "E": "#262019"
+ },
+ "parts": [
+  {
+   "name": "tenbo",
+   "at": [0, 0],
+   "frames": {
+    "idle": [
+     "......TTT..",
+     "......ETE..",
+     "......TTT..",
+     "......TTT..",
+     "......TTT..",
+     "......TTT..",
+     "T.....TTT..",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     "..TT...TT..",
+     "..TT...TT.."
+    ],
+    "parpadeo": [
+     "......TTT..",
+     "......TTT..",
+     "......TTT..",
+     "......TTT..",
+     "......TTT..",
+     "......TTT..",
+     "T.....TTT..",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     "..TT...TT..",
+     "..TT...TT.."
+    ],
+    "escaneo-medio": [
+     "......TTT..",
+     "......TTT..",
+     "......TTT..",
+     "......ETE..",
+     "......TTT..",
+     "......TTT..",
+     "T.....TTT..",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     "..TT...TT..",
+     "..TT...TT.."
+    ],
+    "escaneo-bajo": [
+     "......TTT..",
+     "......TTT..",
+     "......TTT..",
+     "......TTT..",
+     "......TTT..",
+     "......ETE..",
+     "T.....TTT..",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     "..TT...TT..",
+     "..TT...TT.."
+    ],
+    "esquiva": [
+     ".....TTT...",
+     ".....TTT...",
+     ".....TTT...",
+     ".....TTT...",
+     ".....TTT...",
+     ".....TTT...",
+     "T....TTT...",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     "..TT...TT..",
+     "..TT...TT.."
+    ],
+    "asoma": [
+     ".......TTT.",
+     ".......ETE.",
+     ".......TTT.",
+     ".......TTT.",
+     ".......TTT.",
+     ".......TTT.",
+     "T......TTT.",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     ".TTTTTTTT..",
+     "..TT...TT..",
+     "..TT...TT.."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "idle" },
+    { "t": 2.4, "frame": "parpadeo" },
+    { "t": 2.56, "frame": "idle" }
+   ]
+  }
+ ]
+}

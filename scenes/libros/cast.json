@@ -1,0 +1,187 @@
+{
+ "palette": {
+  "A": "#d28c6f",
+  "B": "#622e40",
+  "C": "#000000",
+  "D": "#447868",
+  "E": "#7fa598",
+  "F": "#e5ded3",
+  "G": "#be7f64",
+  "H": "#ac627c",
+  "I": "#c07b98",
+  "J": "#504c8c",
+  "K": "#8b403d",
+  "L": "#c09755",
+  "M": "#e8ba71",
+  "N": "#729cd1",
+  "O": "#527daf",
+  "P": "#966f36",
+  "Q": "#6f4c23"
+ },
+ "parts": [
+  {
+   "name": "books-left",
+   "at": [10, 13],
+   "frames": {
+    "pile": [
+     "..DEDDEEEE",
+     "..DEDDEFF.",
+     "..DEDDEEEE",
+     ".HHHHIIII.",
+     ".HHHHIFF..",
+     ".HHHHIIII.",
+     "LFLFLMMMM.",
+     "LFLFLMFF..",
+     "LFLFLMMMM.",
+     "JOJOJOOOOO",
+     "JOJOJOFFF.",
+     "JOJOJOOOOO"
+    ]
+   }
+  },
+  {
+   "name": "books-right",
+   "at": [43, 16],
+   "frames": {
+    "pile": [
+     ".AGGGKKEK..",
+     "..FFAKKEK..",
+     ".GGGGKKEK..",
+     "..NNNNOOOO.",
+     "...FFNOOOO.",
+     "..NNNNOOOO.",
+     "PPPPQFQFQ..",
+     ".FFPQFQFQ..",
+     "PPPPQFQFQ.."
+    ]
+   }
+  },
+  {
+   "name": "clawd",
+   "at": [21, 9],
+   "frames": {
+    "body": [
+     "..AAAAAAAAAAAAAAAA",
+     "..AAAAAAAAAAAAAAAA",
+     "..AAAAAAAAAAAAAAAA",
+     "..AAAAAAAAAAAAAAAA",
+     "..AAAAAAAAAAAAAAAA",
+     "..AAAAAAAAAAAAAAAA",
+     "AAAAGAAAAAAAAAAAAA",
+     "AAAAGAAAAAAAAAAAAA",
+     "AAAAGAAAAAAAAAAAAA",
+     "AAAAGAAAAAAAAAAAAA",
+     "..GGGAAAAAAAAAAAAA",
+     "..AAAAAAAAAAAAAAAA",
+     "..AA..AA....AA..AA",
+     "..AA..AA....AA..AA",
+     "..AA..AA....AA..AA",
+     "..AA..AA....AA..AA"
+    ]
+   }
+  },
+  {
+   "name": "eyes",
+   "parent": "clawd",
+   "at": [5, 3],
+   "frames": {
+    "open": [
+     "CC........CC",
+     "CC........CC"
+    ],
+    "shut": [
+     "AA........AA",
+     "CC........CC"
+    ]
+   },
+   "keys": [
+    { "t": 0.0, "frame": "open" },
+    { "t": 0.08, "at": [ 0, 0 ] },
+    { "t": 1.36, "at": [ 1, 0 ] },
+    { "t": 1.52, "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 1.8, "frame": "shut" },
+    { "t": 1.95, "frame": "open" },
+    { "t": 2.88, "at": [ 1, 0 ] },
+    { "t": 3.04, "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 4.35, "frame": "shut" },
+    { "t": 4.4, "at": [ 1, 0 ] },
+    { "t": 4.5, "frame": "open" },
+    { "t": 4.56, "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 4.68, "frame": "shut" },
+    { "t": 4.83, "frame": "open" }
+   ]
+  },
+  {
+   "name": "glasses",
+   "parent": "clawd",
+   "at": [1, 0],
+   "frames": {
+    "on": [
+     "..BBBB......BBBB..",
+     ".B....B....B....B.",
+     "BB....BBBBBB....BB",
+     "BB....B....B....BB",
+     ".B....B....B....B.",
+     "..BBBB......BBBB.."
+    ]
+   },
+   "keys": [
+    { "t": 0.0, "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 3.0, "at": [ 0, 1 ], "ease": "hold" },
+    { "t": 5.28, "at": [ 0, -1 ], "ease": "hold" },
+    { "t": 5.52, "at": [ 0, 0 ], "ease": "hold" }
+   ]
+  },
+  {
+   "name": "book",
+   "parent": "clawd",
+   "at": [16, 7],
+   "frames": {
+    "held": [
+     "..AFJA",
+     "FFFFJA",
+     "FFFFJA",
+     "JJJJJA",
+     "JJJJJ.",
+     "JJJJJ.",
+     "JJJJJ."
+    ]
+   },
+   "keys": [
+    { "t": 0, "at": [ 0, 0 ] },
+    { "t": 1.36, "at": [ 0, 0 ] },
+    { "t": 1.52, "at": [ 0, -1 ] },
+    { "t": 2.8, "at": [ 0, -1 ] },
+    { "t": 3.04, "at": [ 0, 0 ] },
+    { "t": 4.4, "at": [ 0, 0 ] },
+    { "t": 4.56, "at": [ 0, -1 ] },
+    { "t": 5.6, "at": [ 0, -1 ] },
+    { "t": 5.84, "at": [ 0, 0 ] }
+   ]
+  },
+  {
+   "name": "page",
+   "parent": "book",
+   "at": [0, 0],
+   "frames": {
+    "flat": [
+     "....",
+     "...."
+    ],
+    "up": [
+     ".FF.",
+     "...."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "flat" },
+    { "t": 1.44, "frame": "up" },
+    { "t": 1.6, "frame": "flat" },
+    { "t": 2.96, "frame": "up" },
+    { "t": 3.12, "frame": "flat" },
+    { "t": 4.48, "frame": "up" },
+    { "t": 4.64, "frame": "flat" }
+   ]
+  }
+ ]
+}

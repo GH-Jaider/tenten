@@ -1,0 +1,24 @@
+{
+  "name": "tenten",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "tenten": "node src/node/cli.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "imports": {
+    "#tenten": "./src/core/index.ts"
+  },
+  "bin": {
+    "tenten": "bin/tenten.js"
+  }
+}

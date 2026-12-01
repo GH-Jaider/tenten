@@ -1,0 +1,1722 @@
+{
+ "palette": {
+  "B": "#d08a6b",
+  "H": "#bd7b60",
+  "E": "#141414",
+  "O": "#e8845c",
+  "P": "#c9708f",
+  "U": "#7aa7dc"
+ },
+ "parts": [
+  {
+   "name": "clawd",
+   "at": [72, 88],
+   "scale": 4,
+   "frames": {
+    "open": [
+     "HHHHHHHHHHHHHHHH",
+     "HHHHHHHHHHHHHHHH",
+     "HHHHHHHHHHHHHHHH",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBEEBBBBBBEEBBB",
+     "BBBEEBBBBBBEEBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "HH..HH....HH..HH",
+     "BB..BB....BB..BB"
+    ],
+    "squint": [
+     "HHHHHHHHHHHHHHHH",
+     "HHHHHHHHHHHHHHHH",
+     "HHHHHHHHHHHHHHHH",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBEEBBBBBBEEBBB",
+     "BBEBBEBBBBEBBEBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "HH..HH....HH..HH",
+     "BB..BB....BB..BB"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "open", "at": [ 0, 0 ], "turn": 0 },
+    { "t": 1, "at": [ 0, 0 ] },
+    { "t": 1.2, "frame": "squint", "at": [ 0, 4 ], "ease": "inout" },
+    { "t": 1.32, "at": [ 0, 4 ] },
+    { "t": 1.36, "at": [ 0, 0 ], "ease": "hold", "turn": 0 },
+    { "t": 1.4, "at": [ 0, -9 ], "ease": "hold" },
+    { "t": 1.44, "at": [ 0, -17 ], "ease": "hold" },
+    { "t": 1.48, "at": [ 0, -24 ], "ease": "hold" },
+    { "t": 1.52, "at": [ 2, -32 ], "ease": "hold", "turn": 1 },
+    { "t": 1.56, "at": [ 2, -37 ], "ease": "hold" },
+    { "t": 1.6, "at": [ 2, -41 ], "ease": "hold" },
+    { "t": 1.64, "at": [ 2, -44 ], "ease": "hold" },
+    { "t": 1.68, "at": [ 0, -43 ], "ease": "hold", "turn": 2 },
+    { "t": 1.72, "at": [ 0, -44 ], "ease": "hold" },
+    { "t": 1.76, "at": [ 0, -43 ], "ease": "hold" },
+    { "t": 1.8, "at": [ 2, -44 ], "ease": "hold", "turn": 3 },
+    { "t": 1.84, "at": [ 2, -41 ], "ease": "hold" },
+    { "t": 1.88, "at": [ 2, -37 ], "ease": "hold" },
+    { "t": 1.92, "at": [ 2, -32 ], "ease": "hold" },
+    { "t": 1.96, "at": [ 0, -24 ], "ease": "hold", "turn": 0 },
+    { "t": 2, "at": [ 0, -17 ], "ease": "hold" },
+    { "t": 2.04, "at": [ 0, -9 ], "ease": "hold" },
+    { "t": 2.08, "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 2.16, "at": [ 0, 4 ], "ease": "hold" },
+    { "t": 2.4, "at": [ 0, 0 ], "ease": "inout" },
+    { "t": 3.4, "frame": "open" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 1
+    }
+   ]
+  },
+  {
+   "name": "arm-left",
+   "parent": "clawd",
+   "at": [-4, 7],
+   "frames": {
+    "nub": [
+     "BBBB",
+     "BBBB",
+     "BBBB",
+     "BBBB"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "nub", "at": [ 0, 0 ] },
+    { "t": 1.2, "at": [ 0, 2 ], "ease": "inout" },
+    { "t": 1.4, "frame": "none" },
+    { "t": 2.08, "frame": "nub", "at": [ 0, 2 ], "ease": "hold" },
+    { "t": 2.24, "at": [ 0, -27 ], "ease": "out" },
+    { "t": 2.52, "at": [ 0, -22 ], "ease": "inout" },
+    { "t": 2.8, "at": [ 0, -27 ], "ease": "inout" },
+    { "t": 3.08, "at": [ 0, -22 ], "ease": "inout" },
+    { "t": 3.36, "at": [ 0, -26 ], "ease": "inout" },
+    { "t": 3.76, "at": [ 0, 0 ], "ease": "inout" }
+   ]
+  },
+  {
+   "name": "arm-right",
+   "parent": "clawd",
+   "at": [16, 7],
+   "frames": {
+    "nub": [
+     "BBBB",
+     "BBBB",
+     "BBBB",
+     "BBBB"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "nub", "at": [ 0, 0 ] },
+    { "t": 1.2, "at": [ 0, 2 ], "ease": "inout" },
+    { "t": 1.4, "frame": "none" },
+    { "t": 2.08, "frame": "nub", "at": [ 0, 2 ], "ease": "hold" },
+    { "t": 2.24, "at": [ 0, -27 ], "ease": "out" },
+    { "t": 2.64, "at": [ 0, -22 ], "ease": "inout" },
+    { "t": 2.92, "at": [ 0, -27 ], "ease": "inout" },
+    { "t": 3.2, "at": [ 0, -22 ], "ease": "inout" },
+    { "t": 3.36, "at": [ 0, -26 ], "ease": "inout" },
+    { "t": 3.76, "at": [ 0, 0 ], "ease": "inout" }
+   ]
+  },
+  {
+   "name": "confetti-1",
+   "at": [64, 86],
+   "scale": 4,
+   "z": -1,
+   "delay": 2.24,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.48, "at": [ 5, -42 ], "ease": "out" },
+    { "t": 1.12, "frame": "wide" },
+    { "t": 1.72, "at": [ 14, 82 ], "ease": "in" },
+    { "t": 1.76, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.4
+    }
+   ]
+  },
+  {
+   "name": "confetti-2",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.44, "at": [ -12, -79 ], "ease": "out" },
+    { "t": 0.96, "frame": "dot" },
+    { "t": 1.48, "at": [ -36, 82 ], "ease": "in" },
+    { "t": 1.52, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.87
+    }
+   ]
+  },
+  {
+   "name": "confetti-3",
+   "at": [64, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.24,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.56, "at": [ -32, -87 ], "ease": "out" },
+    { "t": 1.28, "frame": "tall" },
+    { "t": 2.04, "at": [ -83, 82 ], "ease": "in" },
+    { "t": 2.08, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.04
+    }
+   ]
+  },
+  {
+   "name": "confetti-4",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.52, "at": [ 16, -77 ], "ease": "out" },
+    { "t": 1.2, "frame": "wide" },
+    { "t": 1.88, "at": [ 44, 82 ], "ease": "in" },
+    { "t": 1.92, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.72
+    }
+   ]
+  },
+  {
+   "name": "confetti-5",
+   "at": [64, 86],
+   "scale": 4,
+   "z": -1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.44, "at": [ 7, -72 ], "ease": "out" },
+    { "t": 1.16, "frame": "dot" },
+    { "t": 1.88, "at": [ 21, 82 ], "ease": "in" },
+    { "t": 1.92, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.34
+    }
+   ]
+  },
+  {
+   "name": "confetti-6",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.6, "at": [ 5, -57 ], "ease": "out" },
+    { "t": 1.36, "frame": "tall" },
+    { "t": 2.08, "at": [ 13, 82 ], "ease": "in" },
+    { "t": 2.12, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.77
+    }
+   ]
+  },
+  {
+   "name": "confetti-7",
+   "at": [64, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.4, "at": [ -14, -77 ], "ease": "out" },
+    { "t": 1.04, "frame": "wide" },
+    { "t": 1.68, "at": [ -43, 82 ], "ease": "in" },
+    { "t": 1.72, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.55
+    }
+   ]
+  },
+  {
+   "name": "confetti-8",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.64, "at": [ -16, -43 ], "ease": "out" },
+    { "t": 1.48, "frame": "dot" },
+    { "t": 2.32, "at": [ -38, 82 ], "ease": "in" },
+    { "t": 2.36, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.25
+    }
+   ]
+  },
+  {
+   "name": "confetti-9",
+   "at": [64, 86],
+   "scale": 4,
+   "z": -1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.36, "at": [ -22, -58 ], "ease": "out" },
+    { "t": 1.16, "frame": "tall" },
+    { "t": 1.96, "at": [ -73, 82 ], "ease": "in" },
+    { "t": 2, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.14
+    }
+   ]
+  },
+  {
+   "name": "confetti-10",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.24,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.52, "at": [ 28, -36 ], "ease": "out" },
+    { "t": 1.24, "frame": "wide" },
+    { "t": 1.96, "at": [ 75, 82 ], "ease": "in" },
+    { "t": 2, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.22
+    }
+   ]
+  },
+  {
+   "name": "confetti-11",
+   "at": [64, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.32,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.44, "at": [ -32, -75 ], "ease": "out" },
+    { "t": 0.92, "frame": "dot" },
+    { "t": 1.36, "at": [ -96, 82 ], "ease": "in" },
+    { "t": 1.4, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.72
+    }
+   ]
+  },
+  {
+   "name": "confetti-12",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.64, "at": [ -6, -49 ], "ease": "out" },
+    { "t": 1.16, "frame": "tall" },
+    { "t": 1.68, "at": [ -14, 82 ], "ease": "in" },
+    { "t": 1.72, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.63
+    }
+   ]
+  },
+  {
+   "name": "confetti-13",
+   "at": [64, 86],
+   "scale": 4,
+   "z": -1,
+   "delay": 2.32,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.4, "at": [ -10, -40 ], "ease": "out" },
+    { "t": 1.24, "frame": "wide" },
+    { "t": 2.12, "at": [ -31, 82 ], "ease": "in" },
+    { "t": 2.16, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.38
+    }
+   ]
+  },
+  {
+   "name": "confetti-14",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.24,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.48, "at": [ 30, -51 ], "ease": "out" },
+    { "t": 1.36, "frame": "dot" },
+    { "t": 2.24, "at": [ 84, 82 ], "ease": "in" },
+    { "t": 2.28, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.48
+    }
+   ]
+  },
+  {
+   "name": "confetti-15",
+   "at": [64, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.56, "at": [ -18, -53 ], "ease": "out" },
+    { "t": 1.08, "frame": "tall" },
+    { "t": 1.64, "at": [ -46, 82 ], "ease": "in" },
+    { "t": 1.68, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 1
+    }
+   ]
+  },
+  {
+   "name": "confetti-16",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.24,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.56, "at": [ 18, -37 ], "ease": "out" },
+    { "t": 1.24, "frame": "wide" },
+    { "t": 1.88, "at": [ 47, 82 ], "ease": "in" },
+    { "t": 1.92, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.64
+    }
+   ]
+  },
+  {
+   "name": "confetti-17",
+   "at": [64, 86],
+   "scale": 4,
+   "z": -1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.4, "at": [ 7, -34 ], "ease": "out" },
+    { "t": 1.08, "frame": "dot" },
+    { "t": 1.72, "at": [ 23, 82 ], "ease": "in" },
+    { "t": 1.76, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.24
+    }
+   ]
+  },
+  {
+   "name": "confetti-18",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.4, "at": [ 12, -85 ], "ease": "out" },
+    { "t": 1.04, "frame": "tall" },
+    { "t": 1.64, "at": [ 36, 82 ], "ease": "in" },
+    { "t": 1.68, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.65
+    }
+   ]
+  },
+  {
+   "name": "confetti-19",
+   "at": [64, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.48, "at": [ -14, -48 ], "ease": "out" },
+    { "t": 1.08, "frame": "wide" },
+    { "t": 1.68, "at": [ -39, 82 ], "ease": "in" },
+    { "t": 1.72, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.78
+    }
+   ]
+  },
+  {
+   "name": "confetti-20",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.24,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.44, "at": [ 22, -45 ], "ease": "out" },
+    { "t": 1.08, "frame": "dot" },
+    { "t": 1.76, "at": [ 67, 82 ], "ease": "in" },
+    { "t": 1.8, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.39
+    }
+   ]
+  },
+  {
+   "name": "confetti-21",
+   "at": [64, 86],
+   "scale": 4,
+   "z": -1,
+   "delay": 2.32,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.56, "at": [ -6, -60 ], "ease": "out" },
+    { "t": 1.4, "frame": "tall" },
+    { "t": 2.28, "at": [ -16, 82 ], "ease": "in" },
+    { "t": 2.32, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.96
+    }
+   ]
+  },
+  {
+   "name": "confetti-22",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.24,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.52, "at": [ 27, -51 ], "ease": "out" },
+    { "t": 1.2, "frame": "wide" },
+    { "t": 1.88, "at": [ 75, 82 ], "ease": "in" },
+    { "t": 1.92, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.85
+    }
+   ]
+  },
+  {
+   "name": "confetti-23",
+   "at": [64, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.44, "at": [ -8, -52 ], "ease": "out" },
+    { "t": 0.96, "frame": "dot" },
+    { "t": 1.48, "at": [ -25, 82 ], "ease": "in" },
+    { "t": 1.52, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0
+    }
+   ]
+  },
+  {
+   "name": "confetti-24",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.24,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.44, "at": [ 22, -57 ], "ease": "out" },
+    { "t": 0.96, "frame": "tall" },
+    { "t": 1.48, "at": [ 65, 82 ], "ease": "in" },
+    { "t": 1.52, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.62
+    }
+   ]
+  },
+  {
+   "name": "confetti-25",
+   "at": [64, 86],
+   "scale": 4,
+   "z": -1,
+   "delay": 2.32,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.52, "at": [ 9, -89 ], "ease": "out" },
+    { "t": 1.2, "frame": "wide" },
+    { "t": 1.92, "at": [ 25, 82 ], "ease": "in" },
+    { "t": 1.96, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.62
+    }
+   ]
+  },
+  {
+   "name": "confetti-26",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.48, "at": [ 34, -66 ], "ease": "out" },
+    { "t": 1.28, "frame": "dot" },
+    { "t": 2.08, "at": [ 96, 82 ], "ease": "in" },
+    { "t": 2.12, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.22
+    }
+   ]
+  },
+  {
+   "name": "confetti-27",
+   "at": [64, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.4, "at": [ 9, -41 ], "ease": "out" },
+    { "t": 0.88, "frame": "tall" },
+    { "t": 1.32, "at": [ 29, 82 ], "ease": "in" },
+    { "t": 1.36, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.92
+    }
+   ]
+  },
+  {
+   "name": "confetti-28",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.6, "at": [ -10, -85 ], "ease": "out" },
+    { "t": 1.44, "frame": "wide" },
+    { "t": 2.28, "at": [ -25, 82 ], "ease": "in" },
+    { "t": 2.32, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.88
+    }
+   ]
+  },
+  {
+   "name": "confetti-29",
+   "at": [64, 86],
+   "scale": 4,
+   "z": -1,
+   "delay": 2.24,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.36, "at": [ -13, -34 ], "ease": "out" },
+    { "t": 1.04, "frame": "dot" },
+    { "t": 1.72, "at": [ -42, 82 ], "ease": "in" },
+    { "t": 1.76, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.41
+    }
+   ]
+  },
+  {
+   "name": "confetti-30",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.48, "at": [ 11, -92 ], "ease": "out" },
+    { "t": 1.2, "frame": "tall" },
+    { "t": 1.88, "at": [ 29, 82 ], "ease": "in" },
+    { "t": 1.92, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.66
+    }
+   ]
+  },
+  {
+   "name": "confetti-31",
+   "at": [64, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.24,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.36, "at": [ 2, -46 ], "ease": "out" },
+    { "t": 1.16, "frame": "wide" },
+    { "t": 1.96, "at": [ 8, 82 ], "ease": "in" },
+    { "t": 2, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.62
+    }
+   ]
+  },
+  {
+   "name": "confetti-32",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.32,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.6, "at": [ 29, -65 ], "ease": "out" },
+    { "t": 1.2, "frame": "dot" },
+    { "t": 1.76, "at": [ 71, 82 ], "ease": "in" },
+    { "t": 1.8, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.46
+    }
+   ]
+  },
+  {
+   "name": "confetti-33",
+   "at": [64, 86],
+   "scale": 4,
+   "z": -1,
+   "delay": 2.32,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.56, "at": [ -6, -60 ], "ease": "out" },
+    { "t": 1.36, "frame": "tall" },
+    { "t": 2.16, "at": [ -15, 82 ], "ease": "in" },
+    { "t": 2.2, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.07
+    }
+   ]
+  },
+  {
+   "name": "confetti-34",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.6, "at": [ 9, -37 ], "ease": "out" },
+    { "t": 1.12, "frame": "wide" },
+    { "t": 1.6, "at": [ 23, 82 ], "ease": "in" },
+    { "t": 1.64, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.53
+    }
+   ]
+  },
+  {
+   "name": "confetti-35",
+   "at": [64, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.32,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.4, "at": [ -14, -72 ], "ease": "out" },
+    { "t": 1.08, "frame": "dot" },
+    { "t": 1.76, "at": [ -46, 82 ], "ease": "in" },
+    { "t": 1.8, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.86
+    }
+   ]
+  },
+  {
+   "name": "confetti-36",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.44, "at": [ 21, -52 ], "ease": "out" },
+    { "t": 1.04, "frame": "tall" },
+    { "t": 1.64, "at": [ 62, 82 ], "ease": "in" },
+    { "t": 1.68, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.66
+    }
+   ]
+  },
+  {
+   "name": "confetti-37",
+   "at": [64, 86],
+   "scale": 4,
+   "z": -1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.4, "at": [ -22, -52 ], "ease": "out" },
+    { "t": 1.16, "frame": "wide" },
+    { "t": 1.92, "at": [ -70, 82 ], "ease": "in" },
+    { "t": 1.96, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.17
+    }
+   ]
+  },
+  {
+   "name": "confetti-38",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.24,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.6, "at": [ 15, -46 ], "ease": "out" },
+    { "t": 1.48, "frame": "dot" },
+    { "t": 2.4, "at": [ 38, 82 ], "ease": "in" },
+    { "t": 2.44, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.95
+    }
+   ]
+  },
+  {
+   "name": "confetti-39",
+   "at": [64, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.44, "at": [ -31, -79 ], "ease": "out" },
+    { "t": 1.12, "frame": "tall" },
+    { "t": 1.84, "at": [ -93, 82 ], "ease": "in" },
+    { "t": 1.88, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.18
+    }
+   ]
+  },
+  {
+   "name": "confetti-40",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.36, "at": [ 24, -72 ], "ease": "out" },
+    { "t": 1.08, "frame": "wide" },
+    { "t": 1.76, "at": [ 78, 82 ], "ease": "in" },
+    { "t": 1.8, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.68
+    }
+   ]
+  },
+  {
+   "name": "confetti-41",
+   "at": [64, 86],
+   "scale": 4,
+   "z": -1,
+   "delay": 2.32,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.44, "at": [ -10, -41 ], "ease": "out" },
+    { "t": 1.12, "frame": "dot" },
+    { "t": 1.84, "at": [ -31, 82 ], "ease": "in" },
+    { "t": 1.88, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.41
+    }
+   ]
+  },
+  {
+   "name": "confetti-42",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "U.",
+     "U."
+    ],
+    "wide": [
+     "UU",
+     ".."
+    ],
+    "dot": [
+     "U.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "dot", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.6, "at": [ 17, -53 ], "ease": "out" },
+    { "t": 1.48, "frame": "tall" },
+    { "t": 2.32, "at": [ 43, 82 ], "ease": "in" },
+    { "t": 2.36, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 0.5,
+     "phase": 0.16
+    }
+   ]
+  },
+  {
+   "name": "confetti-43",
+   "at": [64, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.28,
+   "frames": {
+    "tall": [
+     "O.",
+     "O."
+    ],
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "dot": [
+     "O.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "tall", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.52, "at": [ -36, -31 ], "ease": "out" },
+    { "t": 1.28, "frame": "wide" },
+    { "t": 2, "at": [ -98, 82 ], "ease": "in" },
+    { "t": 2.04, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 1,
+     "period": 0.8,
+     "phase": 0.44
+    }
+   ]
+  },
+  {
+   "name": "confetti-44",
+   "at": [144, 86],
+   "scale": 4,
+   "z": 1,
+   "delay": 2.2,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ],
+    "dot": [
+     "P.",
+     ".."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "wide", "at": [ 0, 0 ], "ease": "hold" },
+    { "t": 0.4, "at": [ 15, -76 ], "ease": "out" },
+    { "t": 0.92, "frame": "dot" },
+    { "t": 1.4, "at": [ 48, 82 ], "ease": "in" },
+    { "t": 1.44, "frame": "none" }
+   ],
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 2,
+     "period": 1,
+     "phase": 0.44
+    }
+   ]
+  }
+ ]
+}

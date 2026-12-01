@@ -1,0 +1,653 @@
+{
+ "palette": {
+  "B": "#d98a66",
+  "D": "#bf7a5c",
+  "E": "#090200",
+  "O": "#e0875f",
+  "P": "#c0708a",
+  "L": "#7d9fd6"
+ },
+ "parts": [
+  {
+   "name": "clawd",
+   "at": [
+    36,
+    46
+   ],
+   "scale": 2,
+   "repeat": 2,
+   "frames": {
+    "body": [
+     "DDDDDDDDDDDDDDDD",
+     "DDDDDDDDDDDDDDDD",
+     "DDDDDDDDDDDDDDDD",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "DD..DD....DD..DD",
+     "BB..BB....BB..BB"
+    ],
+    "squat": [
+     "................",
+     "DDDDDDDDDDDDDDDD",
+     "DDDDDDDDDDDDDDDD",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "DD..DD....DD..DD",
+     "BB..BB....BB..BB"
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "body",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.24,
+     "frame": "squat",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.4,
+     "frame": "body",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.64,
+     "at": [
+      0,
+      -8
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 0.88,
+     "frame": "squat",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "in"
+    },
+    {
+     "t": 0.96,
+     "frame": "body"
+    },
+    {
+     "t": 1.04,
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.2,
+     "at": [
+      0,
+      -4
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 1.36,
+     "frame": "squat",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "in"
+    },
+    {
+     "t": 1.44,
+     "frame": "body",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "eyes",
+   "parent": "clawd",
+   "at": [
+    4,
+    10
+   ],
+   "scale": 2,
+   "repeat": 2,
+   "frames": {
+    "open": [
+     ".EE......EE.",
+     ".EE......EE."
+    ],
+    "squint": [
+     ".EE......EE.",
+     "E..E....E..E"
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "open",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.24,
+     "at": [
+      0,
+      2
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.4,
+     "frame": "squint",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.88,
+     "at": [
+      0,
+      2
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.96,
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.36,
+     "at": [
+      0,
+      2
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.44,
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.68,
+     "frame": "open"
+    }
+   ]
+  },
+  {
+   "name": "arm-left",
+   "parent": "clawd",
+   "at": [
+    -8,
+    4
+   ],
+   "scale": 2,
+   "repeat": 2,
+   "frames": {
+    "nub": [
+     "....",
+     "....",
+     "....",
+     "....",
+     "..BB",
+     "..BB",
+     "..BB",
+     "..BB"
+    ],
+    "mid": [
+     "....",
+     "....",
+     "....",
+     "....",
+     ".BBB",
+     ".BBB",
+     ".BBB",
+     "..BB"
+    ],
+    "out": [
+     "....",
+     "....",
+     "....",
+     "BB..",
+     "BBBB",
+     "BBBB",
+     "..BB",
+     "...."
+    ],
+    "up1": [
+     "....",
+     "....",
+     "BB..",
+     "BB..",
+     "BBBB",
+     "BBBB",
+     "....",
+     "...."
+    ],
+    "upA": [
+     "....",
+     "BB..",
+     "BB..",
+     "BB..",
+     "BBBB",
+     "BBBB",
+     "....",
+     "...."
+    ],
+    "upB": [
+     "BB..",
+     "BB..",
+     "BB..",
+     "BB..",
+     "BBBB",
+     "BBBB",
+     "....",
+     "...."
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "nub",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.24,
+     "frame": "mid",
+     "at": [
+      0,
+      2
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.4,
+     "frame": "out",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.48,
+     "frame": "up1",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.56,
+     "frame": "upB",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.72,
+     "frame": "upA",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.88,
+     "frame": "upB",
+     "at": [
+      0,
+      2
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.96,
+     "frame": "upA",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.12,
+     "frame": "upB",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.28,
+     "frame": "upA",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.36,
+     "frame": "upB",
+     "at": [
+      0,
+      2
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.44,
+     "frame": "upA",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.52,
+     "frame": "up1",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.6,
+     "frame": "out",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.68,
+     "frame": "mid",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.76,
+     "frame": "nub",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    }
+   ]
+  },
+  {
+   "name": "arm-right",
+   "parent": "clawd",
+   "at": [
+    32,
+    4
+   ],
+   "scale": 2,
+   "repeat": 2,
+   "frames": {
+    "nub": [
+     "....",
+     "....",
+     "....",
+     "....",
+     "BB..",
+     "BB..",
+     "BB..",
+     "BB.."
+    ],
+    "mid": [
+     "....",
+     "....",
+     "....",
+     "....",
+     "BBB.",
+     "BBB.",
+     "BBB.",
+     "BB.."
+    ],
+    "out": [
+     "....",
+     "....",
+     "....",
+     "..BB",
+     "BBBB",
+     "BBBB",
+     "BB..",
+     "...."
+    ],
+    "up1": [
+     "....",
+     "....",
+     "..BB",
+     "..BB",
+     "BBBB",
+     "BBBB",
+     "....",
+     "...."
+    ],
+    "upA": [
+     "....",
+     "..BB",
+     "..BB",
+     "..BB",
+     "BBBB",
+     "BBBB",
+     "....",
+     "...."
+    ],
+    "upB": [
+     "..BB",
+     "..BB",
+     "..BB",
+     "..BB",
+     "BBBB",
+     "BBBB",
+     "....",
+     "...."
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "nub",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.24,
+     "frame": "mid",
+     "at": [
+      0,
+      2
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.4,
+     "frame": "out",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.48,
+     "frame": "up1",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.56,
+     "frame": "upB",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.72,
+     "frame": "upA",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.88,
+     "frame": "upB",
+     "at": [
+      0,
+      2
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 0.96,
+     "frame": "upA",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.12,
+     "frame": "upB",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.28,
+     "frame": "upA",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.36,
+     "frame": "upB",
+     "at": [
+      0,
+      2
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.44,
+     "frame": "upA",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.52,
+     "frame": "up1",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.6,
+     "frame": "out",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.68,
+     "frame": "mid",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.76,
+     "frame": "nub",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,399 @@
+{
+ "palette": {
+  "G": "#6aa05e",
+  "L": "#d9e8b0",
+  "W": "#f2efe4",
+  "E": "#1c1710",
+  "P": "#e08a8a",
+  "Z": "#3a3a3a",
+  "B": "#8fc0d9",
+  "K": "#e8c46a"
+ },
+ "parts": [
+  {
+   "name": "maru",
+   "at": [0, 0],
+   "frames": {
+    "idle": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "respira": [
+     "....................",
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "parpadeo": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "entrecerrada": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "duerme-1": [
+     "....................",
+     "....GG......GG...Z..",
+     "...GGGG....GGGG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "duerme-2": [
+     "..................Z.",
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "mira-lado": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GEWG....GWEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "mira-arriba": [
+     "....GG......GG......",
+     "...GWEG....GEWG.....",
+     "...GWWG....GWWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "reojo": [
+     "....GG......GG......",
+     "...GWEG....GWWG.....",
+     "...GWWG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "guino": [
+     "....GG......GG......",
+     "...GGGG....GWWG.....",
+     "...GGGG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "senala": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GWEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ],
+    "feliz": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "celebra": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "GG.GGGG....GGGG.GG..",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG..........GGGG.."
+    ],
+    "triste": [
+     "....................",
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "preocupada": [
+     "....GG......GG......",
+     "...GWWG....GWWG.B...",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "sorpresa": [
+     "...GGGG....GGGG.....",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "muerta": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GEEG....GEEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGGP...",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "lengua": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGGPPPZ",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "traga": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGGGGGGGGGGGGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "mastica-izq": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "mastica-der": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "agachada": [
+     "....................",
+     "....................",
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     ".GGGGGGGGGGGGGGGG...",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGG.GG....GG.GGGGG."
+    ],
+    "aire": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGLLLLLLLLLLGG....",
+     "..GGLLLLLLLLLLGG....",
+     "...GGG......GGG.....",
+     "...................."
+    ],
+    "corre-a": [
+     "...GG......GG.......",
+     "..GWWG....GWWG......",
+     "..GWEG....GEWG......",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGLLLLLLLLLLGG....",
+     "..GGLLLLLLLLLLGG....",
+     "...GGG......GGG.....",
+     "...................."
+    ],
+    "corre-b": [
+     "....................",
+     "...GG......GG.......",
+     "..GWWG....GWWG......",
+     "..GWEG....GEWG......",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "arranca": [
+     "....................",
+     "....................",
+     ".....GG......GG.....",
+     "....GWWG....GWWG....",
+     "....GWEG....GEWG....",
+     ".GGGGGGGGGGGGGGGG...",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGG.GG....GG.GGGGG."
+    ],
+    "clavado": [
+     "............GG..GG..",
+     "...........GWWGGWWG.",
+     "...........GWEGGWEG.",
+     "..........GGGGGGGGG.",
+     "........GGGGGGGGGG..",
+     "......GGGGLLLLGG....",
+     "....GGGGLLLLGG......",
+     "..GGGGLLGGG.........",
+     "...GGGGG............"
+    ],
+    "abraza": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLGGKKGGLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG..........GGGG.."
+    ],
+    "cargando-1": [
+     "....GG......GG......",
+     "...GEWG....GEWG.....",
+     "...GWWG....GWWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "cargando-2": [
+     "....GG......GG......",
+     "...GWEG....GWEG.....",
+     "...GWWG....GWWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "cargando-3": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GWEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "cargando-4": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GEWG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "espera-tap": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ],
+    "croa": [
+     "....GG......GG...K..",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     ".GGGGGGGGGGGGGGGG...",
+     ".GGGGGGGGGGGGGGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "idle" },
+    { "t": 2.4, "frame": "parpadeo" },
+    { "t": 2.56, "frame": "idle" }
+   ]
+  }
+ ]
+}

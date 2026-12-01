@@ -1,0 +1,184 @@
+{
+ "palette": {
+  "G": "#6aa05e",
+  "L": "#d9e8b0",
+  "W": "#f2efe4",
+  "E": "#1c1710",
+  "P": "#e08a8a",
+  "Z": "#cfcfcf",
+  "B": "#8fc0d9",
+  "K": "#e8c46a"
+ },
+ "parts": [
+  {
+   "name": "maru",
+   "at": [12, 16],
+   "scale": 2,
+   "frames": {
+    "idle": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "respira": [
+     "....................",
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "parpadeo": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "mira-arriba": [
+     "....GG......GG......",
+     "...GWEG....GEWG.....",
+     "...GWWG....GWWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "agachada": [
+     "....................",
+     "....................",
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     ".GGGGGGGGGGGGGGGG...",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGG.GG....GG.GGGGG."
+    ],
+    "lengua": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGGPPPZ",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "traga": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGGGGGGGGGGGGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "mastica-izq": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "mastica-der": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "feliz": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "idle" },
+    { "t": 0.64, "frame": "respira" },
+    { "t": 1.04, "frame": "idle" },
+    { "t": 1.44, "frame": "mira-arriba" },
+    { "t": 2.4, "frame": "agachada" },
+    { "t": 2.56, "frame": "lengua" },
+    { "t": 2.72, "frame": "traga" },
+    { "t": 2.96, "frame": "mastica-izq" },
+    { "t": 3.2, "frame": "mastica-der" },
+    { "t": 3.44, "frame": "mastica-izq" },
+    { "t": 3.68, "frame": "mastica-der" },
+    { "t": 3.92, "frame": "feliz" },
+    { "t": 4.8, "frame": "idle" },
+    { "t": 5.2, "frame": "parpadeo" },
+    { "t": 5.36, "frame": "idle" },
+    { "t": 5.6, "frame": "respira" }
+   ]
+  },
+  {
+   "name": "fly",
+   "at": [50, 24],
+   "frames": {
+    "buzz": [
+     "Z.",
+     ".Z"
+    ],
+    "zzub": [
+     ".Z",
+     "Z."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none", "at": [ 40, -18 ], "ease": "hold" },
+    { "t": 1.2, "frame": "buzz" },
+    { "t": 1.28, "frame": "zzub" },
+    { "t": 1.36, "frame": "buzz" },
+    { "t": 1.44, "frame": "zzub" },
+    { "t": 1.52, "frame": "buzz" },
+    { "t": 1.6, "frame": "zzub", "at": [ 10, -10 ], "ease": "out" },
+    { "t": 1.68, "frame": "buzz" },
+    { "t": 1.76, "frame": "zzub" },
+    { "t": 1.84, "frame": "buzz" },
+    { "t": 1.92, "frame": "zzub" },
+    { "t": 2, "frame": "buzz", "at": [ -8, -6 ], "ease": "inout" },
+    { "t": 2.08, "frame": "zzub" },
+    { "t": 2.16, "frame": "buzz" },
+    { "t": 2.24, "frame": "zzub" },
+    { "t": 2.32, "frame": "buzz" },
+    { "t": 2.4, "frame": "zzub", "at": [ 2, -4 ], "ease": "inout" },
+    { "t": 2.56, "frame": "buzz", "at": [ 0, 0 ] },
+    { "t": 2.64, "frame": "none" }
+   ]
+  }
+ ]
+}

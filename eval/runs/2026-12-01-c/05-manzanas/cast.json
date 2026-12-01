@@ -1,0 +1,148 @@
+{
+ "palette": {
+  "B": "#d28d6f",
+  "E": "#090200",
+  "Y": "#e8b96a",
+  "O": "#c4944a",
+  "D": "#93652b",
+  "R": "#cf6660",
+  "r": "#8a3a36",
+  "S": "#5a4a2a"
+ },
+ "parts": [
+  { "name": "apple-a", "at": [14, 14], "scale": 2, "frames": { "apple": [".S.", "RRr", "RRr"] } },
+  { "name": "apple-b", "at": [34, 26], "scale": 2, "frames": { "apple": [".S.", "RRr", "RRr"] } },
+  { "name": "apple-c", "at": [38, 6], "scale": 2, "frames": { "apple": [".S.", "RRr", "RRr"] } },
+  {
+   "name": "clawd", "at": [66, 46], "scale": 2,
+   "frames": {
+    "body": [
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB",
+     "BB..BB....BB..BB"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "body", "at": [0, 0] },
+    { "t": 3.2, "at": [0, 0] },
+    { "t": 3.36, "at": [0, -2], "ease": "out" },
+    { "t": 3.52, "at": [0, 0], "ease": "in" },
+    { "t": 3.68, "at": [0, -2], "ease": "out" },
+    { "t": 3.84, "at": [0, 0], "ease": "in" }
+   ]
+  },
+  {
+   "name": "eyes", "parent": "clawd", "at": [3, 2],
+   "frames": {
+    "open": ["EE........EE", "EE........EE"],
+    "shut": ["BB........BB", "EE........EE"]
+   },
+   "keys": [
+    { "t": 0, "frame": "open", "at": [0, 0] },
+    { "t": 0.8, "frame": "shut" },
+    { "t": 0.88, "frame": "open" },
+    { "t": 1.36, "at": [0, -1], "ease": "hold" },
+    { "t": 2.24, "at": [0, 0], "ease": "hold" },
+    { "t": 2.56, "at": [-1, 1], "ease": "hold" },
+    { "t": 3.2, "frame": "shut", "at": [0, 0], "ease": "hold" },
+    { "t": 3.92, "frame": "open" },
+    { "t": 4.8, "frame": "shut" },
+    { "t": 4.88, "frame": "open" }
+   ]
+  },
+  {
+   "name": "arm-right", "parent": "clawd", "at": [16, 6],
+   "frames": { "nub": ["BB", "BB", "BB", "BB"] },
+   "keys": [
+    { "t": 0, "at": [0, 0] },
+    { "t": 3.28, "at": [0, -2], "ease": "hold" },
+    { "t": 3.92, "at": [0, 0], "ease": "hold" }
+   ]
+  },
+  {
+   "name": "arm-left", "parent": "clawd", "at": [-3, 5],
+   "frames": { "nub": ["BBB", "BBB"] },
+   "keys": [
+    { "t": 0, "at": [0, 0] },
+    { "t": 2.56, "at": [0, 1], "ease": "hold" },
+    { "t": 2.8, "at": [0, 0], "ease": "hold" },
+    { "t": 5.2, "at": [0, 1], "ease": "hold" },
+    { "t": 5.36, "at": [0, 0], "ease": "hold" }
+   ]
+  },
+  {
+   "name": "basket", "parent": "clawd", "at": [-9, 4],
+   "frames": {
+    "back": [
+     "..YYYYY..",
+     ".Y.....Y.",
+     "Y.......Y",
+     "Y.......Y",
+     "DDDDDDDDD",
+     ".........",
+     ".........",
+     "........."
+    ]
+   },
+   "keys": [
+    { "t": 0, "at": [0, 0] },
+    { "t": 2.56, "at": [0, 1], "ease": "hold" },
+    { "t": 2.8, "at": [0, 0], "ease": "hold" },
+    { "t": 5.2, "at": [0, 1], "ease": "hold" },
+    { "t": 5.36, "at": [0, 0], "ease": "hold" }
+   ]
+  },
+  {
+   "name": "apple", "at": [54, 20], "scale": 2,
+   "frames": {
+    "apple": [".S.", "RRr", "RRr"],
+    "small": [".S.", ".R.", "..."],
+    "bud": [".S.", "...", "..."]
+   },
+   "keys": [
+    { "t": 0, "frame": "apple", "at": [0, 0] },
+    { "t": 1.2, "at": [0, 0] },
+    { "t": 1.28, "at": [1, 0], "ease": "hold" },
+    { "t": 1.36, "at": [-1, 0], "ease": "hold" },
+    { "t": 1.44, "at": [0, 0], "ease": "hold" },
+    { "t": 1.76, "at": [1, 0], "ease": "hold" },
+    { "t": 1.84, "at": [-1, 0], "ease": "hold" },
+    { "t": 1.92, "at": [0, 0], "ease": "hold" },
+    { "t": 2.0, "at": [0, 0] },
+    { "t": 2.56, "frame": "none", "at": [0, 20], "ease": "in" },
+    { "t": 2.64, "at": [0, 0], "ease": "hold" },
+    { "t": 4.4, "frame": "bud" },
+    { "t": 4.8, "frame": "small" },
+    { "t": 5.2, "frame": "apple" }
+   ]
+  },
+  {
+   "name": "caught", "parent": "basket", "at": [3, 3],
+   "frames": { "apple": [".S.", "RRr", "RRr"] },
+   "keys": [
+    { "t": 0, "frame": "none", "at": [0, 0] },
+    { "t": 2.56, "frame": "apple" },
+    { "t": 5.12, "at": [0, 0] },
+    { "t": 5.2, "at": [0, 1], "ease": "hold" },
+    { "t": 5.28, "at": [0, 2], "ease": "hold" },
+    { "t": 5.36, "frame": "none" },
+    { "t": 5.44, "at": [0, 0], "ease": "hold" }
+   ]
+  },
+  {
+   "name": "basket-front", "parent": "basket", "at": [0, 5],
+   "frames": { "weave": ["YOYOYOYOY", "OYOYOYOYO", ".OYOYOYO."] }
+  }
+ ]
+}

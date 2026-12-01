@@ -1,0 +1,220 @@
+{
+ "palette": {
+  "B": "#d28d6f",
+  "E": "#090200",
+  "L": "#c9a04e",
+  "H": "#a67c35",
+  "D": "#7a5a24",
+  "R": "#e0483a",
+  "W": "#f2f2f2",
+  "P": "#e6e6e6",
+  "S": "#8d90c8"
+ },
+ "parts": [
+  {
+   "name": "rig",
+   "at": [84, 60],
+   "frames": { "x": ["."] },
+   "sway": [{ "axis": "y", "amp": 1, "period": 4 }]
+  },
+  {
+   "name": "boat",
+   "parent": "rig",
+   "at": [0, 0],
+   "scale": 2,
+   "z": 2,
+   "rock": { "amp": 1, "period": 4, "phase": 0.25 },
+   "frames": {
+    "hull": [
+     "DL........................LD",
+     "DLLL....................LLLD",
+     ".DLLLLLLLLLLLLLLLLLLLLLLLLD.",
+     ".DHHHHHHHHHHHHHHHHHHHHHHHHD.",
+     "..DLLLLLLLLLLLLLLLLLLLLLLD..",
+     "..DDHHHHHHHHHHHHHHHHHHHHDD..",
+     "....DDDDDDDDDDDDDDDDDDDD...."
+    ]
+   }
+  },
+  {
+   "name": "clawd",
+   "parent": "boat",
+   "at": [6, -11],
+   "frames": {
+    "body": [
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB",
+     "BB..BB....BB..BB"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "body", "at": [0, 0] },
+    { "t": 0.64, "at": [1, 0] },
+    { "t": 0.96, "at": [-1, 0] },
+    { "t": 1.6, "at": [0, 0] },
+    { "t": 5.52, "at": [0, 0] },
+    { "t": 5.68, "at": [-1, 0] },
+    { "t": 6.8, "at": [-1, 0] },
+    { "t": 7.04, "at": [1, 0] },
+    { "t": 7.6, "at": [0, 0] }
+   ]
+  },
+  {
+   "name": "eyes",
+   "parent": "clawd",
+   "at": [2, 2],
+   "frames": {
+    "open": [
+     "..........",
+     "EE......EE",
+     "EE......EE"
+    ],
+    "shut": [
+     "..........",
+     "..........",
+     "EE......EE"
+    ],
+    "wide": [
+     "EE......EE",
+     "EE......EE",
+     "EE......EE"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "open" },
+    { "t": 2.0, "frame": "shut" },
+    { "t": 2.16, "frame": "open" },
+    { "t": 4.4, "frame": "shut" },
+    { "t": 4.56, "frame": "open" },
+    { "t": 5.6, "frame": "wide" },
+    { "t": 7.6, "frame": "open" }
+   ]
+  },
+  {
+   "name": "arm-left",
+   "parent": "clawd",
+   "at": [-2, 5],
+   "z": 1,
+   "anchors": { "hand": [0, 1] },
+   "frames": {
+    "nub": [
+     "BB",
+     "BB",
+     "BB"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "nub", "at": [0, 0] },
+    { "t": 0.64, "at": [0, -2] },
+    { "t": 0.72, "at": [0, -2] },
+    { "t": 0.96, "at": [0, 1] },
+    { "t": 1.6, "at": [0, 0] },
+    { "t": 5.52, "at": [0, 0] },
+    { "t": 5.68, "at": [-1, 1] },
+    { "t": 6.8, "at": [-1, 1] },
+    { "t": 7.04, "at": [0, -2] },
+    { "t": 7.6, "at": [0, 0] }
+   ]
+  },
+  {
+   "name": "arm-right",
+   "parent": "clawd",
+   "at": [16, 6],
+   "frames": {
+    "nub": [
+     "BB",
+     "BB",
+     "BB"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "nub", "at": [0, 0] },
+    { "t": 5.52, "at": [0, 0] },
+    { "t": 5.68, "at": [0, -2] },
+    { "t": 7.2, "at": [0, -2] },
+    { "t": 7.6, "at": [0, 0] }
+   ]
+  },
+  {
+   "name": "float",
+   "at": [32, 63],
+   "z": 3,
+   "anchors": { "top": [1, 0] },
+   "frames": {
+    "air": [
+     "RRRR",
+     "RRRR",
+     "WWWW",
+     "WWWW",
+     "WWWW",
+     ".WW."
+    ],
+    "wet": [
+     "RRRR",
+     "RRRR",
+     "WWWW",
+     "....",
+     "....",
+     "...."
+    ],
+    "dip": [
+     "....",
+     "RRRR",
+     "RRRR",
+     "....",
+     "....",
+     "...."
+    ],
+    "under": [
+     "....",
+     "....",
+     "RRRR",
+     "....",
+     "....",
+     "...."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "air", "at": [43, -33] },
+    { "t": 0.64, "at": [80, -33], "ease": "inout" },
+    { "t": 0.72, "at": [80, -33] },
+    { "t": 0.96, "at": [26, -44], "ease": "out" },
+    { "t": 1.2, "at": [9, -30] },
+    { "t": 1.44, "frame": "under", "at": [0, 0] },
+    { "t": 1.52, "frame": "dip" },
+    { "t": 1.68, "frame": "wet" },
+    { "t": 2.4, "frame": "dip" },
+    { "t": 2.72, "frame": "wet" },
+    { "t": 3.52, "frame": "dip" },
+    { "t": 3.6, "frame": "under" },
+    { "t": 3.68, "frame": "dip" },
+    { "t": 3.76, "frame": "under" },
+    { "t": 3.84, "frame": "wet" },
+    { "t": 4.64, "frame": "dip" },
+    { "t": 4.96, "frame": "wet" },
+    { "t": 5.6, "frame": "under", "at": [0, 0] },
+    { "t": 5.68, "frame": "none" },
+    { "t": 5.92, "at": [-4, 0] },
+    { "t": 6.24, "frame": "under", "at": [3, 0] },
+    { "t": 6.32, "frame": "none" },
+    { "t": 6.56, "at": [-2, 0] },
+    { "t": 6.8, "frame": "air", "at": [0, 0] },
+    { "t": 7.04, "at": [22, -40], "ease": "out" },
+    { "t": 7.28, "at": [48, -38] },
+    { "t": 7.52, "at": [40, -33] },
+    { "t": 7.76, "at": [45, -33] }
+   ]
+  }
+ ]
+}

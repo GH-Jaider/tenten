@@ -1,0 +1,8 @@
+node_modules
+out
+.DS_Store
+
+# evaluation runs: keep sources, results and contact sheets; skip bulky renders
+eval/runs/**/out.gif
+eval/runs/**/look.png
+eval/runs/**/judge/*.png

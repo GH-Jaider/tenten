@@ -1,0 +1,91 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>tenten studio · {{scene}}</title>
+<script type="importmap">{"imports":{"#tenten":"/src/core/index.ts"}}</script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #151515; color: #d6d6d6; font: 12px ui-monospace, Menlo, monospace; overflow: hidden; }
+  body { display: grid; grid-template: 34px 1fr 190px / 240px 1fr 348px; }
+  #top { grid-column: 1 / 4; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-bottom: 1px solid #2c2c2c; }
+  #top b { color: #d28d6f; }
+  #left, #right { background: #1b1b1b; overflow: auto; padding: 8px; }
+  #left { border-right: 1px solid #2c2c2c; }
+  #right { border-left: 1px solid #2c2c2c; }
+  #center { overflow: auto; cursor: default; background: #111 radial-gradient(#2a2a2a 1px, transparent 1.5px) 0 0 / 12px 12px; display: grid; place-items: center; }
+  #stagebox { position: relative; margin: 24px; box-shadow: 0 0 0 1px #3a3a3a; }
+  #stagebox canvas { display: block; image-rendering: pixelated; }
+  #overlay { position: absolute; inset: 0; pointer-events: none; }
+  #bottom { grid-column: 1 / 4; display: grid; grid-template-columns: 1fr 348px; border-top: 1px solid #2c2c2c; background: #1b1b1b; min-height: 0; }
+  #tlwrap { overflow-y: auto; min-height: 0; }
+  #timeline { display: block; cursor: default; }
+  #keyprops { border-left: 1px solid #2c2c2c; padding: 8px; overflow: auto; }
+  h3 { margin: 10px 0 6px; font: inherit; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  h3:first-child { margin-top: 0; }
+  button, input, select, textarea { font: inherit; color: inherit; background: #232223; border: 1px solid #444; padding: 2px 6px; border-radius: 0; }
+  button { cursor: pointer; }
+  button:hover { border-color: #d28d6f; }
+  button.on { background: #d28d6f; color: #151515; border-color: #d28d6f; }
+  input[type=number] { width: 52px; }
+  input[type=text] { width: 130px; }
+  textarea { width: 100%; height: 44px; resize: vertical; }
+  .row { display: flex; align-items: center; gap: 6px; margin: 3px 0; flex-wrap: wrap; }
+  .row > label { color: #888; min-width: 46px; }
+  #left .row { flex-wrap: nowrap; }
+  #left textarea { height: 34px; }
+  .part { padding: 2px 4px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .part:hover { background: #262626; }
+  .part.sel { background: #d28d6f; color: #151515; }
+  .part.code { color: #666; cursor: default; }
+  .dim { color: #777; }
+  #frames { display: flex; gap: 6px; flex-wrap: wrap; }
+  .frame { border: 1px solid #444; padding: 3px; cursor: grab; text-align: center; background: #151515; }
+  .frame.sel { border-color: #d28d6f; }
+  .frame canvas { display: block; image-rendering: pixelated; margin: 0 auto 2px; }
+  #pix { display: block; image-rendering: pixelated; margin: 6px 0; cursor: crosshair; border: 1px solid #3a3a3a; }
+  #palette { display: flex; gap: 4px; flex-wrap: wrap; }
+  .sw { width: 22px; height: 22px; border: 2px solid #1b1b1b; outline: 1px solid #444; cursor: pointer; display: grid; place-items: center; font-size: 10px; }
+  .sw.sel { outline: 2px solid #fff; }
+  #status { margin-left: auto; color: #888; max-width: 55%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #status.err { color: #ff9d7a; }
+  #dirty { color: #d28d6f; }
+</style>
+<body data-scene="{{scene}}">
+<div id="top">
+  <b>tenten studio</b><span class="dim">{{scene}}</span>
+  <button id="play">play</button><span id="clock"></span>
+  <button id="zoomout">−</button><span id="zoomv"></span><button id="zoomin">+</button>
+  <button id="undo" title="cmd+z">undo</button><button id="redo" title="shift+cmd+z">redo</button>
+  <button id="save" title="cmd+s">save</button><span id="dirty"></span>
+  <span id="status"></span>
+</div>
+<div id="left">
+  <h3>parts</h3>
+  <div class="row"><button id="addpart">+ part</button><button id="duppart">dup</button><button id="delpart">del</button><button id="uppart">↑</button><button id="downpart">↓</button></div>
+  <div id="parts"></div>
+  <h3>selected part</h3>
+  <div id="props"></div>
+</div>
+<div id="center"><div id="stagebox"><canvas id="stage"></canvas><canvas id="overlay"></canvas></div></div>
+<div id="right">
+  <h3>drawings</h3>
+  <div id="frames"></div>
+  <div class="row"><button id="addframe">+ new</button><button id="dupframe">dup</button><button id="delframe">del</button><label>name</label><input id="framename" type="text"></div>
+  <h3>pixels</h3>
+  <div class="row" id="tools">
+    <button data-tool="pencil" title="b">pencil</button><button data-tool="eraser" title="e">eraser</button><button data-tool="fill" title="g">fill</button><button data-tool="line" title="l">line</button><button data-tool="picker" title="i">picker</button>
+  </div>
+  <div class="row"><label><input id="onion" type="checkbox"> ghost of the drawing before</label></div>
+  <canvas id="pix"></canvas>
+  <div class="row"><label>size</label><input id="pw" type="number" min="1"><span>×</span><input id="ph" type="number" min="1">
+    <label>shift</label><button data-shift="-1,0">←</button><button data-shift="0,-1">↑</button><button data-shift="0,1">↓</button><button data-shift="1,0">→</button></div>
+  <div class="row"><label>anchor</label><input id="anchorname" type="text" placeholder="hand" style="width:90px"><button data-tool="anchor" id="anchorbtn" title="click a pixel to place it">place</button><button id="anchordel">remove</button></div>
+  <h3>palette</h3>
+  <div id="palette"></div>
+  <input id="colorpick" type="color" style="position:absolute;opacity:0;width:1px;height:1px;border:0;padding:0">
+</div>
+<div id="bottom">
+  <div id="tlwrap"><canvas id="timeline"></canvas></div>
+  <div id="keyprops"></div>
+</div>
+<script type="module" src="/src/studio/main.ts"></script>
+</body>

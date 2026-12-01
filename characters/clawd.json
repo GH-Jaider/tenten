@@ -1,0 +1,76 @@
+{
+ "palette": {
+  "B": "#d28d6f",
+  "E": "#090200"
+ },
+ "parts": [
+  {
+   "name": "clawd",
+   "at": [0, 0],
+   "frames": {
+    "body": [
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB",
+     "BB..BB....BB..BB"
+    ]
+   }
+  },
+  {
+   "name": "eyes",
+   "parent": "clawd",
+   "at": [3, 2],
+   "frames": {
+    "open": [
+     "EE........EE",
+     "EE........EE"
+    ],
+    "shut": [
+     "BB........BB",
+     "EE........EE"
+    ]
+   },
+   "keys": [
+    { "t": 0.0, "frame": "open" },
+    { "t": 2.4, "frame": "shut" },
+    { "t": 2.52, "frame": "open" }
+   ]
+  },
+  {
+   "name": "arm-left",
+   "parent": "clawd",
+   "at": [-2, 6],
+   "frames": {
+    "nub": [
+     "BB",
+     "BB",
+     "BB",
+     "BB"
+    ]
+   }
+  },
+  {
+   "name": "arm-right",
+   "parent": "clawd",
+   "at": [16, 6],
+   "frames": {
+    "nub": [
+     "BB",
+     "BB",
+     "BB",
+     "BB"
+    ]
+   }
+  }
+ ]
+}
