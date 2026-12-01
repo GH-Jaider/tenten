@@ -99,4 +99,4 @@ node src/node/cli.ts trace docs/refs/clawd-libros.png --grid 112,102,11.45,11.5 
 - No hay rotación fina, solo cuartos de vuelta.
 - Los agentes frescos sacan 15–16 de 20 frente a 18 de las escenas de la casa.
 - No está empaquetado para instalar fuera de este repo (`npm link` sirve en tu máquina).
-- Nada está commiteado.
+- El repo está en GitHub como privado (GH-Jaider/tenten).
