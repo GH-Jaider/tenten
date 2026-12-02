@@ -16,7 +16,7 @@ const page = (scenePath: string): string => `<!doctype html>
   #err { white-space: pre-wrap; color: #ff9d7a; max-width: 92vw; }
   .dim { color: #888; }
 </style>
-<script type="importmap">{"imports":{"#tenten":"/src/core/index.ts"}}</script>
+<script type="importmap">{"imports":{"tenten":"/@tenten/core/index.ts","#tenten":"/@tenten/core/index.ts"}}</script>
 <canvas id="c"></canvas>
 <div id="bar">
   <button id="play">pause</button>
@@ -32,7 +32,7 @@ const page = (scenePath: string): string => `<!doctype html>
   addEventListener("unhandledrejection", (e) => fail(e.reason));
   new EventSource("/events").addEventListener("change", () => location.reload());
   try {
-    const core = await import("/src/core/index.ts");
+    const core = await import("/@tenten/core/index.ts");
     const scene = (await import("/${scenePath}")).default;
     const canvas = document.getElementById("c");
     const scrub = document.getElementById("scrub");
@@ -82,7 +82,7 @@ const page = (scenePath: string): string => `<!doctype html>
 
 export function sceneRel(scenePath: string, who: string): string {
   const rel = relative(process.cwd(), resolve(scenePath)).split(sep).join("/");
-  if (rel.startsWith("..")) throw new Error(`${who}: ${scenePath} is outside the project folder. Run tenten from the project root`);
+  if (rel.startsWith("..")) throw new Error(`${who}: ${scenePath} is outside the project folder. Run tenten from the folder that holds your scenes`);
   return rel;
 }
 

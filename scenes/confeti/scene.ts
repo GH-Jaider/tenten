@@ -8,7 +8,7 @@
  * confetti bursts from both hands while the whole background flashes. Compare against
  * docs/refs/clawd-confeti.png.
  */
-import { halftone, hash2, scene, twinkle, type Cast } from "#tenten";
+import { halftone, hash2, scene, twinkle, type Cast } from "tenten";
 import cast from "./cast.json" with { type: "json" };
 
 const LOOP = 4;

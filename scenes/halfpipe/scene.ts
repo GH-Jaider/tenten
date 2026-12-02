@@ -7,7 +7,7 @@
  *
  * The keys of the ride were computed once and saved as data in cast.json.
  */
-import { halftone, hash2, locate, scene, smoothstep, twinkle, type Cast } from "#tenten";
+import { halftone, hash2, locate, scene, smoothstep, twinkle, type Cast } from "tenten";
 import data from "./cast.json" with { type: "json" };
 
 const cast = data as unknown as Cast;

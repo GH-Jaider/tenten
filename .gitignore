@@ -6,3 +6,5 @@ out
 eval/runs/**/out.gif
 eval/runs/**/look.png
 eval/runs/**/judge/*.png
+dist
+_site

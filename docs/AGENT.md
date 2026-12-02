@@ -4,18 +4,22 @@ Tenten makes short looping animations: a flat pixel-art character, optionally
 over a background of living dots. You write a scene, look at it as an image,
 and fix what you see. Look often; do not reason about pixels blind.
 
+`tenten` is the command (inside the Tenten repository itself, run it as
+`node src/node/cli.ts`). Paths like `scenes/`, `characters/`, `src/core/` and
+`docs/refs/` are in Tenten's own folder: this file sits in its `docs/`.
+
 ## A scene
 
 A folder with `scene.ts`, which default-exports `scene({...})`:
 
 ```ts
-import { scene, type Cast } from "#tenten";
+import { scene, type Cast } from "tenten";
 import cast from "./cast.json" with { type: "json" };
 
 export default scene({ width: 66, height: 30, loop: 6, fps: 25, cast: cast as unknown as Cast });
 ```
 
-- `width`, `height`: canvas in art pixels. Small canvas = big character.
+- `width`, `height`: canvas in art pixels (around 200 wide; see Staging).
 - `loop`: seconds until everything repeats exactly. Every period you use must
   fit a whole number of times in it (the error tells you which values fit).
 - `cast`: the characters, as data. Parts with drawings and motion.
@@ -32,7 +36,66 @@ A character is parts. A part has drawings (`frames`: rows of palette keys,
 A part with a `parent` rides on it. Later parts cover earlier ones: draw
 order is the only layering. All motion is by whole art pixels.
 
-**The timeline: `keys`.** Each key says "at second `t`, show this drawing
+**Named motions: `moves`.** Reach for these first; they are smooth by
+construction and one line each. They add to each other and to the keys.
+
+```json
+"moves": [
+  { "do": "go",    "t": 0.5, "dur": 1.5, "to": [60, 0], "step": 2 },
+  { "do": "jump",  "t": 2.2, "dur": 0.5, "height": 14, "bounces": 1 },
+  { "do": "shake", "t": 3,   "dur": 0.4, "by": 2 },
+  { "do": "go",    "t": 3.6, "dur": 1.2, "to": [-60, 0], "step": 2 }
+]
+```
+
+| move | what it does |
+|---|---|
+| `go` | travels `to` (an offset) in `dur` seconds and stays there. `step: 2` bobs at each footstep: a walk. `ease` defaults to `inout`. |
+| `jump` | up `height` and down in an arc. With `to` it lands that far away (a throw, a leap). `bounces: 2` adds smaller hops on landing. |
+| `shake` | rattles `by` pixels and dies away: a hit, a shiver, a no. `axis: "y"` for up and down. |
+| `swing` | stays `length` px from a pivot and swings `angle` degrees each side of rest, `every` seconds. `rest` is where it points when still: 180 down (default: a pendulum, a lamp), 90 right, 0 up. The way to move the far end of anything rigid: a wand, a rod, a tail. |
+| `orbit` | goes round a circle of `radius` (or `[rx, ry]`) `every` seconds: a fly buzzing (small and fast), a moon, a halo. |
+
+`go`, `jump` and `shake` happen once, at `t`; `swing` and `orbit` never stop
+(`every` must fit the loop). A travel leaves the part where it lands, so make
+the travels of a loop add up to zero (go, then go back) or hide the part at
+the seam. Moves say where a part is; which drawing it shows is still a key
+(`{ "t": 2.2, "frame": "squash" }`). See `scenes/mosca` and `scenes/confeti`.
+
+**Particles: `emit`.** Sparks, confetti, dust, drops, bubbles, snow: one
+entry in `parts`, not forty parts.
+
+```json
+{ "name": "sparks", "emit": { "from": "wand.tip", "colors": ["W", "Y"],
+  "count": 90, "life": 0.5, "speed": [8, 34], "gravity": 70, "blink": 0.16 } }
+```
+
+- `from`: `"part"`, `"part.anchor"` or a fixed `[x, y]`. A moving source
+  leaves a trail; a hidden source emits nothing.
+- `count` come out per loop, one after another (only `between: [1, 2.5]`
+  seconds if you say so). With `burst: [2.2]` all `count` come out at once
+  at that second: confetti, a splash, an explosion.
+- `life` seconds each; `speed` px/s; `angle` in degrees, 0 up, 90 right
+  (`[-30, 30]` is a fountain, default everywhere); `gravity` pulls down
+  (negative floats up: bubbles, smoke); `size` of the square; `spread` px of
+  scatter at birth, or `[across, down]`; `wobble` flutters sideways
+  (confetti, snow); `shrink` makes them dwindle; `blink` makes them flicker;
+  `shape: [1, 3]` makes streaks (rain), `[2, 1]` strips (confetti).
+- `life`, `speed`, `angle` and `size` can be a range, `[8, 34]`: each
+  particle picks its own. `shape` multiplies `size`: size 2 with
+  `shape: [1, 3]` is 2 wide and 6 tall.
+- Particles die when `life` runs out, not when they hit something: for rain
+  that stops at the ground, `life` ≈ the fall's height ÷ `speed`.
+- Squares only, at art-pixel size: keep them finer than the character
+  (`size` 1–2 on a `scale: 2` character) unless they are confetti.
+
+Rain or snow over the whole scene is an emitter with a fixed `from` at the
+top middle and `spread: [half the width, 0]`. Rain that must miss an
+umbrella: one emitter each side of it. Give `z` beside `emit`, not inside. See `scenes/chispa`, `scenes/confeti`,
+`scenes/halfpipe`, `scenes/pesca`.
+
+**The timeline: `keys`.** For everything the moves do not cover: changes of
+drawing, and paths with their own shape. Each key says "at second `t`, show this drawing
 and/or be at this offset". Drawing and position are two separate tracks
 written in one list:
 
@@ -64,12 +127,14 @@ branch at 5.04 s. Rules worth knowing:
   A frame lasts 1/fps (0.04 s at 25 fps): put short events on multiples of
   it, or a one-frame pose can be skipped.
 - Happens several times per loop: write it once and set `"repeat": 4`.
-- Many alike, staggered (rain, confetti): same keys, different `"delay"`
-  (the keys' own times do not change; the whole list just starts later).
+- Many alike with drawings of their own, staggered (falling leaves): same
+  keys, different `"delay"` (the keys' own times do not change; the whole
+  list just starts later). Plain squares are an emitter, above.
+- `repeat` and `delay` apply to a part's moves too.
 - Hidden most of the loop: first key `{ "t": 0, "frame": "none" }`, then show
   it, move it, and hide it again. Put `"ease": "hold"` on the key that brings
   it back to the start, or it will glide home in plain sight.
-- For an arc, add a key at the top.
+- For an arc, use a `jump` move with `to`.
 
 **What never stops:** `sway` (back and forth: breathing, bobbing) and `rock`
 (tilts like a boat; a part riding on it shifts up and down with it). Both
@@ -88,7 +153,10 @@ thin (a line, rain).
 (a basket behind the arm that holds it), `"z": 1` in front. Any number works,
 and it applies to that part only, not to what rides on it. To pass something
 through a prop (an apple into a basket), split the prop: back, apple, front.
-**Mirror:** `"flip": true` draws a part left to right, so one arm serves both sides.
+**Mirror:** `"flip": true` draws a part left to right, so one arm serves both
+sides (its anchors are mirrored with it, so a prop that faces left can be
+flipped and still be held right); a key can change it (`{ "t": 4, "flip": true }`) so a character walks
+back facing the other way.
 **Turn:** `"turn": 1` lays a part on its side (quarter turns clockwise: 0–3);
 a key can change it, `{ "t": 0.88, "turn": 0, "at": [58, 47], "ease": "hold" }`.
 The top-left corner stays where `at` puts it, so move it in the same key.
@@ -97,7 +165,9 @@ There is no finer rotation: for a tilt, draw it.
 one point per drawing when it moves with the pose, `"anchors": { "spout":
 { "level": [11, 8], "pour": [13, 12] } }`. Three things use them:
 
-- a child hangs from one: `"parent": "can.spout"`;
+- a child hangs from one: `"parent": "can.spout"`. The child's own corner
+  goes at that point plus its `at`, so to hang a basket by its handle at
+  pixel [3, 0] from a hand, give it `"at": [-3, 0]`;
 - a **line** joins two, whatever they are doing:
   `{ "name": "string", "line": { "from": "tip", "to": "float.top", "color":
   "W", "length": 50 } }`. `length` makes it hang slack when the ends are
@@ -107,13 +177,36 @@ one point per drawing when it moves with the pose, `"anchors": { "spout":
   ends must be defined above the line. See `scenes/pesca`;
 - code finds them with `locate` (below) instead of magic numbers.
 
-`characters/` also has maru the frog (34 drawings), koten and tenbo, each
-one part whose drawings you time with keys; see `scenes/mosca`.
+`characters/` is the library of own characters, each ONE part with many
+drawings of one size that you time with keys: maru the frog (34 drawings),
+koten the shiba pup, tenbo the llama, piyo the chick and moku the little
+cloud (17–18 each). All share these drawing names: `idle`, `respira`,
+`parpadeo`, `mira-lado`, `feliz`, `sorpresa`, `triste`, `agachada`, `aire`,
+`corre-a`, `corre-b`, `duerme-1`, `duerme-2`, plus a few of their own (their
+`"about"` line says which, and what scale suits them). `tenten sheet
+characters/koten.json` shows every drawing in one PNG. A run is `corre-a`
+and `corre-b` alternating under a `go`; a jump is `agachada`, then `aire`
+under a `jump`. All but maru face right: enter from the right with
+`"flip": true` and turn with a key. See `scenes/mosca` and
+`scenes/presentacion`.
 
-`characters/clawd.json` is a plain Clawd (body 16×14, eyes, two arm nubs):
-copy its palette and parts into your cast, move the root with `at`, add
-`"scale": 2` to the root for a big one. It is a starting point: redraw him
-freely to match a reference (shaded head band, wider arms, a snout).
+`characters/clawd.json` is Clawd (body 16×14, eyes, two arm nubs): copy its
+palette and parts into your cast, move the root with `at`, set `"scale"` on
+the root. Keep his body as it is: 16×14, square, four legs. A wider, taller
+or rounder body stops being him. Poses are new drawings of the same size
+(a squash one row lower, squinting eyes, a band of shade on the head).
+
+`characters/props.json` has props drawn to his size, with anchors where they
+are held: boat (`seat`), basket (`handle`, `inside`), apple, umbrella
+(`grip`), pot (`soil`), sprout (`root`), watering-can (`handle`, `spout`),
+book, float (`top`), cloud, star. Copy the part and the palette keys it
+uses; recolor freely. Draw your own in the same grain: a prop for his hand
+is 6–14 px, a thing he sits in about twice his width.
+
+An arm is a 2×4 nub. To reach (up, out, holding something) do not slide the
+nub away from the body, it comes off: draw two to four reaching drawings of
+the arm, longer each time, and give it a `hand` anchor per drawing for what
+it holds.
 
 A child follows its parent's position, not its drawing. When a squashed
 drawing sits lower, give the body an anchor with one point per drawing
@@ -129,6 +222,33 @@ add the computed ones in `scene.ts`:
 const full: Cast = { palette: { ...base.palette, W: "#ffffff" }, parts: [...base.parts, ...drops] };
 ```
 
+**Staging** is what most separates a good piece from a weak one:
+
+- *Size.* Alone, the character fills a quarter to a third of the canvas
+  width; in a landscape (a lake, a tree) a sixth is fine. On a 200-px canvas
+  that is Clawd at scale 3–4, or 2 in a landscape.
+- *Ground.* Everything stands on something: a line of dots, water, a floor.
+  Feet, pots and puddles share that line.
+- *Contact.* What is held touches the hand (hang it from the arm's `hand`
+  anchor); what is sat in overlaps the body by a row or two.
+- *Never empty, never frozen.* The character stays on stage for the whole
+  loop and something of his moves all the time (a 1-px `sway`, a blink).
+  Check the frame at `--at 0`: it is the poster.
+- *Fill the setting the brief names.* Night on a lake wants a moon and a
+  shore, not a bare horizon; a tree is drawn with dots in the tone.
+- *One grain.* Props use the character's scale. Only particles and lines
+  are finer.
+- *Keep clear of the face.* Confetti, rain and props do not cross the eyes.
+- *Bodies hold together.* A limb never leaves the body: an arm nub slides
+  2 px at most, and reaches further only through longer drawings. A rigid
+  thing keeps its length: a wand, a rod or an oar drawn as a `line` gets its
+  far end from a `swing` (the tip is a 1×1 part whose parent is the hand
+  anchor, `"at": [length, 0]`, `{ "do": "swing", "rest": 90, "length": …,
+  "angle": … }`), never from free keys, or it stretches and shrinks. Only
+  string, rope and line (`sag`, `length`) change shape. `look` prints a
+  `←` line when a part comes off its parent or a straight line changes
+  length: fix those before anything else. See `scenes/chispa`.
+
 **Smooth motion** is the difference between alive and stiff. Three rules:
 
 1. *A fine canvas and a scaled character.* Offsets, sway and rock count in
@@ -139,7 +259,7 @@ const full: Cast = { palette: { ...base.palette, W: "#ffffff" }, parts: [...base
 2. *Glide, with the right ease.* Going up: `out`. Coming down: `in`. Settling
    or swinging: `inout`. Keep `hold` for things that truly snap (a blink, a
    change of drawing). A jump is: sink a little (`inout`), up (`out`), down
-   (`in`), a 1–2 px overshoot, back.
+   (`in`), a 1–2 px overshoot, back; the `jump` move is the up and down.
 3. *Overlap.* Arms, a basket, eyes arrive a beat after the body and overshoot
    a pixel or two. Add a slow `sway` of 1 px so nothing is ever frozen.
 
@@ -178,15 +298,15 @@ hidden }` (top-left corner and size in art pixels, the drawing on show), and
 also tell you WHEN something happened. One source of truth; do not copy
 positions and times by hand. Work in art pixels throughout.
 
-Everything is imported from `"#tenten"`: `scene`, `locate`, `pose`,
+Everything is imported from `"tenten"`: `scene`, `locate`, `pose`,
 `TERMINAL`, `halftone`, `noise2`, `hash2`, `twinkle`, `orbit`, `smoothstep`,
-`clamp`, and the types `Cast`, `Part`, `Key`.
+`clamp`, and the types `Cast`, `Part`, `Key`, `Move`, `Emit`.
 
 ## Start
 
 ```
-node src/node/cli.ts new <folder>          a scene with Clawd in it, ready to change
-node src/node/cli.ts trace picture.png --grid x,y,cell --size cols,rows
+tenten new <folder>          a scene with Clawd in it, ready to change
+tenten trace picture.png --grid x,y,cell --size cols,rows
 ```
 
 `trace` reads pixel art off a picture when you have a reference to copy: say
@@ -196,8 +316,8 @@ the drawing rows to paste into `cast.json`.
 ## Look, then fix
 
 ```
-node src/node/cli.ts look <folder>/scene.ts [--ref image.png] [--at s] [--focus part|x,y,w,h] [--from s --to s --n 8]
-node src/node/cli.ts export <folder>/scene.ts -o <folder>/out.gif
+tenten look <folder>/scene.ts [--ref image.png] [--at s] [--focus part|x,y,w,h] [--from s --to s --n 8]
+tenten export <folder>/scene.ts -o <folder>/out.gif
 ```
 
 `look` writes one PNG (path printed) and a few lines of text: a frame at
@@ -218,23 +338,31 @@ looks should be enough.
 ## Examples
 
 - `scenes/libros` — no background; blink, glasses slipping, a book lifted.
+- `characters/props.json` — the prop library, above.
+- `scenes/presentacion` — the five library characters walk on one by one,
+  each with its own move, and jump together: `go`, `jump`, keyed `flip`,
+  name tags as drawings, and a loop that closes on a cut.
+- `scenes/mosca` — maru, an own character: one part, many drawings. The fly
+  buzzes with `orbit` and arrives with four `go`; maru hops with a `jump`.
 - `scenes/lago` — TERMINAL background: moon, pines cut out, glitter; a boat
   that rocks, a 17-drawing rowing stroke with `repeat`.
 - `scenes/chispa` — light painting: the tone asks `locate` where the
   sparkler's tip has just been and makes the dots glow there. The stick is a
-  `line` to an invisible keyed tip.
+  `line` from the hand to an invisible tip that moves with a `swing`, so it
+  never changes length; the sparks are an emitter on that tip.
 - `scenes/pesca` — a rod and a fishing line as `line` parts; rings in the
-  water where the float is.
-- `scenes/confeti` — a flip in the air with `turn`, then a burst: 44 pieces
-  thrown from both hands on arcs (a key at the top of each), all data.
+  water where the float is; a splash is a burst from the float.
+- `scenes/confeti` — a `jump` with `turn` keys makes a flip in the air; the
+  confetti is two bursts, one from each hand.
 - `scenes/canasta` — light paper, dark dots. A small story in keys: run,
   catch, run, catch, an apple bounces off his head. An invisible "rig" part
   carries him sideways while his own keys do the hops.
-- `scenes/halfpipe` — square dots; a pendulum ride that leaves the pipe and
-  spins in the air; the dots light up under the skater.
-- `scenes/mosca` — maru, an own character: one part, many drawings.
+- `scenes/halfpipe` — square dots; a ride that leaves the pipe and spins in
+  the air (a path with its own shape, so it is keys); dust from the board;
+  the dots light up under the skater.
 
-A human retouches `cast.json` in the Studio (`node src/node/cli.ts studio
-<folder>/scene.ts`): pixels, parts and keys. Keep drawings there so they can.
+A human retouches `cast.json` in the Studio (`tenten studio
+<folder>/scene.ts`): pixels, parts, keys, moves and emitters. They cannot
+move a part to another parent in mid-loop either: hide one and show its twin. Keep drawings there so they can.
 
 References for the house style are in `docs/refs/`.

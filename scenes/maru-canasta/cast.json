@@ -1,0 +1,393 @@
+{
+ "palette": {
+  "G": "#6aa05e",
+  "L": "#d9e8b0",
+  "W": "#f2efe4",
+  "E": "#1c1710",
+  "P": "#e08a8a",
+  "w": "#e8bb6e",
+  "c": "#c9963f",
+  "g": "#93692d",
+  "r": "#c0504a",
+  "k": "#83352f",
+  "Y": "#e2a93b"
+ },
+ "parts": [
+  {
+   "name": "apple-1",
+   "at": [24, -14],
+   "scale": 3,
+   "z": -2,
+   "frames": {
+    "red": [
+     "kr",
+     "rr"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none", "at": [0, 0], "ease": "hold" },
+    { "t": 0.6, "frame": "red", "at": [0, 0] },
+    { "t": 1.56, "at": [0, 146], "ease": "in" },
+    { "t": 1.6, "frame": "none" }
+   ]
+  },
+  {
+   "name": "apple-2",
+   "at": [179, -14],
+   "scale": 3,
+   "z": -2,
+   "frames": {
+    "red": [
+     "kr",
+     "rr"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none", "at": [0, 0], "ease": "hold" },
+    { "t": 2.2, "frame": "red", "at": [0, 0] },
+    { "t": 3.16, "at": [0, 146], "ease": "in" },
+    { "t": 3.2, "frame": "none" }
+   ]
+  },
+  {
+   "name": "apple-3",
+   "at": [140, -14],
+   "scale": 3,
+   "z": -2,
+   "frames": {
+    "red": [
+     "kr",
+     "rr"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none", "at": [0, 0], "ease": "hold" },
+    { "t": 3.8, "frame": "red", "at": [0, 0] },
+    { "t": 4.76, "at": [0, 137], "ease": "in" },
+    { "t": 5, "at": [20, 107], "ease": "out" },
+    { "t": 5.28, "at": [39, 146], "ease": "in" },
+    { "t": 5.32, "frame": "none" }
+   ]
+  },
+  {
+   "name": "maru",
+   "at": [80, 120],
+   "scale": 3,
+   "frames": {
+    "lleva": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ],
+    "lleva-parpadeo": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ],
+    "lleva-arriba": [
+     "....GG......GG......",
+     "...GWEG....GEWG.....",
+     "...GWWG....GWWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ],
+    "lleva-atras": [
+     "....GG......GG......",
+     "...GEWG....GEWG.....",
+     "...GWWG....GWWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ],
+    "lleva-abajo": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GWEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ],
+    "lleva-feliz": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ],
+    "lleva-corre-a": [
+     "...GG......GG.......",
+     "..GWEG....GWEG......",
+     "..GWWG....GWWG......",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGLLLLLLLLLLGGGGG.",
+     "..GGLLLLLLLLLLGG....",
+     "...GGG......GGG.....",
+     "...................."
+    ],
+    "lleva-corre-b": [
+     "....................",
+     "...GG......GG.......",
+     "..GWEG....GWEG......",
+     "..GWWG....GWWG......",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ],
+    "lleva-agacha": [
+     "....................",
+     "....................",
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GWEG.....",
+     ".GGGGGGGGGGGGGGGG...",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGG.GG.......GGGGG."
+    ],
+    "lleva-golpe": [
+     "....................",
+     "....................",
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GEEG....GEEG.....",
+     ".GGGGGGGGGGGGGGGG...",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGG.GG.......GGGGG."
+    ],
+    "lleva-celebra": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "GG.GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG..........GGGG.."
+    ],
+    "lleva-traga": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GEEG....GEEG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGGGGGGGGGGGGGG...",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ],
+    "lleva-mastica-izq": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ],
+    "lleva-mastica-der": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGGG...",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG.......GGGG.."
+    ]
+   },
+   "anchors": {
+    "grip": {
+     "lleva": [21, 5],
+     "lleva-parpadeo": [21, 5],
+     "lleva-arriba": [21, 5],
+     "lleva-atras": [21, 5],
+     "lleva-abajo": [21, 5],
+     "lleva-feliz": [21, 5],
+     "lleva-corre-a": [21, 5],
+     "lleva-corre-b": [21, 5],
+     "lleva-agacha": [21, 6],
+     "lleva-golpe": [21, 6],
+     "lleva-celebra": [21, 5],
+     "lleva-traga": [21, 5],
+     "lleva-mastica-izq": [21, 5],
+     "lleva-mastica-der": [21, 5]
+    },
+    "mouth": [16, 4],
+    "head": [8, 1]
+   },
+   "keys": [
+    { "t": 0, "frame": "lleva", "flip": true, "at": [0, 0] },
+    { "t": 0.2, "frame": "lleva-parpadeo" },
+    { "t": 0.28, "frame": "lleva" },
+    { "t": 0.4, "frame": "lleva-arriba" },
+    { "t": 0.6, "frame": "lleva-corre-b" },
+    { "t": 0.68, "frame": "lleva-corre-a" },
+    { "t": 0.84, "frame": "lleva-corre-b" },
+    { "t": 0.92, "frame": "lleva-corre-a" },
+    { "t": 1.08, "frame": "lleva-corre-b" },
+    { "t": 1.16, "frame": "lleva-corre-a" },
+    { "t": 1.32, "frame": "lleva-corre-b" },
+    { "t": 1.4, "frame": "lleva-arriba" },
+    { "t": 1.52, "frame": "lleva-abajo" },
+    { "t": 1.56, "frame": "lleva-agacha" },
+    { "t": 1.8, "frame": "lleva-feliz" },
+    { "t": 1.96, "frame": "lleva-atras" },
+    { "t": 2.16, "frame": "lleva-corre-b", "flip": false },
+    { "t": 2.24, "frame": "lleva-corre-a" },
+    { "t": 2.4, "frame": "lleva-corre-b" },
+    { "t": 2.48, "frame": "lleva-corre-a" },
+    { "t": 2.64, "frame": "lleva-corre-b" },
+    { "t": 2.72, "frame": "lleva-corre-a" },
+    { "t": 2.88, "frame": "lleva-corre-b" },
+    { "t": 2.96, "frame": "lleva-corre-a" },
+    { "t": 3.12, "frame": "lleva-agacha" },
+    { "t": 3.36, "frame": "lleva-feliz" },
+    { "t": 3.6, "frame": "lleva" },
+    { "t": 3.72, "frame": "lleva-arriba" },
+    { "t": 4.76, "frame": "lleva-golpe" },
+    { "t": 5.12, "frame": "lleva-abajo" },
+    { "t": 5.36, "frame": "lleva-feliz" },
+    { "t": 5.44, "frame": "lleva-agacha" },
+    { "t": 5.52, "frame": "lleva-celebra" },
+    { "t": 5.88, "frame": "lleva-corre-b" },
+    { "t": 5.92, "frame": "lleva-celebra" },
+    { "t": 6.12, "frame": "lleva-agacha" },
+    { "t": 6.2, "frame": "lleva-feliz" },
+    { "t": 6.32, "frame": "lleva-corre-b", "flip": true },
+    { "t": 6.4, "frame": "lleva-corre-a" },
+    { "t": 6.56, "frame": "lleva-corre-b" },
+    { "t": 6.64, "frame": "lleva-corre-a" },
+    { "t": 6.8, "frame": "lleva-corre-b" },
+    { "t": 6.88, "frame": "lleva-abajo" },
+    { "t": 7.32, "frame": "lleva-traga" },
+    { "t": 7.44, "frame": "lleva-mastica-izq" },
+    { "t": 7.56, "frame": "lleva-mastica-der" },
+    { "t": 7.68, "frame": "lleva-mastica-izq" },
+    { "t": 7.8, "frame": "lleva-mastica-der" },
+    { "t": 7.92, "frame": "lleva" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 0.68, "dur": 0.16, "height": 6, "to": [-16, 0] },
+    { "do": "jump", "t": 0.92, "dur": 0.16, "height": 6, "to": [-16, 0] },
+    { "do": "jump", "t": 1.16, "dur": 0.16, "height": 6, "to": [-16, 0] },
+    { "do": "jump", "t": 2.24, "dur": 0.16, "height": 6, "to": [21, 0] },
+    { "do": "jump", "t": 2.48, "dur": 0.16, "height": 6, "to": [21, 0] },
+    { "do": "jump", "t": 2.72, "dur": 0.16, "height": 6, "to": [21, 0] },
+    { "do": "jump", "t": 2.96, "dur": 0.16, "height": 6, "to": [21, 0] },
+    { "do": "jump", "t": 5.52, "dur": 0.36, "height": 12, "bounces": 1 },
+    { "do": "jump", "t": 6.4, "dur": 0.16, "height": 6, "to": [-18, 0] },
+    { "do": "jump", "t": 6.64, "dur": 0.16, "height": 6, "to": [-18, 0] }
+   ]
+  },
+  {
+   "name": "basket",
+   "parent": "maru.grip",
+   "at": [-3, -2],
+   "z": -1,
+   "frames": {
+    "wicker": [
+     "..wwww..",
+     ".w....w.",
+     "wggggggw",
+     "cwcwcwcw",
+     ".wcwcwc."
+    ]
+   },
+   "anchors": { "inside": [3, 2] },
+   "sway": [
+    { "axis": "y", "amp": 1, "period": 1.6, "phase": 0.3 }
+   ]
+  },
+  {
+   "name": "caught",
+   "parent": "basket",
+   "at": [1, 1],
+   "z": -1,
+   "frames": {
+    "one": [
+     "......",
+     "..r..."
+    ],
+    "two": [
+     "......",
+     "..r.r."
+    ],
+    "three": [
+     "...r..",
+     "..r.r."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 1.6, "frame": "one" },
+    { "t": 3.2, "frame": "two" },
+    { "t": 5.32, "frame": "three" },
+    { "t": 7.16, "frame": "none" }
+   ]
+  },
+  {
+   "name": "tip",
+   "parent": "basket.inside",
+   "at": [0, 0],
+   "frames": {
+    "lengua": ["P"],
+    "bocado": ["r"]
+   },
+   "keys": [
+    { "t": 0, "frame": "none", "at": [15, -3], "ease": "hold" },
+    { "t": 7.04, "frame": "lengua", "at": [15, -3] },
+    { "t": 7.12, "at": [0, 0], "ease": "out" },
+    { "t": 7.16, "frame": "bocado", "at": [0, 0] },
+    { "t": 7.28, "at": [15, -3], "ease": "in" },
+    { "t": 7.32, "frame": "none" }
+   ]
+  },
+  {
+   "name": "tongue",
+   "line": { "from": "maru.mouth", "to": "tip", "color": "P", "width": 2, "sag": 1 }
+  },
+  {
+   "name": "stars",
+   "z": 1,
+   "emit": {
+    "from": "maru.head", "colors": ["Y"], "count": 7, "burst": [4.8],
+    "life": [0.25, 0.4], "speed": [38, 56], "angle": [-70, 70],
+    "gravity": 90, "size": 2, "spread": [4, 0], "blink": 0.12
+   }
+  }
+ ]
+}

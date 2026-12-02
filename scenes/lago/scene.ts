@@ -5,7 +5,7 @@
  *
  * The background is this file (code). The boat and Clawd are cast.json (data).
  */
-import { hash2, noise2, orbit, scene, smoothstep, TERMINAL, twinkle, type Cast } from "#tenten";
+import { hash2, noise2, orbit, scene, smoothstep, TERMINAL, twinkle, type Cast } from "tenten";
 import cast from "./cast.json" with { type: "json" };
 
 const W = 384;
@@ -90,4 +90,4 @@ function tone(x: number, y: number, t: number): number {
   return hash2(Math.round(x), Math.round(y), 41) < 0.0015 ? 0.45 * twinkle(x, y, u, 43, 2) : 0;
 }
 
-export default scene({ width: W, height: H, loop: LOOP, fps: 12.5, tone, dots: { ...TERMINAL, grain: 0.18 }, cast: cast as unknown as Cast });
+export default scene({ width: W, height: H, loop: LOOP, fps: 25, tone, dots: { ...TERMINAL, grain: 0.18 }, cast: cast as unknown as Cast });

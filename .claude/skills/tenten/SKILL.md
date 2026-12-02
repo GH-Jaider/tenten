@@ -5,8 +5,9 @@ description: Make or change a Tenten animation (a looping pixel-art scene with a
 
 # Tenten scenes
 
-1. Read `docs/AGENT.md`. It is the whole guide: the cast, keys, the
-   background, and the commands. The types it names are the reference.
+1. Read `docs/AGENT.md`. It is the whole guide: the cast, moves, particles,
+   keys, staging, the background, and the commands. The types it names are
+   the reference. In this repository `tenten` is `node src/node/cli.ts`.
 2. Start with `node src/node/cli.ts new scenes/<name>` or copy the example
    closest to what is asked (`scenes/` has eight).
 3. Keep drawings and timing in `cast.json`; put only the background and what

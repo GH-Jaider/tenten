@@ -1,0 +1,489 @@
+{
+ "palette": {
+  "B": "#d28d6f",
+  "E": "#090200",
+  "C": "#dcae4e",
+  "D": "#a87a2e",
+  "G": "#6cbf73",
+  "g": "#3e8a55",
+  "U": "#8a94d8",
+  "V": "#5560a8",
+  "W": "#8fd0f0",
+  "L": "#d8f0fb",
+  "Y": "#ffe27a"
+ },
+ "parts": [
+  {
+   "name": "clawd",
+   "at": [33, 30],
+   "scale": 3,
+   "frames": {
+    "body": [
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB",
+     "BB..BB....BB..BB"
+    ]
+   },
+   "moves": [
+    {
+     "do": "jump",
+     "t": 4.0,
+     "dur": 0.4,
+     "height": 5,
+     "bounces": 1
+    }
+   ]
+  },
+  {
+   "name": "eyes",
+   "parent": "clawd",
+   "at": [3, 2],
+   "frames": {
+    "open": [
+     "EE........EE",
+     "EE........EE"
+    ],
+    "shut": [
+     "BB........BB",
+     "EE........EE"
+    ],
+    "happy": [
+     "EE........EE",
+     "BB........BB"
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "open",
+     "at": [0, 0]
+    },
+    {
+     "t": 0.4,
+     "frame": "shut"
+    },
+    {
+     "t": 0.52,
+     "frame": "open"
+    },
+    {
+     "t": 0.9,
+     "at": [0, 0]
+    },
+    {
+     "t": 1.1,
+     "at": [3, 3],
+     "ease": "out"
+    },
+    {
+     "t": 3.9,
+     "frame": "happy"
+    },
+    {
+     "t": 4.9,
+     "frame": "open"
+    },
+    {
+     "t": 5.0,
+     "at": [3, 3]
+    },
+    {
+     "t": 5.2,
+     "at": [0, 0],
+     "ease": "inout"
+    },
+    {
+     "t": 5.48,
+     "frame": "shut"
+    },
+    {
+     "t": 5.6,
+     "frame": "open"
+    }
+   ]
+  },
+  {
+   "name": "arm-left",
+   "parent": "clawd",
+   "at": [-2, 6],
+   "frames": {
+    "nub": [
+     "BB",
+     "BB",
+     "BB"
+    ]
+   },
+   "sway": [
+    {
+     "axis": "y",
+     "amp": 1,
+     "period": 3
+    }
+   ]
+  },
+  {
+   "name": "arm-right",
+   "parent": "clawd",
+   "at": [16, -2],
+   "frames": {
+    "nub": [
+     "...",
+     "...",
+     "...",
+     "BBB",
+     "BBB"
+    ],
+    "a": [
+     "...",
+     "...",
+     ".BB",
+     "BBB",
+     "BBB"
+    ],
+    "b": [
+     "...",
+     ".BB",
+     ".BB",
+     "BBB",
+     "BBB"
+    ],
+    "up": [
+     ".BB",
+     ".BB",
+     ".BB",
+     "BBB",
+     "BBB"
+    ]
+   },
+   "anchors": {
+    "hand": {
+     "nub": [2, 3],
+     "a": [2, 2],
+     "b": [2, 1],
+     "up": [2, 0]
+    }
+   },
+   "sway": [
+    {
+     "axis": "y",
+     "amp": 1,
+     "period": 2
+    }
+   ],
+   "keys": [
+    {
+     "t": 0,
+     "frame": "nub",
+     "at": [0, 0]
+    },
+    {
+     "t": 0.84,
+     "frame": "a"
+    },
+    {
+     "t": 0.96,
+     "frame": "b"
+    },
+    {
+     "t": 1.08,
+     "frame": "up"
+    },
+    {
+     "t": 3.4,
+     "frame": "b"
+    },
+    {
+     "t": 3.52,
+     "frame": "a"
+    },
+    {
+     "t": 3.64,
+     "frame": "nub"
+    }
+   ]
+  },
+  {
+   "name": "plant",
+   "at": [115, 33],
+   "scale": 3,
+   "anchors": {
+    "leaf": [2, 1]
+   },
+   "frames": {
+    "p0": [
+     ".........",
+     ".........",
+     "....G....",
+     "....g....",
+     ".GG.g.GG.",
+     "..GGgGG..",
+     "....g....",
+     "UUUUUUUUU",
+     "UUUUUUUUU",
+     ".VVVVVVV.",
+     ".VVVVVVV.",
+     "..VVVVV..",
+     "..VVVVV.."
+    ],
+    "p1": [
+     ".........",
+     ".........",
+     "...GG....",
+     "....g....",
+     ".GG.g.GG.",
+     "..GGgGG..",
+     "....g....",
+     "UUUUUUUUU",
+     "UUUUUUUUU",
+     ".VVVVVVV.",
+     ".VVVVVVV.",
+     "..VVVVV..",
+     "..VVVVV.."
+    ],
+    "p2": [
+     ".........",
+     "...G.....",
+     "...Gg....",
+     "....g....",
+     ".GG.g.GG.",
+     "..GGgGG..",
+     "....g....",
+     "UUUUUUUUU",
+     "UUUUUUUUU",
+     ".VVVVVVV.",
+     ".VVVVVVV.",
+     "..VVVVV..",
+     "..VVVVV.."
+    ],
+    "p3": [
+     ".........",
+     "..GG.....",
+     "...Gg....",
+     "....g....",
+     ".GG.g.GG.",
+     "..GGgGG..",
+     "....g....",
+     "UUUUUUUUU",
+     "UUUUUUUUU",
+     ".VVVVVVV.",
+     ".VVVVVVV.",
+     "..VVVVV..",
+     "..VVVVV.."
+    ],
+    "p4": [
+     "..G......",
+     "..GGG....",
+     "...Gg....",
+     "....g....",
+     ".GG.g.GG.",
+     "..GGgGG..",
+     "....g....",
+     "UUUUUUUUU",
+     "UUUUUUUUU",
+     ".VVVVVVV.",
+     ".VVVVVVV.",
+     "..VVVVV..",
+     "..VVVVV.."
+    ],
+    "p5": [
+     ".GGG.....",
+     "..GGG....",
+     "...Gg....",
+     "....g....",
+     ".GG.g.GG.",
+     "..GGgGG..",
+     "....g....",
+     "UUUUUUUUU",
+     "UUUUUUUUU",
+     ".VVVVVVV.",
+     ".VVVVVVV.",
+     "..VVVVV..",
+     "..VVVVV.."
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "p0",
+     "at": [0, 0]
+    },
+    {
+     "t": 2.4,
+     "frame": "p1"
+    },
+    {
+     "t": 2.64,
+     "frame": "p2"
+    },
+    {
+     "t": 2.88,
+     "frame": "p3"
+    },
+    {
+     "t": 3.12,
+     "frame": "p4"
+    },
+    {
+     "t": 3.36,
+     "frame": "p5"
+    },
+    {
+     "t": 5.72,
+     "frame": "p3"
+    },
+    {
+     "t": 5.84,
+     "frame": "p1"
+    },
+    {
+     "t": 5.92,
+     "frame": "p0"
+    }
+   ]
+  },
+  {
+   "name": "can",
+   "parent": "arm-right.hand",
+   "at": [1, -4],
+   "anchors": {
+    "spout": {
+     "level": [12, 0],
+     "tilt": [12, 2],
+     "pour": [12, 6]
+    }
+   },
+   "frames": {
+    "level": [
+     "...........CC",
+     "..CCCCCC..CC.",
+     ".DCCCCCC.CC..",
+     "D.CCCCCCCC...",
+     "D.CCCCCCC....",
+     "D.CCCCCC.....",
+     ".DCCCCCC.....",
+     "..DDDDDD.....",
+     "............."
+    ],
+    "tilt": [
+     ".............",
+     "..CCCCC......",
+     ".DCCCCCCC..CC",
+     "D.CCCCCCCCCC.",
+     "D.CCCCCCCC...",
+     ".D.CCCCCC....",
+     "..DCCCCC.....",
+     "...DDDD......",
+     "............."
+    ],
+    "pour": [
+     "...CCC.......",
+     "..DCCCCC.....",
+     ".D.CCCCCC....",
+     ".D..CCCCCC...",
+     "..D.CCCCCCC..",
+     "...DCCCCC.CC.",
+     "....DCCC...CC",
+     ".....DD......",
+     "............."
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "level",
+     "at": [0, 0]
+    },
+    {
+     "t": 1.0,
+     "frame": "tilt"
+    },
+    {
+     "t": 1.16,
+     "frame": "pour"
+    },
+    {
+     "t": 1.2,
+     "at": [0, 0]
+    },
+    {
+     "t": 1.7,
+     "at": [0, 1],
+     "ease": "inout"
+    },
+    {
+     "t": 2.2,
+     "at": [0, 0],
+     "ease": "inout"
+    },
+    {
+     "t": 2.7,
+     "at": [0, 1],
+     "ease": "inout"
+    },
+    {
+     "t": 3.2,
+     "at": [0, 0],
+     "ease": "inout"
+    },
+    {
+     "t": 3.28,
+     "frame": "tilt"
+    },
+    {
+     "t": 3.44,
+     "frame": "level"
+    }
+   ]
+  },
+  {
+   "name": "drops",
+   "emit": {
+    "from": "can.spout",
+    "colors": [
+     "W",
+     "W",
+     "L"
+    ],
+    "count": 26,
+    "life": 0.5,
+    "between": [1.24, 3.24],
+    "speed": [8, 16],
+    "angle": [165, 180],
+    "gravity": 100,
+    "size": 2,
+    "spread": 1
+   }
+  },
+  {
+   "name": "sparkle",
+   "emit": {
+    "from": "plant.leaf",
+    "colors": [
+     "Y",
+     "L"
+    ],
+    "count": 10,
+    "life": 0.6,
+    "burst": [
+     3.4
+    ],
+    "speed": [10, 26],
+    "gravity": 20,
+    "size": [1, 2],
+    "shrink": true,
+    "blink": 0.12
+   }
+  }
+ ]
+}

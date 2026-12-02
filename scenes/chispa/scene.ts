@@ -1,11 +1,13 @@
 /**
- * Clawd paints a ring of light with a sparkler. The tip of the sparkler is
- * an invisible keyed part going round; the stick is a `line` from his hand
- * to it; and the background asks where the tip has just been and swells the
- * dots there, so the ring glows and fades behind it.
+ * Clawd waves a sparkler and paints an arc of light. The wand is rigid: its
+ * tip hangs from his hand anchor and moves with a `swing` (a fixed length,
+ * pointing right at rest), so the stick, a `line` from hand to tip, never
+ * changes length, and the arm only lifts a pixel or two so it stays joined
+ * to the body. The background asks where the tip has just been and swells
+ * the dots there, so the arc glows and fades behind it.
  * Compare against docs/refs/clawd-chispa.png.
  */
-import { halftone, hash2, locate, orbit, scene, smoothstep, twinkle, type Cast } from "#tenten";
+import { halftone, hash2, locate, orbit, scene, smoothstep, twinkle, type Cast } from "tenten";
 import data from "./cast.json" with { type: "json" };
 
 const cast = data as unknown as Cast;

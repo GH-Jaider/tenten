@@ -1,0 +1,716 @@
+{
+ "palette": {
+  "a": "#e8c46a",
+  "b": "#f5c842",
+  "c": "#e0a033",
+  "d": "#e8722e",
+  "e": "#1c1710",
+  "f": "#8fc0d9",
+  "g": "#ee8f80",
+  "h": "#f6d75a",
+  "i": "#fff6c8",
+  "j": "#6aa05e",
+  "k": "#d9e8b0",
+  "l": "#f2efe4",
+  "m": "#e08a8a",
+  "n": "#3a3a3a",
+  "o": "#d6c6a2",
+  "p": "#262019",
+  "q": "#a9d6e5",
+  "r": "#c99a72",
+  "s": "#f1e4cc",
+  "t": "#221a12"
+ },
+ "parts": [
+  {
+   "name": "granos-cerca",
+   "at": [150, 146],
+   "scale": 6,
+   "frames": {
+    "a": [
+     "a....a..a......a...a"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "a" },
+    { "t": 4.4, "frame": "none" }
+   ],
+   "z": -1
+  },
+  {
+   "name": "piyo-cerca",
+   "at": [62, 74],
+   "scale": 6,
+   "frames": {
+    "idle": [
+     "................",
+     ".........bb.....",
+     "........b.......",
+     "......bbbbbb....",
+     "....bbbbbbbbbb..",
+     "...bbbbbbbbebb..",
+     "..bbccccbbbbbbdd",
+     ".ccccccbbbbbbb..",
+     "..bcccbbbbbbbb..",
+     "...bbbbbbbbbb...",
+     "....bbbbbbbb....",
+     "......d...d.....",
+     "......dd..dd...."
+    ],
+    "sorpresa": [
+     ".........b......",
+     ".cc......b......",
+     ".ccc..bbbbbb....",
+     "..cccbbbbbbebb..",
+     "...ccccbbbbebb..",
+     "..bbbcccbbbbbbdd",
+     "..bbbbbbbbbbbbd.",
+     "..bbbbbbbbbbbb..",
+     "...bbbbbbbbbb...",
+     "....bbbbbbbb....",
+     "......d...d.....",
+     "......d...d.....",
+     "......dd..dd...."
+    ],
+    "corre-a": [
+     "................",
+     ".....bb.........",
+     ".......b........",
+     "......bbbbbb....",
+     "..ccbbbbbbbbbb..",
+     "...ccccbbbbebb..",
+     "..bbbcccbbbbbbdd",
+     "..bbbbbbbbbbbb..",
+     "..bbbbbbbbbbbb..",
+     "...bbbbbbbbbb...",
+     "....bbbbbbbb....",
+     ".....d.....d....",
+     "....d.......dd.."
+    ],
+    "corre-b": [
+     ".....bb.........",
+     ".......b........",
+     "......bbbbbb....",
+     "....bbbbbbbbbb..",
+     "...bbbbbbbbebb..",
+     "..bbbbccbbbbbbdd",
+     "..bcccccbbbbbb..",
+     ".cccccbbbbbbbb..",
+     "cccbbbbbbbbbb...",
+     "....bbbbbbbb....",
+     "........d.d.....",
+     "........d..dd...",
+     "........dd......"
+    ],
+    "picotea": [
+     "................",
+     "................",
+     "................",
+     "....bbbb........",
+     "..cccbbbbb..bb..",
+     "...cccccbbbb....",
+     "...bbccccbbbb...",
+     "....bbbbbbbbbb..",
+     "....bbbbbbbbebb.",
+     ".....bbbbbbbbbb.",
+     "......bbbbbbbbb.",
+     "......d.bbbbbbd.",
+     "......dd..dd...d"
+    ],
+    "nervioso": [
+     "................",
+     ".........bb.....",
+     ".....f..b.......",
+     ".....fbbbbbb....",
+     "....bbbbbbbebb..",
+     "...bbbbbbbbebb..",
+     "..bbccccbbbbbbdd",
+     "..ccccccbbbbbb..",
+     "..bcccbbbbbbbb..",
+     "...bbbbbbbbbb...",
+     "....bbbbbbbb....",
+     "......dd..d.....",
+     "..........dd...."
+    ]
+   },
+   "keys": [
+    { "t": 0.32, "frame": "picotea" },
+    { "t": 0.56, "frame": "idle" },
+    { "t": 0.8, "frame": "picotea" },
+    { "t": 1.04, "frame": "idle" },
+    { "t": 1.28, "frame": "picotea" },
+    { "t": 1.52, "frame": "idle" },
+    { "t": 1.92, "frame": "sorpresa" },
+    { "t": 2.2, "frame": "nervioso" },
+    { "t": 2.48, "frame": "picotea" },
+    { "t": 2.6, "frame": "sorpresa" },
+    { "t": 2.72, "frame": "corre-a" },
+    { "t": 2.8, "frame": "corre-b" },
+    { "t": 2.88, "frame": "corre-a" },
+    { "t": 2.96, "frame": "corre-b" },
+    { "t": 3.04, "frame": "corre-a" },
+    { "t": 3.12, "frame": "corre-b" },
+    { "t": 3.2, "frame": "corre-a" },
+    { "t": 3.28, "frame": "corre-b" },
+    { "t": 3.36, "frame": "corre-a" },
+    { "t": 3.44, "frame": "idle" },
+    { "t": 4.4, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "go", "t": 2.72, "dur": 0.7, "to": [ 300, 0 ], "ease": "in", "step": 2 },
+    { "do": "jump", "t": 1.9, "dur": 0.2, "height": 8 }
+   ]
+  },
+  {
+   "name": "luz-cerca",
+   "at": [0, 0],
+   "scale": 4,
+   "z": 3,
+   "frames": {
+    "a": [
+     "h"
+    ]
+   },
+   "keys": [
+    { "t": 0.8, "at": [ 300, -6 ], "frame": "a" },
+    { "t": 1.8, "at": [ 196, 132 ], "ease": "inout" },
+    { "t": 2.48, "at": [ 200, 134 ] },
+    { "t": 2.56, "at": [ 236, 112 ], "ease": "hold" },
+    { "t": 3, "at": [ 286, 84 ], "ease": "out" },
+    { "t": 3.52, "at": [ 240, 36 ], "ease": "inout" },
+    { "t": 4.36, "at": [ 150, 52 ], "ease": "inout" },
+    { "t": 4.4, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "orbit", "every": 0.5, "radius": [ 2, 1.5 ] }
+   ]
+  },
+  {
+   "name": "luz-cerca-chispas",
+   "z": 3,
+   "emit": {
+    "from": "luz-cerca",
+    "count": 112,
+    "life": [0.25, 0.5],
+    "colors": [
+     "h",
+     "i"
+    ],
+    "speed": [2, 9],
+    "gravity": 10,
+    "size": [1, 2],
+    "shrink": true,
+    "blink": 0.12
+   }
+  },
+  {
+   "name": "tag-piyo",
+   "at": [138, 14],
+   "scale": 3,
+   "z": 4,
+   "frames": {
+    "a": [
+     "bb..bbb.b.b.bbb",
+     "b.b..b..b.b.b.b",
+     "bb...b...b..b.b",
+     "b....b...b..b.b",
+     "b...bbb..b..bbb"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 0.48, "frame": "a" },
+    { "t": 4.2, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 0.48, "dur": 0.3, "height": 4 }
+   ]
+  },
+  {
+   "name": "granos",
+   "at": [40, 138],
+   "scale": 2,
+   "frames": {
+    "a": [
+     "a....a..a......a...a.....a....a..a"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 4.4, "frame": "a" }
+   ],
+   "z": -1
+  },
+  {
+   "name": "maru",
+   "at": [-76, 113],
+   "scale": 3,
+   "frames": {
+    "idle": [
+     "....jj......jj......",
+     "...jllj....jllj.....",
+     "...jlej....jelj.....",
+     "..jjjjjjjjjjjjjj....",
+     "..jjjjjjjjjjjjjj....",
+     ".jjjkkkkkkkkkkjjj...",
+     ".jjjkkkkkkkkkkjjj...",
+     "jjjjkkkkkkkkkkjjjj..",
+     "jjjj.jj....jj.jjjj.."
+    ],
+    "sorpresa": [
+     "...jjjj....jjjj.....",
+     "...jllj....jllj.....",
+     "...jlej....jelj.....",
+     "..jjjjjjjjjjjjjj....",
+     "..jjjjjjjjjjjjjj....",
+     ".jjjkkkkkkkkkkjjj...",
+     ".jjjkkkkkkkkkkjjj...",
+     "jjjjkkkkkkkkkkjjjj..",
+     "jjjj.jj....jj.jjjj.."
+    ],
+    "agachada": [
+     "....................",
+     "....................",
+     "....jj......jj......",
+     "...jllj....jllj.....",
+     "...jlej....jelj.....",
+     ".jjjjjjjjjjjjjjjj...",
+     "jjjjkkkkkkkkkkkkjjj.",
+     "jjjjkkkkkkkkkkkkjjj.",
+     "jjjj.jj....jj.jjjjj."
+    ],
+    "aire": [
+     "....jj......jj......",
+     "...jllj....jllj.....",
+     "...jlej....jelj.....",
+     "..jjjjjjjjjjjjjj....",
+     "..jjjjjjjjjjjjjj....",
+     "..jjkkkkkkkkkkjj....",
+     "..jjkkkkkkkkkkjj....",
+     "...jjj......jjj.....",
+     "...................."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 4.52, "frame": "agachada" },
+    { "t": 4.6, "frame": "aire" },
+    { "t": 5.04, "frame": "agachada" },
+    { "t": 5.12, "frame": "aire" },
+    { "t": 5.56, "frame": "idle" },
+    { "t": 5.6, "frame": "sorpresa" },
+    { "t": 6.08, "frame": "idle" },
+    { "t": 6.32, "frame": "agachada" },
+    { "t": 6.4, "frame": "aire" },
+    { "t": 6.84, "frame": "agachada" },
+    { "t": 6.92, "frame": "aire" },
+    { "t": 7.36, "frame": "agachada" },
+    { "t": 7.44, "frame": "aire" },
+    { "t": 7.88, "frame": "idle" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 4.6, "dur": 0.44, "height": 14, "to": [ 40, 0 ] },
+    { "do": "jump", "t": 5.12, "dur": 0.44, "height": 14, "to": [ 40, 0 ] },
+    { "do": "shake", "t": 5.6, "dur": 0.4, "by": 3 },
+    { "do": "jump", "t": 6.4, "dur": 0.44, "height": 14, "to": [ 96, 0 ] },
+    { "do": "jump", "t": 6.92, "dur": 0.44, "height": 14, "to": [ 96, 0 ] },
+    { "do": "jump", "t": 7.44, "dur": 0.44, "height": 14, "to": [ 96, 0 ] }
+   ]
+  },
+  {
+   "name": "tenbo",
+   "at": [-70, 92],
+   "scale": 3,
+   "frames": {
+    "idle": [
+     "................",
+     "................",
+     "................",
+     "......o.o.......",
+     "......ooo.......",
+     "......pop.......",
+     "......oooo......",
+     "......ooo.......",
+     "......ooo.......",
+     "......ooo.......",
+     "o.....ooo.......",
+     ".oooooooo.......",
+     ".oooooooo.......",
+     ".oooooooo.......",
+     "..oo...oo.......",
+     "..oo...oo......."
+    ],
+    "sorpresa": [
+     "................",
+     "......o.o.......",
+     "......o.o.......",
+     "......ooo.......",
+     "......pop.......",
+     "......pop.......",
+     "......oooo......",
+     "......ooom......",
+     "......ooo.......",
+     "o.....ooo.......",
+     "o.....ooo.......",
+     ".oooooooo.......",
+     ".oooooooo.......",
+     ".oooooooo.......",
+     "..oo...oo.......",
+     "..oo....oo......"
+    ],
+    "corre-a": [
+     "................",
+     "................",
+     "................",
+     ".......o.o......",
+     ".......ooo......",
+     ".......pop......",
+     ".......oooo.....",
+     ".......ooo......",
+     "......ooo.......",
+     "......ooo.......",
+     "o.....ooo.......",
+     ".oooooooo.......",
+     ".oooooooo.......",
+     ".oooooooo.......",
+     "..oo...oo.......",
+     ".o..o.o..o......"
+    ],
+    "corre-b": [
+     "................",
+     "................",
+     "................",
+     "................",
+     ".......o.o......",
+     ".......ooo......",
+     ".......pop......",
+     ".......oooo.....",
+     "......ooo.......",
+     "......ooo.......",
+     "o.....ooo.......",
+     ".oooooooo.......",
+     ".oooooooo.......",
+     ".oooooooo.......",
+     "..oo...oo.......",
+     "...oo.oo........"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 4.6, "frame": "corre-a" },
+    { "t": 4.76, "frame": "corre-b" },
+    { "t": 4.92, "frame": "corre-a" },
+    { "t": 5.08, "frame": "corre-b" },
+    { "t": 5.24, "frame": "corre-a" },
+    { "t": 5.4, "frame": "corre-b" },
+    { "t": 5.56, "frame": "corre-a" },
+    { "t": 5.6, "frame": "sorpresa" },
+    { "t": 6.08, "frame": "idle" },
+    { "t": 6.32, "frame": "corre-a" },
+    { "t": 6.48, "frame": "corre-b" },
+    { "t": 6.64, "frame": "corre-a" },
+    { "t": 6.8, "frame": "corre-b" },
+    { "t": 6.96, "frame": "corre-a" },
+    { "t": 7.12, "frame": "corre-b" },
+    { "t": 7.28, "frame": "corre-a" },
+    { "t": 7.44, "frame": "corre-b" },
+    { "t": 7.6, "frame": "corre-a" },
+    { "t": 7.76, "frame": "corre-b" },
+    { "t": 7.92, "frame": "corre-a" }
+   ],
+   "moves": [
+    { "do": "go", "t": 4.6, "dur": 1, "to": [ 136, 0 ], "ease": "out", "step": 2 },
+    { "do": "shake", "t": 5.6, "dur": 0.4, "by": 3 },
+    { "do": "go", "t": 6.3, "dur": 1.6, "to": [ 300, 0 ], "ease": "in", "step": 2 }
+   ]
+  },
+  {
+   "name": "koten",
+   "at": [-50, 101],
+   "scale": 3,
+   "frames": {
+    "idle": [
+     "................",
+     "................",
+     ".........r...r..",
+     ".........rr.rr..",
+     ".........rrrrr..",
+     ".rr......rtrtr..",
+     ".rsr.....sstss..",
+     "..rrrrrrrssss...",
+     "..rrrrrrrrss....",
+     "..rrrrrrrrrr....",
+     "..rrrrrrrrrr....",
+     "...rr....rr.....",
+     "...rr....rr....."
+    ],
+    "sorpresa": [
+     ".........r...r..",
+     ".........r...r..",
+     "..r......rr.rr..",
+     "..r......rrrrr..",
+     "..r......rtrtr..",
+     "..r......sstss..",
+     "..rrrrrrrssss...",
+     "..rrrrrrrrss....",
+     "..rrrrrrrrrr....",
+     "..rrrrrrrrrr....",
+     "...rr....rr.....",
+     "...rr....rr.....",
+     "...rr....rr....."
+    ],
+    "corre-a": [
+     "................",
+     "................",
+     ".........r...r..",
+     ".........rr.rr..",
+     ".........rrrrr..",
+     ".rr......rtrtr..",
+     ".rsr.....sstss..",
+     "..rrrrrrrssss...",
+     "..rrrrrrrrss....",
+     "..rrrrrrrrrr....",
+     "..rrrrrrrrrr....",
+     "..rr......rr....",
+     ".rr........rr..."
+    ],
+    "corre-b": [
+     "................",
+     "................",
+     ".........r...r..",
+     ".........rr.rr..",
+     ".........rrrrr..",
+     ".rr......rtrtr..",
+     ".rsr.....sstss..",
+     "..rrrrrrrssss...",
+     "..rrrrrrrrss....",
+     "..rrrrrrrrrr....",
+     "..rrrrrrrrrr....",
+     "....rr...rr.....",
+     ".....rr.rr......"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 4.6, "frame": "corre-a" },
+    { "t": 4.72, "frame": "corre-b" },
+    { "t": 4.84, "frame": "corre-a" },
+    { "t": 4.96, "frame": "corre-b" },
+    { "t": 5.08, "frame": "corre-a" },
+    { "t": 5.2, "frame": "corre-b" },
+    { "t": 5.32, "frame": "corre-a" },
+    { "t": 5.44, "frame": "corre-b" },
+    { "t": 5.56, "frame": "corre-a" },
+    { "t": 5.6, "frame": "sorpresa" },
+    { "t": 6.08, "frame": "idle" },
+    { "t": 6.32, "frame": "corre-a" },
+    { "t": 6.4, "frame": "corre-b" },
+    { "t": 6.56, "frame": "corre-a" },
+    { "t": 6.64, "frame": "corre-b" },
+    { "t": 6.8, "frame": "corre-a" },
+    { "t": 6.88, "frame": "corre-b" },
+    { "t": 7.04, "frame": "corre-a" },
+    { "t": 7.12, "frame": "corre-b" },
+    { "t": 7.28, "frame": "corre-a" },
+    { "t": 7.4, "frame": "corre-b" },
+    { "t": 7.52, "frame": "corre-a" },
+    { "t": 7.64, "frame": "corre-b" },
+    { "t": 7.76, "frame": "corre-a" },
+    { "t": 7.88, "frame": "corre-b" }
+   ],
+   "moves": [
+    { "do": "go", "t": 4.6, "dur": 1, "to": [ 166, 0 ], "ease": "out", "step": 2 },
+    { "do": "shake", "t": 5.6, "dur": 0.4, "by": 3 },
+    { "do": "go", "t": 6.3, "dur": 1.5, "to": [ 260, 0 ], "ease": "in", "step": 2 }
+   ]
+  },
+  {
+   "name": "piyo",
+   "at": [330, 114],
+   "scale": 2,
+   "frames": {
+    "idle": [
+     "................",
+     ".........bb.....",
+     "........b.......",
+     "......bbbbbb....",
+     "....bbbbbbbbbb..",
+     "...bbbbbbbbebb..",
+     "..bbccccbbbbbbdd",
+     ".ccccccbbbbbbb..",
+     "..bcccbbbbbbbb..",
+     "...bbbbbbbbbb...",
+     "....bbbbbbbb....",
+     "......d...d.....",
+     "......dd..dd...."
+    ],
+    "sorpresa": [
+     ".........b......",
+     ".cc......b......",
+     ".ccc..bbbbbb....",
+     "..cccbbbbbbebb..",
+     "...ccccbbbbebb..",
+     "..bbbcccbbbbbbdd",
+     "..bbbbbbbbbbbbd.",
+     "..bbbbbbbbbbbb..",
+     "...bbbbbbbbbb...",
+     "....bbbbbbbb....",
+     "......d...d.....",
+     "......d...d.....",
+     "......dd..dd...."
+    ],
+    "corre-a": [
+     "................",
+     ".....bb.........",
+     ".......b........",
+     "......bbbbbb....",
+     "..ccbbbbbbbbbb..",
+     "...ccccbbbbebb..",
+     "..bbbcccbbbbbbdd",
+     "..bbbbbbbbbbbb..",
+     "..bbbbbbbbbbbb..",
+     "...bbbbbbbbbb...",
+     "....bbbbbbbb....",
+     ".....d.....d....",
+     "....d.......dd.."
+    ],
+    "corre-b": [
+     ".....bb.........",
+     ".......b........",
+     "......bbbbbb....",
+     "....bbbbbbbbbb..",
+     "...bbbbbbbbebb..",
+     "..bbbbccbbbbbbdd",
+     "..bcccccbbbbbb..",
+     ".cccccbbbbbbbb..",
+     "cccbbbbbbbbbb...",
+     "....bbbbbbbb....",
+     "........d.d.....",
+     "........d..dd...",
+     "........dd......"
+    ],
+    "nervioso": [
+     "................",
+     ".........bb.....",
+     ".....f..b.......",
+     ".....fbbbbbb....",
+     "....bbbbbbbebb..",
+     "...bbbbbbbbebb..",
+     "..bbccccbbbbbbdd",
+     "..ccccccbbbbbb..",
+     "..bcccbbbbbbbb..",
+     "...bbbbbbbbbb...",
+     "....bbbbbbbb....",
+     "......dd..d.....",
+     "..........dd...."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none", "flip": true },
+    { "t": 4.6, "frame": "corre-a" },
+    { "t": 4.68, "frame": "corre-b" },
+    { "t": 4.76, "frame": "corre-a" },
+    { "t": 4.84, "frame": "corre-b" },
+    { "t": 4.92, "frame": "corre-a" },
+    { "t": 5, "frame": "corre-b" },
+    { "t": 5.08, "frame": "corre-a" },
+    { "t": 5.16, "frame": "corre-b" },
+    { "t": 5.24, "frame": "corre-a" },
+    { "t": 5.32, "frame": "corre-b" },
+    { "t": 5.4, "frame": "corre-a" },
+    { "t": 5.48, "frame": "corre-b" },
+    { "t": 5.56, "frame": "corre-a" },
+    { "t": 5.6, "frame": "sorpresa" },
+    { "t": 6, "frame": "nervioso", "flip": false },
+    { "t": 6.24, "frame": "corre-a" },
+    { "t": 6.32, "frame": "corre-b" },
+    { "t": 6.4, "frame": "corre-a" },
+    { "t": 6.48, "frame": "corre-b" },
+    { "t": 6.56, "frame": "corre-a" },
+    { "t": 6.64, "frame": "corre-b" },
+    { "t": 6.72, "frame": "corre-a" },
+    { "t": 6.8, "frame": "corre-b" },
+    { "t": 6.88, "frame": "corre-a" },
+    { "t": 6.96, "frame": "corre-b" },
+    { "t": 7.04, "frame": "corre-a" },
+    { "t": 7.12, "frame": "corre-b" },
+    { "t": 7.2, "frame": "corre-a" },
+    { "t": 7.28, "frame": "corre-b" },
+    { "t": 7.36, "frame": "corre-a" },
+    { "t": 7.44, "frame": "corre-b" },
+    { "t": 7.52, "frame": "corre-a" },
+    { "t": 7.6, "frame": "corre-b" },
+    { "t": 7.68, "frame": "corre-a" },
+    { "t": 7.76, "frame": "corre-b" },
+    { "t": 7.84, "frame": "corre-a" },
+    { "t": 7.92, "frame": "corre-b" }
+   ],
+   "moves": [
+    { "do": "go", "t": 4.6, "dur": 1, "to": [ -166, 0 ], "ease": "linear" },
+    { "do": "shake", "t": 5.6, "dur": 0.4, "by": 3 },
+    { "do": "jump", "t": 5.6, "dur": 0.36, "height": 10, "to": [ 10, 0 ] },
+    { "do": "go", "t": 6.24, "dur": 1.1, "to": [ 280, 0 ], "ease": "in" }
+   ],
+   "z": 1
+  },
+  {
+   "name": "golpe",
+   "emit": {
+    "from": [166, 110],
+    "burst": [5.6],
+    "count": 14,
+    "life": [0.3, 0.5],
+    "colors": [
+     "i",
+     "b"
+    ],
+    "speed": [40, 90],
+    "angle": [-80, 80],
+    "gravity": 120,
+    "size": [1, 2]
+   },
+   "z": 2
+  },
+  {
+   "name": "luz",
+   "at": [0, 0],
+   "scale": 3,
+   "z": 3,
+   "frames": {
+    "a": [
+     "h"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 4.4, "at": [ 224, 80 ], "frame": "a" },
+    { "t": 5, "at": [ 230, 70 ], "ease": "inout" },
+    { "t": 5.56, "at": [ 222, 78 ], "ease": "inout" },
+    { "t": 5.8, "at": [ 236, 40 ], "ease": "out" },
+    { "t": 6.4, "at": [ 262, 54 ], "ease": "inout" },
+    { "t": 7.12, "at": [ 334, 50 ], "ease": "in" }
+   ],
+   "moves": [
+    { "do": "orbit", "every": 0.5, "radius": [ 2, 1.5 ] }
+   ]
+  },
+  {
+   "name": "luz-chispas",
+   "z": 3,
+   "emit": {
+    "from": "luz",
+    "count": 112,
+    "life": [0.25, 0.5],
+    "colors": [
+     "h",
+     "i"
+    ],
+    "speed": [2, 9],
+    "gravity": 10,
+    "size": [1, 2],
+    "shrink": true,
+    "blink": 0.12
+   }
+  }
+ ]
+}

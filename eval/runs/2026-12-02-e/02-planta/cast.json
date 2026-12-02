@@ -1,0 +1,143 @@
+{
+ "palette": {
+  "B": "#d28d6f", "E": "#090200", "g": "#3a3735",
+  "T": "#b9673f", "t": "#8f4a2b", "G": "#5f9a55", "l": "#86bf6f",
+  "S": "#9aa7b3", "s": "#6c7884", "n": "#8fc0d9", "W": "#d5ecf7"
+ },
+ "parts": [
+  { "name": "ground", "at": [14, 96], "frames": { "a": ["gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg", "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg"] } },
+  {
+   "name": "clawd", "at": [30, 40], "scale": 4,
+   "frames": {
+    "body": [
+     "BBBBBBBBBBBBBBBB","BBBBBBBBBBBBBBBB","BBBBBBBBBBBBBBBB","BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB","BBBBBBBBBBBBBBBB","BBBBBBBBBBBBBBBB","BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB","BBBBBBBBBBBBBBBB","BBBBBBBBBBBBBBBB","BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB","BB..BB....BB..BB"
+    ]
+   },
+   "moves": [
+    { "do": "jump", "t": 4.2, "dur": 0.36, "height": 6 },
+    { "do": "jump", "t": 4.6, "dur": 0.32, "height": 4 }
+   ]
+  },
+  {
+   "name": "eyes", "parent": "clawd", "at": [3, 2],
+   "frames": {
+    "open": ["EE........EE","EE........EE"],
+    "shut": ["BB........BB","EE........EE"]
+   },
+   "keys": [
+    { "t": 0, "frame": "open" },
+    { "t": 0.48, "frame": "shut" }, { "t": 0.6, "frame": "open" },
+    { "t": 2.4, "frame": "shut" }, { "t": 2.52, "frame": "open" },
+    { "t": 4.16, "frame": "shut" }, { "t": 5.0, "frame": "open" }
+   ]
+  },
+  {
+   "name": "arm-left", "parent": "clawd", "at": [-2, 6],
+   "frames": { "nub": ["BB","BB","BB","BB"] },
+   "sway": [ { "axis": "y", "amp": 1, "period": 2 } ]
+  },
+  {
+   "name": "arm-right", "parent": "clawd", "at": [16, 0],
+   "frames": {
+    "out": ["......","......","......","......","......","......","BBBB..","BBBB..","......","......"],
+    "mid": ["......","......","......","......","..BBB.","BBBBB.","BB....","......","......","......"],
+    "up":  ["......","....BB","....BB","...BBB","BBBB..","BB....","......","......","......","......"]
+   },
+   "anchors": { "hand": { "out": [3, 6], "mid": [4, 4], "up": [5, 1] } },
+   "keys": [
+    { "t": 0, "frame": "out" },
+    { "t": 0.8, "frame": "mid" },
+    { "t": 0.96, "frame": "up" },
+    { "t": 3.4, "frame": "mid" },
+    { "t": 3.56, "frame": "out" }
+   ]
+  },
+  {
+   "name": "can", "parent": "arm-right.hand", "at": [-1, -5], "z": -1,
+   "frames": {
+    "level": [
+     "..............",
+     "....ss........",
+     "...s..s.......",
+     "..sSSSSS....S.",
+     ".sSSSSSS...S..",
+     ".sSSSSSS..S...",
+     ".sSSSSSSSS....",
+     "..SSSSSS......",
+     "..SSSSSS......",
+     "..............",
+     ".............."
+    ],
+    "half": [
+     "..............",
+     "....ss........",
+     "...s..s.......",
+     "..sSSSSS......",
+     ".sSSSSSS...SS.",
+     ".sSSSSSSS.SS..",
+     "..SSSSSSSS....",
+     "..SSSSSSS.....",
+     "...SSSSS......",
+     "..............",
+     ".............."
+    ],
+    "pour": [
+     "..............",
+     "...ss.........",
+     "..s..sS.......",
+     ".sSSSSSS......",
+     ".sSSSSSSS.....",
+     "..SSSSSSSSS...",
+     "..SSSSSSS.SS..",
+     "...SSSSSS..SS.",
+     "....SSSS......",
+     "..............",
+     ".............."
+    ]
+   },
+   "anchors": { "spout": { "level": [13, 3], "half": [13, 4], "pour": [13, 8] } },
+   "sway": [ { "axis": "y", "amp": 1, "period": 3 } ],
+   "keys": [
+    { "t": 0, "frame": "level" },
+    { "t": 1.16, "frame": "half" },
+    { "t": 1.32, "frame": "pour" },
+    { "t": 3.08, "frame": "half" },
+    { "t": 3.24, "frame": "level" }
+   ]
+  },
+  {
+   "name": "pot", "at": [156, 72], "scale": 4,
+   "frames": {
+    "a": ["tTTTTTTTTt","tTTTTTTTTt",".tTTTTTTt.",".tTTTTTTt.",".tTTTTTTt.","..tTTTTt.."]
+   },
+   "anchors": { "soil": [4, 0] }
+  },
+  {
+   "name": "sprout", "parent": "pot.soil", "at": [-3, -6],
+   "frames": {
+    "base": ["..ll....",".lGGl...","..GG....","...GG...","...GG...","...GG..."],
+    "b1":   ["..ll....",".lGGl...","..GG....","...GGl..","...GG...","...GG..."],
+    "b2":   ["..ll....",".lGGl...","..GG.l..","...GGGl.","...GG...","...GG..."],
+    "b3":   ["..ll....",".lGGl.l.","..GG.lGl","...GGGl.","...GG...","...GG..."],
+    "full": ["..ll....",".lGGl.ll","..GG.lGl","...GGGl.","...GG...","...GG..."]
+   },
+   "keys": [
+    { "t": 0, "frame": "base" },
+    { "t": 3.4, "frame": "b1" },
+    { "t": 3.6, "frame": "b2" },
+    { "t": 3.8, "frame": "b3" },
+    { "t": 4.0, "frame": "full" },
+    { "t": 5.84, "frame": "base" }
+   ],
+   "moves": [ { "do": "shake", "t": 4.0, "dur": 0.4, "by": 1 } ]
+  },
+  {
+   "name": "drops",
+   "emit": { "from": "can.spout", "colors": ["n", "n", "W"], "count": 26, "between": [1.36, 3.04],
+    "life": 0.42, "speed": [4, 14], "angle": [172, 188], "gravity": 150, "size": 2, "spread": 1 }
+  }
+ ]
+}

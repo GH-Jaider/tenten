@@ -9,13 +9,17 @@
  * background react to what you draw. Nothing touches disk until Save.
  */
 import * as core from "../core/index.ts";
-import type { Cast, Key, Line, Part, Scene } from "../core/index.ts";
+import type { Cast, Emit, Key, Line, Move, Part, Range as Span, Scene } from "../core/index.ts";
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 const SCENE = document.body.dataset.scene!;
 const CAST_PATH = SCENE.replace(/[^/]+$/, "cast.json");
 const KEYS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 const ACCENT = "#d28d6f";
+/** One draft per tab: two open Studios never overwrite each other. */
+const CLIENT = Math.random().toString(36).slice(2, 10);
+/** Parts hidden while working (the eye in the list). Never saved. */
+const hiddenParts = new Set<string>();
 
 let cast: Cast = { palette: {}, parts: [] };
 let scene: Scene | null = null;
@@ -28,7 +32,7 @@ let frame = 0;
 let playing = false;
 let origin = 0;
 let zoom = 4;
-let tool = "pencil";
+let tool = "move";
 let ink = ".";
 
 const stage = $<HTMLCanvasElement>("stage");
@@ -38,10 +42,10 @@ const timeline = $<HTMLCanvasElement>("timeline");
 
 // ── state helpers ──────────────────────────────────────────────────────────
 
-const anyPart = (name = sel.part): Part | Line | null => cast.parts.find((p) => p.name === name) ?? null;
+const anyPart = (name = sel.part): Part | Line | Emit | null => cast.parts.find((p) => p.name === name) ?? null;
 const sprite = (name = sel.part): Part | null => {
   const p = anyPart(name);
-  return p && !core.isLine(p) ? p : null;
+  return p && core.isSprite(p) ? p : null;
 };
 const loop = (): number => scene?.loop ?? 1;
 const fps = (): number => scene?.fps ?? 12.5;
@@ -51,10 +55,14 @@ const snap = (t: number): number => Math.round(t * fps()) / fps();
 
 function status(message: string, bad = false): void {
   const el = $("status");
-  el.textContent = message;
-  el.title = message;
-  el.className = bad ? "err" : "";
+  const box = $("error");
+  el.textContent = bad ? "" : message;
+  el.title = bad ? "" : message;
+  // errors teach how to fix things, so they get room to be read
+  box.textContent = bad ? message.replace(/\. (?=[A-Z])/g, ".\n") : "";
+  box.style.display = bad ? "block" : "none";
 }
+$("error").onclick = () => status("");
 
 function snapshot(): void {
   undoStack.push(JSON.stringify(cast));
@@ -101,17 +109,34 @@ async function sync(): Promise<void> {
   do {
     again = false;
     try {
-      await fetch("/api/draft", { method: "POST", body: JSON.stringify(cast) });
-      scene = (await import(/* @vite-ignore */ `/${SCENE}?v=${++version}`)).default as Scene;
+      await fetch(`/api/draft?c=${CLIENT}`, { method: "POST", body: JSON.stringify(shown()) });
+      scene = (await import(/* @vite-ignore */ `/${SCENE}?v=${++version}&c=${CLIENT}`)).default as Scene;
     } catch (e) {
       status((e as Error).message, true);
     }
   } while (again);
   syncing = false;
   frame %= frames();
+  parts(); // which parts are made in code is only known once the scene is back
   drawStage();
   drawTimeline();
   top();
+}
+
+/** The cast as the stage should show it: hidden parts keep their motion (so
+ *  whatever rides on them stays put) but show no drawing. */
+function shown(): Cast {
+  if (!hiddenParts.size) return cast;
+  return {
+    ...cast,
+    parts: cast.parts.map((p) => {
+      if (!hiddenParts.has(p.name) || !core.isSprite(p)) return p;
+      const keys = (p.keys ?? []).map((k) => (k.frame === undefined ? k : { ...k, frame: "none" }));
+      if (keys[0]?.t === 0) keys[0] = { ...keys[0], frame: "none" };
+      else keys.unshift({ t: 0, frame: "none" });
+      return { ...p, keys };
+    }),
+  };
 }
 
 function top(): void {
@@ -122,10 +147,15 @@ function top(): void {
   $("play").textContent = playing ? "pause" : "play";
 }
 
-function select(part: string, key = -1): void {
+/** Keys picked together (shift-click): they move, copy and delete as one. */
+const picked = new Set<Key>();
+let clipboard: Key[] = [];
+function select(part: string, key = -1, keep = false): void {
+  if (part !== sel.part || !keep) picked.clear();
   sel.part = part;
   sel.key = key;
   const p = sprite(part);
+  if (key >= 0 && p?.keys?.[key]) picked.add(p.keys[key]);
   // go to the key's moment, so what you see and drag is that key
   const at = key >= 0 ? p?.keys?.[key] : undefined;
   if (p && at && !playing) frame = Math.round((((at.t + (p.delay ?? 0)) % loop()) * fps())) % frames();
@@ -154,12 +184,19 @@ function drawStage(): void {
   stage.getContext("2d")!.putImageData(new ImageData(core.toRGBA(f) as unknown as Uint8ClampedArray<ArrayBuffer>, f.width, f.height), 0, 0);
   overlay.width = scene.width * zoom;
   overlay.height = scene.height * zoom;
+  mode();
   const p = core.pose(scene.cast, now(), loop()).find((q) => q.part.name === sel.part);
-  if (!p) return;
+  if (!p || playing) return;
   const g = overlay.getContext("2d")!;
-  g.strokeStyle = ACCENT;
-  g.setLineDash([4, 3]);
-  g.strokeRect(p.x * zoom + 0.5, p.y * zoom + 0.5, p.w * zoom - 1, p.h * zoom - 1);
+  // white over black reads on any color; dotted when the part is not showing
+  const box = [p.x * zoom - 1.5, p.y * zoom - 1.5, p.w * zoom + 3, p.h * zoom + 3] as const;
+  g.lineWidth = 3;
+  g.strokeStyle = "#000";
+  g.strokeRect(...box);
+  g.lineWidth = 1;
+  g.strokeStyle = "#fff";
+  g.setLineDash(p.frame ? [5, 4] : [1, 4]);
+  g.strokeRect(...box);
   g.setLineDash([]);
   const where = core.locate(scene.cast, loop());
   for (const a of Object.keys((p.part as Part).anchors ?? {})) {
@@ -176,6 +213,21 @@ function drawStage(): void {
     g.fillStyle = "#fff";
     g.fillText(a, x + 7, y - 4);
   }
+}
+
+/** Says, on the stage itself, what a drag will do right now. */
+const PAINT = new Set(["pencil", "eraser", "fill", "line", "picker"]);
+function mode(): void {
+  const box = $("mode");
+  const p = sprite();
+  const any = anyPart();
+  if (!any) return void (box.innerHTML = "click a part to select it");
+  if (!p) return void (box.innerHTML = core.isEmit(any) ? `<b>${any.name}</b> is particles: they come out of ${typeof any.emit.from === "string" ? `<b>${any.emit.from}</b>` : "a fixed point"}; change the numbers on the left` : `<b>${any.name}</b> is a line: it follows its two ends`);
+  const key = sel.key >= 0 ? p.keys?.[sel.key] : undefined;
+  const posed = scene ? core.pose(scene.cast, now(), loop()).find((q) => q.part.name === p.name) : undefined;
+  const state = hiddenParts.has(p.name) ? " · hidden by you (eye)" : posed && !posed.frame ? " · not showing at this moment" : "";
+  if (PAINT.has(tool)) return void (box.innerHTML = `<b>${p.name}</b> · <b>${tool}</b> draws on it, here or in the pixel grid${posed && !posed.frame ? " · not showing at this moment: use the grid" : ""} · <b>v</b> goes back to moving`);
+  box.innerHTML = `<b>${p.name}</b> · drag moves ${key ? `<b>the key at ${key.t}s</b>` : "its base position"}${state}`;
 }
 
 function hit(ax: number, ay: number): string | null {
@@ -201,10 +253,42 @@ function offsetNow(part: Part): [number, number] {
   return [a.x - b.x, a.y - b.y];
 }
 
+/** With a drawing tool on, a press inside the selected part draws on the
+ *  drawing it is showing. False when the press is somewhere else. */
+function paintOnStage(e: MouseEvent, ax: number, ay: number): boolean {
+  const part = sprite();
+  const q = part && core.pose(cast, now(), loop()).find((o) => o.part.name === part.name);
+  if (!part || !q?.frame || !q.frameName) return false;
+  const inside = (x: number, y: number) => x >= q.x && y >= q.y && x < q.x + q.w && y < q.y + q.h;
+  if (!inside(ax, ay)) return false;
+  if (sel.frame !== q.frameName) {
+    sel.frame = q.frameName;
+    frameList();
+  }
+  const raw = part.frames[q.frameName];
+  const box = stage.getBoundingClientRect();
+  const turns = ((q.turn % 4) + 4) % 4;
+  paintFrom(e, (m) => {
+    // stage pixel -> pixel of the drawing as painted -> pixel of the drawing as stored
+    let x = Math.floor(((m.clientX - box.left) / zoom - q.x) / q.scale);
+    let y = Math.floor(((m.clientY - box.top) / zoom - q.y) / q.scale);
+    let w = q.frame![0].length;
+    let h = q.frame!.length;
+    for (let k = 0; k < turns; k++) {
+      [x, y] = [y, w - 1 - x];
+      [w, h] = [h, w];
+    }
+    if (q.flip) x = raw[0].length - 1 - x;
+    return [x, y];
+  });
+  return true;
+}
+
 stage.addEventListener("mousedown", (e) => {
   if (!scene) return;
   const ax = e.offsetX / zoom;
   const ay = e.offsetY / zoom;
+  if (PAINT.has(tool) && paintOnStage(e, ax, ay)) return;
   const name = hit(ax, ay);
   if (!name) return;
   if (!anyPart(name)) return status(`"${name}" is made in code (scene.ts); the Studio edits cast.json`);
@@ -212,6 +296,7 @@ stage.addEventListener("mousedown", (e) => {
   const part = sprite(name);
   if (!part) return;
   const posed = core.pose(cast, now(), loop());
+  if (PAINT.has(tool)) return;
   const parent = part.parent ? posed.find((q) => q.part.name === part.parent!.split(".")[0]) : undefined;
   const key = sel.key >= 0 ? part.keys?.[sel.key] : undefined;
   snapshot();
@@ -220,8 +305,10 @@ stage.addEventListener("mousedown", (e) => {
   const unit = key ? 1 : (parent?.scale ?? 1);
   const start = [...target];
   let moved = false;
-  status(key ? `dragging moves the key at ${key.t}s` : "dragging moves the part's base position");
+  let armed = false; // a click is not a drag: wait for a real pull
   const move = (m: MouseEvent) => {
+    if (!armed && Math.hypot(m.clientX - e.clientX, m.clientY - e.clientY) < 5) return;
+    armed = true;
     const dx = Math.round((m.clientX - e.clientX) / zoom / unit);
     const dy = Math.round((m.clientY - e.clientY) / zoom / unit);
     if (target[0] === start[0] + dx && target[1] === start[1] + dy) return;
@@ -250,13 +337,13 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLEl
   return node;
 }
 const row = (label: string, ...kids: Node[]): HTMLElement => el("div", { className: "row" }, el("label", {}, label), ...kids);
-const numIn = (value: number | undefined, set: (v: number | undefined) => void, step = 1): HTMLInputElement => {
-  const i = el("input", { type: "number", value: value === undefined ? "" : String(value), step: String(step) });
+const numIn = (value: number | undefined, set: (v: number | undefined) => void, step = 1, hint = ""): HTMLInputElement => {
+  const i = el("input", { type: "number", value: value === undefined ? "" : String(value), step: String(step), placeholder: hint, title: hint });
   i.onchange = () => set(i.value === "" ? undefined : Number(i.value));
   return i;
 };
-const textIn = (value: string | undefined, set: (v: string) => void): HTMLInputElement => {
-  const i = el("input", { type: "text", value: value ?? "" });
+const textIn = (value: string | undefined, set: (v: string) => void, hint = ""): HTMLInputElement => {
+  const i = el("input", { type: "text", value: value ?? "", placeholder: hint, title: hint });
   i.onchange = () => set(i.value.trim());
   return i;
 };
@@ -275,15 +362,27 @@ const jsonIn = (value: unknown, set: (v: unknown) => void): HTMLTextAreaElement 
 function parts(): void {
   const box = $("parts");
   box.replaceChildren();
-  const depth = (p: Part | Line): number => {
+  const depth = (p: Part | Line | Emit): number => {
     let d = 0;
-    for (let q: Part | Line | null = p; q && !core.isLine(q) && q.parent; q = anyPart(q.parent.split(".")[0])) d++;
+    for (let q: Part | Line | Emit | null = p; q && core.isSprite(q) && q.parent; q = anyPart(q.parent.split(".")[0])) d++;
     return d;
   };
   for (const p of cast.parts) {
-    const node = el("div", { className: `part${p.name === sel.part ? " sel" : ""}` }, "  ".repeat(depth(p)) + p.name + (core.isLine(p) ? "  ─ line" : ""));
+    const off = hiddenParts.has(p.name);
+    const node = el("div", { className: `part${p.name === sel.part ? " sel" : ""}${off ? " off" : ""}` }, "  ".repeat(depth(p)) + p.name + (core.isLine(p) ? "  ─ line" : core.isEmit(p) ? "  ∴ particles" : ""));
     node.style.whiteSpace = "pre";
     node.onclick = () => select(p.name);
+    if (core.isSprite(p)) {
+      const eye = el("span", { className: "eye", title: off ? "show it again" : "hide it while you work (it is still saved)" }, off ? "○" : "●");
+      eye.onclick = (e) => {
+        e.stopPropagation();
+        if (off) hiddenParts.delete(p.name);
+        else hiddenParts.add(p.name);
+        parts();
+        void sync();
+      };
+      node.append(eye);
+    }
     box.append(node);
   }
   for (const p of scene?.cast.parts ?? []) {
@@ -300,6 +399,8 @@ function rename(old: string, name: string): void {
       if (core.isLine(p)) {
         p.line.from = swap(p.line.from);
         p.line.to = swap(p.line.to);
+      } else if (core.isEmit(p)) {
+        if (typeof p.emit.from === "string") p.emit.from = swap(p.emit.from);
       } else if (p.parent) p.parent = swap(p.parent);
     }
     sel.part = name;
@@ -330,14 +431,53 @@ function props(): void {
     );
     return;
   }
+  if (core.isEmit(p)) {
+    const e = p.emit;
+    const range = (v: Span | undefined, key: "speed" | "angle" | "size" | "spread" | "shape" | "life", hint: string) =>
+      textIn(v === undefined ? "" : String(v), (text) => {
+        const nums = text.split(",").map(Number).filter((n) => !Number.isNaN(n));
+        (set(e, key) as (v: Span | undefined) => void)(!text.trim() || !nums.length ? undefined : nums.length > 1 ? [nums[0], nums[1]] : nums[0]);
+      }, hint);
+    const list = (v: number[] | undefined, key: "burst" | "between", hint: string) =>
+      textIn(v?.join(", ") ?? "", (text) => {
+        const nums = text.split(",").map(Number).filter((n) => !Number.isNaN(n));
+        set(e, key)(text.trim() && nums.length ? (nums as [number, number]) : undefined);
+      }, hint);
+    const flag = (key: "shrink") => {
+      const box = el("input", { type: "checkbox", checked: !!e[key] });
+      box.onchange = () => apply(() => (box.checked ? (e[key] = true) : delete e[key]));
+      return box;
+    };
+    box.append(
+      row("from", textIn(String(e.from), (v) => {
+        const nums = v.split(",").map(Number);
+        set(e, "from")(nums.length === 2 && nums.every((n) => !Number.isNaN(n)) ? (nums as [number, number]) : v);
+      }, "part.anchor or x, y")),
+      row("colors", textIn(e.colors.join(" "), (v) => set(e, "colors")(v.split(/[\s,]+/).filter(Boolean)), "palette keys")),
+      row("count", numIn(e.count, set(e, "count") as (v: number | undefined) => void)),
+      row("life", range(e.life, "life", "sec or shortest, longest")),
+      row("burst at", list(e.burst, "burst", "sec, sec… (empty: a stream)")),
+      row("between", list(e.between, "between", "start, end sec (stream)")),
+      row("speed", range(e.speed, "speed", "px/sec or min, max")),
+      row("angle", range(e.angle, "angle", "0 up · 90 right, or from, to")),
+      row("size", range(e.size, "size", "px or min, max")),
+      row("gravity", numIn(e.gravity, set(e, "gravity"), 1, "px/s²"), el("label", {}, "seed"), numIn(e.seed, set(e, "seed"))),
+      row("spread", range(e.spread, "spread", "px, or across, down")),
+      row("shape", range(e.shape, "shape", "wide, tall (1, 3 = a streak)")),
+      row("wobble", numIn(e.wobble, set(e, "wobble"), 1, "px"), el("label", {}, "blink"), numIn(e.blink, set(e, "blink"), 0.1, "sec")),
+      row("shrink", flag("shrink")),
+      row("layer z", numIn(p.z, set(p, "z"))),
+    );
+    return;
+  }
   const flip = el("input", { type: "checkbox", checked: !!p.flip });
   flip.onchange = () => apply(() => (flip.checked ? (p.flip = true) : delete p.flip));
   box.append(
     row("parent", textIn(p.parent, set(p, "parent") as (v: string) => void)),
-    row("at", numIn(p.at[0], (v) => apply(() => (p.at[0] = v ?? 0))), numIn(p.at[1], (v) => apply(() => (p.at[1] = v ?? 0)))),
-    row("scale", numIn(p.scale, set(p, "scale")), el("label", {}, "layer z"), numIn(p.z, set(p, "z"))),
-    row("flip", flip, el("label", {}, "turn"), numIn(p.turn, set(p, "turn"))),
-    row("repeat", numIn(p.repeat, set(p, "repeat")), el("label", {}, "delay"), numIn(p.delay, set(p, "delay"), 0.08)),
+    row("at x, y", numIn(p.at[0], (v) => apply(() => (p.at[0] = v ?? 0)), 1, "px"), numIn(p.at[1], (v) => apply(() => (p.at[1] = v ?? 0)), 1, "px")),
+    row("scale", numIn(p.scale, set(p, "scale"), 1, "same"), el("label", {}, "layer"), numIn(p.z, set(p, "z"), 1, "0")),
+    row("mirror", flip, el("label", {}, "turn"), numIn(p.turn, set(p, "turn"), 1, "0–3")),
+    row("repeat", numIn(p.repeat, set(p, "repeat"), 1, "×1"), el("label", {}, "delay"), numIn(p.delay, set(p, "delay"), 0.04, "sec")),
   );
   // sway: one row per axis, amount and seconds; empty amount = none
   for (const axis of ["x", "y"] as const) {
@@ -349,7 +489,7 @@ function props(): void {
         if (rest.length) p.sway = rest;
         else delete p.sway;
       });
-    box.append(row(`sway ${axis}`, numIn(cur?.amp, (v) => write(v, cur?.period)), el("label", {}, "every"), numIn(cur?.period, (v) => write(cur?.amp, v), 0.5)));
+    box.append(row(axis === "x" ? "sway ↔" : "sway ↕", numIn(cur?.amp, (v) => write(v, cur?.period), 1, "px"), el("label", {}, "every"), numIn(cur?.period, (v) => write(cur?.amp, v), 0.5, "sec")));
   }
   const rock = (amp: number | undefined, period: number | undefined) =>
     apply(() => {
@@ -357,9 +497,58 @@ function props(): void {
       else delete p.rock;
     });
   box.append(
-    row("rock", numIn(p.rock?.amp, (v) => rock(v, p.rock?.period)), el("label", {}, "every"), numIn(p.rock?.period, (v) => rock(p.rock?.amp, v), 0.5)),
-    row("anchors", jsonIn(p.anchors, set(p, "anchors") as (v: unknown) => void)),
+    row("rock", numIn(p.rock?.amp, (v) => rock(v, p.rock?.period), 1, "px"), el("label", {}, "every"), numIn(p.rock?.period, (v) => rock(p.rock?.amp, v), 0.5, "sec")),
   );
+  movesEditor(box, p);
+}
+
+/** What a new move of each kind starts as, and which fields it shows. */
+const MOVES: Record<Move["do"], { make: (t: number) => Move; fields: [string, string, string][] }> = {
+  jump: { make: (t) => ({ do: "jump", t, dur: 0.5, height: 10 }), fields: [["t", "at", "sec"], ["dur", "lasts", "sec"], ["height", "height", "px"], ["to", "lands", "x, y (empty: in place)"], ["bounces", "bounces", "0"]] },
+  go: { make: (t) => ({ do: "go", t, dur: 1, to: [20, 0] }), fields: [["t", "at", "sec"], ["dur", "lasts", "sec"], ["to", "to", "x, y"], ["step", "step", "px bob (a walk)"], ["ease", "ease", "inout"]] },
+  shake: { make: (t) => ({ do: "shake", t, dur: 0.4, by: 2 }), fields: [["t", "at", "sec"], ["dur", "lasts", "sec"], ["by", "by", "px"], ["axis", "axis", "x"]] },
+  swing: { make: () => ({ do: "swing", every: loop(), length: 20, angle: 30 }), fields: [["every", "every", "sec"], ["length", "string", "px"], ["angle", "angle", "degrees"], ["phase", "phase", "0–1"]] },
+  orbit: { make: () => ({ do: "orbit", every: loop(), radius: 6 }), fields: [["every", "every", "sec"], ["radius", "radius", "px or rx, ry"], ["phase", "phase", "0–1"]] },
+};
+function movesEditor(box: HTMLElement, p: Part): void {
+  box.append(el("h3", {}, "moves"));
+  (p.moves ?? []).forEach((m, i) => {
+    const bag = m as unknown as Record<string, unknown>;
+    const del = el("button", { title: "remove this move" }, "×");
+    del.onclick = () =>
+      apply(() => {
+        p.moves!.splice(i, 1);
+        if (!p.moves!.length) delete p.moves;
+      });
+    const line = el("div", { className: "row" }, el("b", {}, m.do), del);
+    line.style.marginTop = "6px";
+    box.append(line);
+    const cells: Node[] = [];
+    for (const [key, label, hint] of MOVES[m.do].fields) {
+      const cur = bag[key];
+      const input = textIn(cur === undefined ? "" : String(cur), (text) =>
+        apply(() => {
+          const nums = text.split(",").map(Number);
+          if (!text) delete bag[key];
+          else if (key === "ease" || key === "axis") bag[key] = text;
+          else if (nums.some(Number.isNaN)) return status(`"${text}" is not a number`, true);
+          else bag[key] = nums.length > 1 ? nums : nums[0];
+        }), hint);
+      input.style.width = key === "to" || key === "radius" ? "70px" : "46px";
+      cells.push(el("label", {}, label), input);
+    }
+    const fields = el("div", { className: "row" }, ...cells);
+    fields.style.flexWrap = "wrap";
+    box.append(fields);
+  });
+  const add = el("select", { title: "add a named motion" });
+  add.append(el("option", { value: "" }, "+ move…"));
+  for (const name of Object.keys(MOVES)) add.append(el("option", { value: name }, name));
+  add.onchange = () => {
+    const kind = add.value as Move["do"];
+    if (kind) apply(() => (p.moves = [...(p.moves ?? []), MOVES[kind].make(Math.min(localTime(p, now()), loop() / (p.repeat ?? 1) - 1))]));
+  };
+  box.append(el("div", { className: "row" }, add));
 }
 
 const freeName = (base: string): string => {
@@ -372,6 +561,21 @@ $("addpart").onclick = () => {
   const blank = Array.from({ length: 8 }, () => "........");
   if (apply(() => cast.parts.push({ name, at: [Math.round((scene?.width ?? 16) / 2) - 4, Math.round((scene?.height ?? 16) / 2) - 4], frames: { a: blank } }))) select(name);
 };
+$("addemit").onclick = () => {
+  const name = freeName("particles");
+  const from: string | [number, number] = sprite() ? sel.part : [Math.round((scene?.width ?? 16) / 2), Math.round((scene?.height ?? 16) / 2)];
+  const color = Object.keys(cast.palette)[0];
+  if (!color) return status("add a color to the palette first", true);
+  if (apply(() => cast.parts.push({ name, emit: { from, colors: [color], count: 30, life: 0.8, speed: [10, 30] } }))) select(name);
+};
+$("addline").onclick = () => {
+  const from = sprite();
+  const to = cast.parts.find((q) => core.isSprite(q) && q !== from);
+  const color = Object.keys(cast.palette)[0];
+  if (!from || !to || !color) return status("A line joins two parts: select the one it starts from; it will go to another part, and you can change both ends on the left.", true);
+  const name = freeName("line");
+  if (apply(() => cast.parts.push({ name, line: { from: from.name, to: to.name, color } }))) select(name);
+};
 $("duppart").onclick = () => {
   const p = anyPart();
   if (!p) return;
@@ -381,7 +585,11 @@ $("duppart").onclick = () => {
 };
 $("delpart").onclick = () => {
   const p = anyPart();
-  if (p && apply(() => cast.parts.splice(cast.parts.indexOf(p), 1))) select(cast.parts[0]?.name ?? "");
+  if (!p) return;
+  const uses = (ref: string | undefined) => ref === p.name || !!ref?.startsWith(p.name + ".");
+  const riders = cast.parts.filter((q) => (core.isLine(q) ? uses(q.line.from) || uses(q.line.to) : core.isEmit(q) ? typeof q.emit.from === "string" && uses(q.emit.from) : uses(q.parent))).map((q) => q.name);
+  if (riders.length) return status(`"${p.name}" cannot be deleted while ${riders.join(", ")} ${riders.length > 1 ? "depend" : "depends"} on it. Delete ${riders.length > 1 ? "those" : "that one"} first, or change ${riders.length > 1 ? "their" : "its"} parent.`, true);
+  if (apply(() => cast.parts.splice(cast.parts.indexOf(p), 1))) select(cast.parts[0]?.name ?? "");
 };
 const nudge = (by: number) => () => {
   const p = anyPart();
@@ -422,11 +630,13 @@ function frameList(): void {
   box.replaceChildren();
   const p = sprite();
   $<HTMLInputElement>("framename").value = p ? sel.frame : "";
-  if (!p) return void box.append(el("div", { className: "dim" }, anyPart() ? "a line has no drawings" : ""));
+  if (!p) return void box.append(el("div", { className: "dim" }, anyPart() ? "lines and particles have no drawings" : ""));
   for (const [name, rows] of Object.entries(p.frames)) {
     const thumb = el("canvas");
     paint(thumb, rows, Math.max(1, Math.floor(44 / Math.max(rows[0].length, rows.length))), false);
-    const node = el("div", { className: `frame${name === sel.frame ? " sel" : ""}`, draggable: true, title: "drag to reorder" }, thumb, name);
+    const first = name === Object.keys(p.frames)[0];
+    const node = el("div", { className: `frame${name === sel.frame ? " sel" : ""}`, draggable: true, title: first ? "shown when no key says otherwise · drag to reorder" : "drag to reorder" }, thumb, name);
+    if (first && Object.keys(p.frames).length > 1) node.append(el("small", {}, "default"));
     node.onclick = () => {
       sel.frame = name;
       frameList();
@@ -502,13 +712,16 @@ $<HTMLInputElement>("framename").onchange = (e) => {
 // ── pixels ─────────────────────────────────────────────────────────────────
 
 let pxSize = 12;
+let pxZoom = 0; // steps away from the automatic fit
+let hover: [number, number] | null = null;
 const rowsNow = (): string[] | null => sprite()?.frames[sel.frame] ?? null;
 
 function drawPix(preview?: string[]): void {
   const rows = preview ?? rowsNow();
   pix.style.display = rows ? "block" : "none";
   if (!rows) return;
-  pxSize = Math.max(3, Math.min(28, Math.floor(328 / rows[0].length), Math.floor(300 / rows.length)));
+  const fit = Math.max(3, Math.min(40, Math.floor(326 / rows[0].length), Math.floor(230 / rows.length)));
+  pxSize = Math.max(2, Math.round(fit * 1.4 ** pxZoom));
   paint(pix, rows, pxSize, true);
   const part = sprite()!;
   const g = pix.getContext("2d")!;
@@ -538,6 +751,10 @@ function drawPix(preview?: string[]): void {
     g.stroke();
     g.fillStyle = "#fff";
     g.fillText(name, cx + 6, cy - 4);
+  }
+  if (hover && !preview) {
+    g.strokeStyle = "#fff";
+    g.strokeRect(hover[0] * pxSize + 0.5, hover[1] * pxSize + 0.5, pxSize - 1, pxSize - 1);
   }
   $<HTMLInputElement>("pw").value = String(rows[0].length);
   $<HTMLInputElement>("ph").value = String(rows.length);
@@ -573,11 +790,31 @@ function flood(rows: string[], x: number, y: number, ch: string): void {
   }
 }
 
+let toolBefore = "move";
 function setTool(name: string): void {
+  if (name === "anchor" && tool !== "anchor") toolBefore = tool;
   tool = name;
   for (const b of document.querySelectorAll<HTMLButtonElement>("[data-tool]")) b.classList.toggle("on", b.dataset.tool === tool);
+  stage.style.cursor = PAINT.has(tool) ? "crosshair" : "default";
+  mode();
 }
-$("anchorbtn").onclick = () => setTool(tool === "anchor" ? "pencil" : "anchor");
+$("anchorbtn").onclick = () => {
+  if (tool === "anchor") return setTool(toolBefore);
+  if (!$<HTMLInputElement>("anchorname").value.trim()) return status("Type a name for the anchor first (hand, tip, spout…), then press place and click a pixel of the drawing.", true);
+  setTool("anchor");
+  status("click a pixel of the drawing to place the anchor");
+};
+function anchorList(): void {
+  const box = $("anchorlist");
+  box.replaceChildren();
+  const names = Object.keys(sprite()?.anchors ?? {});
+  for (const name of names) {
+    const chip = el("span", { className: "chip", title: "click to work on this anchor" }, name);
+    chip.onclick = () => ($<HTMLInputElement>("anchorname").value = name);
+    box.append(chip);
+  }
+  if (!names.length && sprite()) box.append(el("span", { className: "dim" }, "no anchors: named points a child, a line or the code can find"));
+}
 $("anchordel").onclick = () => {
   const part = sprite();
   const name = $<HTMLInputElement>("anchorname").value.trim();
@@ -591,13 +828,36 @@ $("onion").onchange = () => drawPix();
 for (const b of $("tools").querySelectorAll("button")) b.onclick = () => setTool(b.dataset.tool!);
 
 pix.addEventListener("contextmenu", (e) => e.preventDefault());
+pix.addEventListener("mousemove", (e) => {
+  const cell: [number, number] = [Math.floor(e.offsetX / pxSize), Math.floor(e.offsetY / pxSize)];
+  if (hover && hover[0] === cell[0] && hover[1] === cell[1]) return;
+  hover = cell;
+  if (!e.buttons) drawPix();
+});
+pix.addEventListener("mouseleave", () => {
+  hover = null;
+  drawPix();
+});
+$("pixin").onclick = () => {
+  pxZoom = Math.min(4, pxZoom + 1);
+  drawPix();
+};
+$("pixout").onclick = () => {
+  pxZoom = Math.max(-3, pxZoom - 1);
+  drawPix();
+};
 pix.addEventListener("mousedown", (e) => {
-  const rows = rowsNow();
-  if (!rows) return;
-  const cell = (m: MouseEvent): [number, number] => {
+  if (tool === "move") setTool("pencil"); // the grid is only for drawing
+  paintFrom(e, (m) => {
     const r = pix.getBoundingClientRect();
     return [Math.floor((m.clientX - r.left) / pxSize), Math.floor((m.clientY - r.top) / pxSize)];
-  };
+  });
+});
+/** Runs the current drawing tool from a mouse press; `cell` says which pixel
+ *  of the selected drawing the mouse is on (the grid and the stage differ). */
+function paintFrom(e: MouseEvent, cell: (m: MouseEvent) => [number, number]): void {
+  const rows = rowsNow();
+  if (!rows) return;
   let [x, y] = cell(e);
   if (tool === "anchor") {
     const part = sprite()!;
@@ -610,7 +870,8 @@ pix.addEventListener("mousedown", (e) => {
       else if (cur && Object.keys(part.frames).length > 1 && (cur[0] !== x || cur[1] !== y) && e.altKey) part.anchors![name] = { ...Object.fromEntries(Object.keys(part.frames).map((f) => [f, [...cur] as [number, number]])), [sel.frame]: [x, y] };
       else part.anchors = { ...part.anchors, [name]: [x, y] };
     });
-    return status(`anchor "${name}" placed. Alt-click on another drawing to give it its own point there`);
+    setTool(toolBefore);
+    return status(`anchor "${name}" placed. To give another drawing its own point: select it, press place, alt-click`);
   }
   if (tool === "picker" || e.button === 2) {
     ink = rows[y]?.[x] ?? ".";
@@ -646,7 +907,7 @@ pix.addEventListener("mousedown", (e) => {
   };
   addEventListener("mousemove", move);
   addEventListener("mouseup", up);
-});
+}
 
 function resize(): void {
   const p = sprite();
@@ -685,7 +946,7 @@ function palette(): void {
     node.style.background = color ?? "#1b1b1b";
     node.onclick = () => {
       ink = key;
-      if (tool === "eraser" || tool === "picker") setTool("pencil");
+      if (tool !== "fill" && tool !== "line") setTool("pencil");
       palette();
     };
     if (color) node.ondblclick = () => recolor(key);
@@ -727,10 +988,10 @@ function recolor(key: string, save = true): void {
 const GUT = 130;
 const ROW = 18;
 const HEAD = 20;
-const tracks = (): Part[] => cast.parts.filter((p): p is Part => !core.isLine(p));
+const tracks = (): Part[] => cast.parts.filter(core.isSprite);
 const tlWidth = (): number => $("tlwrap").clientWidth;
-const xOf = (t: number): number => GUT + (t / loop()) * (tlWidth() - GUT - 14);
-const tOf = (x: number): number => Math.max(0, Math.min(loop(), ((x - GUT) / (tlWidth() - GUT - 14)) * loop()));
+const xOf = (t: number): number => GUT + (t / loop()) * (tlWidth() - GUT - 30);
+const tOf = (x: number): number => Math.max(0, Math.min(loop(), ((x - GUT) / (tlWidth() - GUT - 30)) * loop()));
 
 function drawTimeline(): void {
   const rows = tracks();
@@ -753,6 +1014,7 @@ function drawTimeline(): void {
     g.fillStyle = "#888";
     g.fillText(`${s}s`, xOf(s) + 3, 9);
   }
+  const chosen = picked;
   rows.forEach((p, i) => {
     const y = HEAD + i * ROW;
     if (p.name === sel.part) {
@@ -762,12 +1024,24 @@ function drawTimeline(): void {
     g.fillStyle = p.name === sel.part ? ACCENT : "#aaa";
     g.fillText(p.name.slice(0, 17), 8, y + ROW / 2);
     const span = loop() / (p.repeat ?? 1);
+    // moves: a bar while it lasts, a dotted line when it never stops
+    for (const m of p.moves ?? []) {
+      g.fillStyle = "#7a5646";
+      if (m.do === "swing" || m.do === "orbit") {
+        for (let x = xOf(0); x < xOf(loop()); x += 6) g.fillRect(x, y + ROW - 4, 3, 1);
+        continue;
+      }
+      for (let rep = 0; rep < (p.repeat ?? 1); rep++) {
+        const t0 = m.t + rep * span + (p.delay ?? 0);
+        g.fillRect(xOf(t0), y + ROW - 5, Math.max(2, xOf(t0 + m.dur) - xOf(t0)), 3);
+      }
+    }
     (p.keys ?? []).forEach((k, ki) => {
       for (let rep = 0; rep < (p.repeat ?? 1); rep++) {
         const t = (k.t + rep * span + (p.delay ?? 0)) % loop();
         const x = xOf(t);
         const cy = y + ROW / 2;
-        const picked = p.name === sel.part && ki === sel.key && rep === 0;
+        const picked = p.name === sel.part && rep === 0 && (ki === sel.key || chosen.has(k));
         g.beginPath();
         g.moveTo(x, cy - 5);
         g.lineTo(x + 5, cy);
@@ -785,7 +1059,16 @@ function drawTimeline(): void {
   });
   g.fillStyle = "#fff";
   g.fillRect(Math.round(xOf(now())), 0, 1, h);
+  // keep the selected row in view
+  const i = rows.findIndex((p) => p.name === sel.part);
+  const wrap = $("tlwrap");
+  if (i >= 0 && sel.part !== scrolledTo) {
+    scrolledTo = sel.part;
+    const y = HEAD + i * ROW;
+    if (y < wrap.scrollTop + HEAD || y + ROW > wrap.scrollTop + wrap.clientHeight) wrap.scrollTop = Math.max(0, y - wrap.clientHeight / 2);
+  }
 }
+let scrolledTo = "";
 
 function keyAt(p: Part, x: number): number {
   return (p.keys ?? []).findIndex((k) => Math.abs(xOf((k.t + (p.delay ?? 0)) % loop()) - x) <= 6);
@@ -809,14 +1092,23 @@ timeline.addEventListener("mousedown", (e) => {
   const ki = p ? keyAt(p, e.offsetX) : -1;
   if (p && ki >= 0) {
     const key = p.keys![ki];
-    select(p.name, ki);
+    if (e.shiftKey && p.name === sel.part && picked.has(key) && picked.size > 1) {
+      picked.delete(key); // shift-click on a picked key lets it go
+      return select(p.name, p.keys!.indexOf([...picked][0]), true);
+    }
+    select(p.name, ki, e.shiftKey || picked.has(key));
     snapshot();
     let moved = false;
     const span = loop() / (p.repeat ?? 1);
     const move = (m: MouseEvent) => {
       const t = Math.min(snap(span) - 1 / fps(), localTime(p, tOf(m.clientX - left)));
-      if (t === key.t || p.keys!.some((k) => k !== key && Math.abs(k.t - t) < 1e-6)) return;
-      key.t = +t.toFixed(4);
+      const dt = t - key.t;
+      const group = [...picked];
+      const last = snap(span) - 1 / fps();
+      // the whole group moves, or nothing does
+      if (!dt || group.some((k) => k.t + dt < -1e-6 || k.t + dt > last + 1e-6)) return;
+      if (p.keys!.some((k) => !picked.has(k) && group.some((q) => Math.abs(q.t + dt - k.t) < 1e-6))) return;
+      for (const k of group) k.t = +Math.max(0, k.t + dt).toFixed(4);
       p.keys!.sort((a, b) => a.t - b.t);
       sel.key = p.keys!.indexOf(key);
       moved = true;
@@ -826,7 +1118,7 @@ timeline.addEventListener("mousedown", (e) => {
     const up = () => {
       removeEventListener("mousemove", move);
       removeEventListener("mouseup", up);
-      if (!moved) cast = JSON.parse(undoStack.pop()!);
+      if (!moved) undoStack.pop(); // nothing changed: keep the same objects, the picked keys point at them
       panels();
     };
     addEventListener("mousemove", move);
@@ -898,7 +1190,10 @@ function keyProps(): void {
   const turn = numIn(k.turn, (v) => apply(() => (v === undefined ? delete k.turn : (k.turn = v))));
   turn.min = "0";
   turn.max = "3";
-  box.append(row("at second", time), row("drawing", frameSel), row("turn", turn, el("span", { className: "dim" }, "quarter turns, empty = keep")), row("moves", moves));
+  const flipSel = el("select");
+  for (const [value, label] of [["", "(keep)"], ["yes", "mirrored"], ["no", "not mirrored"]]) flipSel.append(el("option", { value, selected: (k.flip === undefined ? "" : k.flip ? "yes" : "no") === value }, label));
+  flipSel.onchange = () => apply(() => (flipSel.value ? (k.flip = flipSel.value === "yes") : delete k.flip));
+  box.append(row("at second", time), row("drawing", frameSel), row("turn", turn, el("span", { className: "dim" }, "quarter turns, empty = keep")), row("mirror", flipSel), row("moves", moves));
   if (k.at) {
     box.append(
       row("offset", numIn(k.at[0], (v) => apply(() => (k.at![0] = v ?? 0))), numIn(k.at[1], (v) => apply(() => (k.at![1] = v ?? 0)))),
@@ -915,10 +1210,13 @@ function panels(): void {
   const p = sprite();
   if (p && !(sel.frame in p.frames)) sel.frame = Object.keys(p.frames)[0];
   if (p && sel.key >= (p.keys?.length ?? 0)) sel.key = -1;
+  for (const k of picked) if (!p?.keys?.includes(k)) picked.delete(k);
+  if (p && sel.key >= 0 && !picked.size) picked.add(p.keys![sel.key]);
   parts();
   props();
   frameList();
   drawPix();
+  anchorList();
   palette();
   drawTimeline();
   keyProps();
@@ -946,7 +1244,7 @@ async function save(): Promise<void> {
   const problem = valid();
   if (problem) return status(`not saved: ${problem}`, true);
   saving = true;
-  const res = await fetch("/api/save", { method: "POST", body: JSON.stringify(cast) });
+  const res = await fetch(`/api/save?c=${CLIENT}`, { method: "POST", body: JSON.stringify(cast) });
   savedText = (await res.json()).text;
   setTimeout(() => (saving = false), 400);
   status(`saved ${CAST_PATH}`);
@@ -960,6 +1258,7 @@ function setPlaying(on: boolean): void {
   playing = on;
   origin = performance.now() - (frame * 1000) / fps();
   top();
+  drawStage(); // the selection box steps aside while it plays
 }
 $("play").onclick = () => setPlaying(!playing);
 function tick(): void {
@@ -980,6 +1279,20 @@ function setZoom(z: number): void {
   drawStage();
   top();
 }
+function fitZoom(): void {
+  if (!scene) return;
+  const c = $("center");
+  setZoom(Math.floor(Math.min((c.clientWidth - 60) / scene.width, (c.clientHeight - 60) / scene.height)));
+}
+$("fit").onclick = fitZoom;
+const help = (on?: boolean) => {
+  const box = $("help");
+  box.style.display = (on ?? box.style.display !== "grid") ? "grid" : "none";
+};
+$("helpbtn").onclick = () => help();
+$("help").onclick = (e) => {
+  if (e.target === $("help")) help(false);
+};
 $("zoomin").onclick = () => setZoom(zoom + 1);
 $("zoomout").onclick = () => setZoom(zoom - 1);
 $("center").addEventListener("wheel", (e) => {
@@ -1000,7 +1313,40 @@ addEventListener("keydown", (e) => {
     e.preventDefault();
     return e.shiftKey ? redo() : undo();
   }
+  if (mod && e.key === "c") {
+    const p = sprite();
+    const keys = (p?.keys ?? []).filter((k) => picked.has(k));
+    if (!keys.length) return;
+    clipboard = JSON.parse(JSON.stringify(keys));
+    return status(`${keys.length} key${keys.length > 1 ? "s" : ""} copied: select a part, put the playhead where they should start, cmd+v`);
+  }
+  if (mod && e.key === "v") {
+    const p = sprite();
+    if (!p || !clipboard.length) return;
+    const span = loop() / (p.repeat ?? 1);
+    const base = localTime(p, now()) - clipboard[0].t;
+    const fresh: Key[] = [];
+    for (const k of clipboard) {
+      const t = +snap(k.t + base).toFixed(4);
+      if (t >= span) continue;
+      const copy: Key = { ...JSON.parse(JSON.stringify(k)), t };
+      if (copy.frame && copy.frame !== "none" && !(copy.frame in p.frames)) delete copy.frame; // another part's drawing
+      if (copy.frame !== undefined || copy.at || copy.turn !== undefined) fresh.push(copy);
+    }
+    if (!fresh.length) return status("nothing to paste here: the copied keys only name drawings this part does not have", true);
+    const ok = apply(() => (p.keys = [...(p.keys ?? []).filter((k) => !fresh.some((f) => Math.abs(f.t - k.t) < 1e-6)), ...fresh].sort((a, b) => a.t - b.t)));
+    if (ok) {
+      picked.clear();
+      for (const f of fresh) picked.add(f);
+      select(p.name, p.keys!.indexOf(fresh[0]), true);
+      status(`${fresh.length} key${fresh.length > 1 ? "s" : ""} pasted`);
+    }
+    return;
+  }
   if (mod) return;
+  if (e.key === "?") return help();
+  if (e.key === "Escape") return help(false);
+  if (e.key === "0") return fitZoom();
   const step = (d: number) => {
     setPlaying(false);
     frame = (frame + d + frames()) % frames();
@@ -1015,9 +1361,12 @@ addEventListener("keydown", (e) => {
   else if (e.key === "ArrowLeft") step(-1);
   else if (e.key === "Backspace" || e.key === "Delete") {
     const p = sprite();
-    if (p && sel.key >= 0 && apply(() => p.keys!.splice(sel.key, 1))) select(p.name);
+    if (p && picked.size && apply(() => {
+      p.keys = p.keys!.filter((k) => !picked.has(k));
+      if (!p.keys.length) delete p.keys;
+    })) select(p.name);
   } else {
-    const pick = { b: "pencil", e: "eraser", g: "fill", l: "line", i: "picker" }[e.key];
+    const pick = { v: "move", b: "pencil", e: "eraser", g: "fill", l: "line", i: "picker" }[e.key];
     if (pick) setTool(pick);
   }
 });
@@ -1056,12 +1405,8 @@ new EventSource("/events").addEventListener("change", async (e) => {
 savedText = (await (await fetch("/api/cast")).json()).text;
 cast = JSON.parse(savedText);
 await sync();
-const loaded = scene as Scene | null;
-if (loaded) {
-  const c = $("center");
-  zoom = Math.max(1, Math.floor(Math.min((c.clientWidth - 60) / loaded.width, (c.clientHeight - 60) / loaded.height)));
-}
-setTool("pencil");
+fitZoom();
+setTool("move");
 ink = Object.keys(cast.palette)[0] ?? ".";
 select(cast.parts[0]?.name ?? "");
 tick();

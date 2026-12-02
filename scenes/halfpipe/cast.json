@@ -115,76 +115,42 @@
    ]
   },
   {
-   "name": "dust-0",
-   "at": [96, 146],
-   "scale": 2,
-   "frames": {
-    "a": [
+   "name": "dust-out",
+   "emit": {
+    "from": "skater.board",
+    "between": [0.8, 1.24],
+    "count": 14,
+    "life": 0.45,
+    "colors": [
      "W"
-    ]
-   },
-   "delay": 0.8,
-   "repeat": 2,
-   "keys": [
-    { "t": 0, "frame": "none", "at": [ 0, 0 ], "ease": "hold" },
-    { "t": 0.04, "frame": "a", "at": [ -8, 0 ], "ease": "hold" },
-    { "t": 0.4, "at": [ -14, -6 ], "ease": "out" },
-    { "t": 0.44, "frame": "none" }
-   ]
+    ],
+    "speed": [8, 30],
+    "angle": [-70, 70],
+    "gravity": 40,
+    "size": [1, 2],
+    "spread": 3,
+    "shrink": true,
+    "seed": 1
+   }
   },
   {
-   "name": "dust-1",
-   "at": [96, 146],
-   "scale": 2,
-   "frames": {
-    "a": [
+   "name": "dust-back",
+   "emit": {
+    "from": "skater.board",
+    "between": [2.8, 3.24],
+    "count": 14,
+    "life": 0.45,
+    "colors": [
      "W"
-    ]
-   },
-   "delay": 0.96,
-   "repeat": 2,
-   "keys": [
-    { "t": 0, "frame": "none", "at": [ 0, 0 ], "ease": "hold" },
-    { "t": 0.04, "frame": "a", "at": [ 13, 0 ], "ease": "hold" },
-    { "t": 0.4, "at": [ 20, -8 ], "ease": "out" },
-    { "t": 0.44, "frame": "none" }
-   ]
-  },
-  {
-   "name": "dust-2",
-   "at": [96, 146],
-   "scale": 2,
-   "frames": {
-    "a": [
-     "W"
-    ]
-   },
-   "delay": 1.12,
-   "repeat": 2,
-   "keys": [
-    { "t": 0, "frame": "none", "at": [ 0, 0 ], "ease": "hold" },
-    { "t": 0.04, "frame": "a", "at": [ -18, 0 ], "ease": "hold" },
-    { "t": 0.4, "at": [ -26, -10 ], "ease": "out" },
-    { "t": 0.44, "frame": "none" }
-   ]
-  },
-  {
-   "name": "dust-3",
-   "at": [96, 146],
-   "scale": 2,
-   "frames": {
-    "a": [
-     "W"
-    ]
-   },
-   "delay": 1.28,
-   "repeat": 2,
-   "keys": [
-    { "t": 0, "frame": "none", "at": [ 0, 0 ], "ease": "hold" },
-    { "t": 0.04, "frame": "a", "at": [ 23, 0 ], "ease": "hold" },
-    { "t": 0.4, "at": [ 32, -12 ], "ease": "out" },
-    { "t": 0.44, "frame": "none" }
-   ]
+    ],
+    "speed": [8, 30],
+    "angle": [-70, 70],
+    "gravity": 40,
+    "size": [1, 2],
+    "spread": 3,
+    "shrink": true,
+    "seed": 2
+   }
   }
  ]
 }

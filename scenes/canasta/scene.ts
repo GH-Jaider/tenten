@@ -5,7 +5,7 @@
  * him sideways while his own keys handle the dips and hops. Compare against
  * docs/refs/clawd-canasta-claro.png.
  */
-import { halftone, noise2, orbit, scene, smoothstep, type Cast } from "#tenten";
+import { halftone, noise2, orbit, scene, smoothstep, type Cast } from "tenten";
 import cast from "./cast.json" with { type: "json" };
 
 const LOOP = 8;

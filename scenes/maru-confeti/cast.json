@@ -1,0 +1,240 @@
+{
+ "palette": {
+  "G": "#6aa05e",
+  "L": "#d9e8b0",
+  "W": "#f2efe4",
+  "E": "#1c1710",
+  "P": "#e08a8a",
+  "K": "#e8c46a",
+  "B": "#8fc0d9",
+  "M": "#467a4f",
+  "D": "#2a4a31"
+ },
+ "parts": [
+  {
+   "name": "lirio",
+   "at": [48, 112],
+   "scale": 4,
+   "frames": {
+    "hoja": [
+     "......MMMMMMMMMMMMMMMM......",
+     "..MMMMMMMMMMMMMMMMMMMMMMMM..",
+     "MMMMMMMMMMMMMMMMMMMMMMM.MMMM",
+     ".DDDDDDDDDDDDDDDDDDDDD...DD."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "hoja", "at": [0, 0] },
+    { "t": 1.04, "at": [0, 0] },
+    { "t": 1.2, "at": [0, 1], "ease": "inout" },
+    { "t": 1.36, "at": [0, 2], "ease": "in" },
+    { "t": 1.6, "at": [0, -1], "ease": "out" },
+    { "t": 1.84, "at": [0, 0], "ease": "inout" },
+    { "t": 2.08, "at": [0, 0] },
+    { "t": 2.16, "at": [0, 3], "ease": "out" },
+    { "t": 2.4, "at": [0, -1], "ease": "inout" },
+    { "t": 2.6, "at": [0, 0], "ease": "inout" }
+   ],
+   "sway": [
+    { "axis": "y", "amp": 1, "period": 2 }
+   ]
+  },
+  {
+   "name": "maru",
+   "at": [68, 80],
+   "scale": 4,
+   "frames": {
+    "idle": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "respira": [
+     "....................",
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "carga": [
+     "....................",
+     "....................",
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GWEG....GEWG.....",
+     ".GGGGGGGGGGGGGGGG...",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGG.GG....GG.GGGGG."
+    ],
+    "salta": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGLLLLLLLLLLGG....",
+     "..GGLLLLLLLLLLGG....",
+     "...GGLLLLLLLLGG.....",
+     "...GG........GG.....",
+     "..GGG........GGG...."
+    ],
+    "gira": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGLLLLLLLLLLGG....",
+     "..GGLLLLLLLLLLGG....",
+     "...GGG......GGG.....",
+     "...................."
+    ],
+    "agachada": [
+     "....................",
+     "....................",
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     ".GGGGGGGGGGGGGGGG...",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGGLLLLLLLLLLLLGGG.",
+     "GGGG.GG....GG.GGGGG."
+    ],
+    "alza": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "GGGGGGGGGGGGGGGGGG..",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG..........GGGG.."
+    ],
+    "celebra": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "GG.GGGG....GGGG.GG..",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG..........GGGG.."
+    ],
+    "celebra-alto": [
+     "G...GG......GG...G..",
+     ".G.GEEG....GEEG.G...",
+     "..GGGGG....GGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG..........GGGG.."
+    ],
+    "feliz": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ]
+   },
+   "anchors": {
+    "mano-izq": { "celebra-alto": [0, 0], "celebra": [0, 2], "alza": [0, 4] },
+    "mano-der": { "celebra-alto": [17, 0], "celebra": [17, 2], "alza": [17, 4] }
+   },
+   "keys": [
+    { "t": 0, "frame": "idle", "at": [0, 0], "turn": 0 },
+    { "t": 0.24, "frame": "respira" },
+    { "t": 0.48, "frame": "idle" },
+    { "t": 0.72, "frame": "respira" },
+    { "t": 0.96, "frame": "idle" },
+    { "t": 1.04, "at": [0, 0] },
+    { "t": 1.08, "frame": "respira" },
+    { "t": 1.16, "frame": "carga" },
+    { "t": 1.2, "at": [0, 1], "ease": "inout" },
+    { "t": 1.36, "frame": "salta", "at": [0, 2], "ease": "in" },
+    { "t": 1.44, "frame": "gira" },
+    { "t": 1.52, "at": [16, -20], "ease": "hold", "turn": 1 },
+    { "t": 1.68, "at": [-8, -4], "ease": "hold", "turn": 2 },
+    { "t": 1.8, "at": [20, -28], "ease": "hold", "turn": 3 },
+    { "t": 1.96, "frame": "salta", "at": [0, 0], "ease": "hold", "turn": 0 },
+    { "t": 2.08, "frame": "agachada", "at": [0, 0] },
+    { "t": 2.16, "at": [0, 3], "ease": "out" },
+    { "t": 2.2, "frame": "alza" },
+    { "t": 2.24, "frame": "celebra" },
+    { "t": 2.28, "frame": "celebra-alto" },
+    { "t": 2.4, "at": [0, -1], "ease": "inout" },
+    { "t": 2.56, "frame": "celebra" },
+    { "t": 2.6, "at": [0, 0], "ease": "inout" },
+    { "t": 2.84, "frame": "celebra-alto" },
+    { "t": 3.12, "frame": "celebra" },
+    { "t": 3.4, "frame": "celebra-alto" },
+    { "t": 3.6, "frame": "celebra" },
+    { "t": 3.68, "frame": "alza" },
+    { "t": 3.76, "frame": "feliz" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 1.36, "dur": 0.72, "height": 44 }
+   ],
+   "sway": [
+    { "axis": "x", "amp": 3, "period": 1 },
+    { "axis": "y", "amp": 1, "period": 2 }
+   ]
+  },
+  {
+   "name": "confeti-izq",
+   "z": 1,
+   "emit": {
+    "from": "maru.mano-izq",
+    "burst": [2.28],
+    "count": 24,
+    "life": 1.7,
+    "colors": ["P", "K", "B", "W"],
+    "speed": [90, 190],
+    "angle": [-55, -5],
+    "gravity": 300,
+    "size": [2, 3],
+    "shape": [2, 1],
+    "wobble": 3,
+    "spread": 3,
+    "seed": 1
+   }
+  },
+  {
+   "name": "confeti-der",
+   "z": 1,
+   "emit": {
+    "from": "maru.mano-der",
+    "burst": [2.28],
+    "count": 24,
+    "life": 1.7,
+    "colors": ["P", "K", "B", "W"],
+    "speed": [90, 190],
+    "angle": [5, 55],
+    "gravity": 300,
+    "size": [2, 3],
+    "shape": [2, 1],
+    "wobble": 3,
+    "spread": 3,
+    "seed": 2
+   }
+  }
+ ]
+}

@@ -1,11 +1,11 @@
 <!doctype html>
 <meta charset="utf-8">
 <title>tenten studio · {{scene}}</title>
-<script type="importmap">{"imports":{"#tenten":"/src/core/index.ts"}}</script>
+<script type="importmap">{"imports":{"tenten":"/@tenten/core/index.ts","#tenten":"/@tenten/core/index.ts"}}</script>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #151515; color: #d6d6d6; font: 12px ui-monospace, Menlo, monospace; overflow: hidden; }
-  body { display: grid; grid-template: 34px 1fr 190px / 240px 1fr 348px; }
+  body { display: grid; grid-template: 34px 1fr 236px / 250px 1fr 348px; }
   #top { grid-column: 1 / 4; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-bottom: 1px solid #2c2c2c; }
   #top b { color: #d28d6f; }
   #left, #right { background: #1b1b1b; overflow: auto; padding: 8px; }
@@ -45,8 +45,28 @@
   #palette { display: flex; gap: 4px; flex-wrap: wrap; }
   .sw { width: 22px; height: 22px; border: 2px solid #1b1b1b; outline: 1px solid #444; cursor: pointer; display: grid; place-items: center; font-size: 10px; }
   .sw.sel { outline: 2px solid #fff; }
-  #status { margin-left: auto; color: #888; max-width: 55%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #status.err { color: #ff9d7a; }
+  #status { margin-left: auto; color: #888; max-width: 40%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #error { display: none; position: absolute; left: 262px; right: 360px; top: 42px; z-index: 5; background: #2a1712; border: 1px solid #ff9d7a; color: #ffc3ad; padding: 8px 28px 8px 10px; white-space: pre-wrap; line-height: 1.5; cursor: pointer; }
+  #error::after { content: "×"; position: absolute; right: 9px; top: 5px; color: #ff9d7a; }
+  #mode { position: sticky; left: 0; top: 0; align-self: start; justify-self: start; grid-area: 1 / 1; margin: 8px; padding: 3px 8px; background: #1b1b1bdd; border: 1px solid #333; color: #aaa; z-index: 2; pointer-events: none; }
+  #mode b { color: #d28d6f; font-weight: normal; }
+  #stagebox { grid-area: 1 / 1; }
+  #help { display: none; position: absolute; inset: 0; z-index: 10; background: #000a; place-items: center; }
+  #help > div { background: #1b1b1b; border: 1px solid #555; padding: 18px 24px; max-width: 760px; max-height: 86vh; overflow: auto; line-height: 1.7; }
+  #help h2 { margin: 0 0 8px; font: inherit; color: #d28d6f; }
+  #help table { border-collapse: collapse; margin-bottom: 12px; }
+  #help td { padding: 1px 18px 1px 0; vertical-align: top; }
+  #help td:first-child { color: #fff; white-space: nowrap; }
+  kbd { border: 1px solid #555; padding: 0 5px; background: #232223; }
+  .eye { float: right; opacity: 0.5; padding: 0 3px; }
+  .eye:hover { opacity: 1; }
+  .part.off { color: #666; }
+  .chip { border: 1px solid #444; padding: 1px 6px; cursor: pointer; }
+  .chip:hover { border-color: #d28d6f; }
+  .frame small { display: block; color: #d28d6f; }
+  #pixwrap { max-height: 250px; overflow: auto; margin: 6px 0; }
+  #pix { margin: 0 !important; }
+  input::placeholder { color: #666; }
   #dirty { color: #d28d6f; }
 </style>
 <body data-scene="{{scene}}">
@@ -55,37 +75,59 @@
   <button id="play">play</button><span id="clock"></span>
   <button id="zoomout">−</button><span id="zoomv"></span><button id="zoomin">+</button>
   <button id="undo" title="cmd+z">undo</button><button id="redo" title="shift+cmd+z">redo</button>
+  <button id="fit" title="fit the stage to the window (0)">fit</button>
   <button id="save" title="cmd+s">save</button><span id="dirty"></span>
+  <button id="helpbtn" title="shortcuts and how it works (?)">?</button>
   <span id="status"></span>
 </div>
 <div id="left">
   <h3>parts</h3>
-  <div class="row"><button id="addpart">+ part</button><button id="duppart">dup</button><button id="delpart">del</button><button id="uppart">↑</button><button id="downpart">↓</button></div>
+  <div class="row"><button id="addpart">+ part</button><button id="addemit" title="little squares that fly out of a part: sparks, confetti, dust">+ particles</button><button id="addline" title="a line between two parts">+ line</button></div>
+  <div class="row"><button id="duppart">dup</button><button id="delpart">del</button><button id="uppart">↑</button><button id="downpart">↓</button></div>
   <div id="parts"></div>
   <h3>selected part</h3>
   <div id="props"></div>
 </div>
-<div id="center"><div id="stagebox"><canvas id="stage"></canvas><canvas id="overlay"></canvas></div></div>
+<div id="error" title="click to dismiss"></div>
+<div id="center"><div id="mode"></div><div id="stagebox"><canvas id="stage"></canvas><canvas id="overlay"></canvas></div></div>
 <div id="right">
   <h3>drawings</h3>
   <div id="frames"></div>
   <div class="row"><button id="addframe">+ new</button><button id="dupframe">dup</button><button id="delframe">del</button><label>name</label><input id="framename" type="text"></div>
   <h3>pixels</h3>
   <div class="row" id="tools">
-    <button data-tool="pencil" title="b">pencil</button><button data-tool="eraser" title="e">eraser</button><button data-tool="fill" title="g">fill</button><button data-tool="line" title="l">line</button><button data-tool="picker" title="i">picker</button>
+    <button data-tool="move" title="v — drag parts on the stage">move</button><button data-tool="pencil" title="b">pencil</button><button data-tool="eraser" title="e">eraser</button><button data-tool="fill" title="g">fill</button><button data-tool="line" title="l">line</button><button data-tool="picker" title="i">picker</button>
   </div>
+  <div id="palette" style="margin:6px 0"></div>
   <div class="row"><label><input id="onion" type="checkbox"> ghost of the drawing before</label></div>
-  <canvas id="pix"></canvas>
-  <div class="row"><label>size</label><input id="pw" type="number" min="1"><span>×</span><input id="ph" type="number" min="1">
-    <label>shift</label><button data-shift="-1,0">←</button><button data-shift="0,-1">↑</button><button data-shift="0,1">↓</button><button data-shift="1,0">→</button></div>
-  <div class="row"><label>anchor</label><input id="anchorname" type="text" placeholder="hand" style="width:90px"><button data-tool="anchor" id="anchorbtn" title="click a pixel to place it">place</button><button id="anchordel">remove</button></div>
-  <h3>palette</h3>
-  <div id="palette"></div>
+  <div id="pixwrap"><canvas id="pix"></canvas></div>
+  <div class="row"><label>zoom</label><button id="pixout">−</button><button id="pixin">+</button><label>size</label><input id="pw" type="number" min="1" title="width in pixels"><span>×</span><input id="ph" type="number" min="1" title="height in pixels"></div>
+  <div class="row"><label>shift</label><button data-shift="-1,0">←</button><button data-shift="0,-1">↑</button><button data-shift="0,1">↓</button><button data-shift="1,0">→</button></div>
+  <div class="row"><label>anchor</label><input id="anchorname" type="text" placeholder="hand" style="width:90px"><button data-tool="anchor" id="anchorbtn" title="then click a pixel of the drawing">place</button><button id="anchordel">remove</button></div>
+  <div class="row" id="anchorlist"></div>
   <input id="colorpick" type="color" style="position:absolute;opacity:0;width:1px;height:1px;border:0;padding:0">
 </div>
 <div id="bottom">
   <div id="tlwrap"><canvas id="timeline"></canvas></div>
   <div id="keyprops"></div>
 </div>
-<script type="module" src="/src/studio/main.ts"></script>
+<div id="help"><div>
+  <h2>tenten studio</h2>
+  <p>You are editing <b>cast.json</b>: the parts of the scene, their drawings and their keys in time. Nothing is written until you save. The background is code (scene.ts) and is not edited here.</p>
+  <table>
+    <tr><td>stage</td><td>click a part to select it · drag to move it · <kbd>alt</kbd>+drag or middle-drag pans · <kbd>ctrl/cmd</kbd>+wheel zooms · <kbd>0</kbd> fits</td></tr>
+    <tr><td>what a drag moves</td><td>with no key selected: where the part lives (its base position). With a key selected: that key's offset. The label on the stage says which.</td></tr>
+    <tr><td>pixels</td><td>draw on the stage or in the grid · <kbd>v</kbd> move · <kbd>b</kbd> pencil · <kbd>e</kbd> eraser · <kbd>g</kbd> fill · <kbd>l</kbd> line · <kbd>i</kbd> picker · right-click picks a color · double-click a swatch to change it</td></tr>
+    <tr><td>moves</td><td>named motions on the selected part (left panel): jump, go, shake, swing, orbit. They add to the keys.</td></tr>
+    <tr><td>particles</td><td><b>+ particles</b> adds an emitter on the selected part; its numbers are on the left. A value like <kbd>10, 30</kbd> is a range.</td></tr>
+    <tr><td>drawings</td><td>drag a thumbnail to reorder. The first one is what the part shows when no key says otherwise.</td></tr>
+    <tr><td>timeline</td><td>click a key to edit it · drag it to retime · double-click a row to add one · <kbd>shift</kbd>+click picks several keys: they drag together · <kbd>cmd</kbd>+<kbd>c</kbd> copies them, <kbd>cmd</kbd>+<kbd>v</kbd> pastes at the playhead of the selected part · <kbd>delete</kbd> removes the picked keys · bars under a row are moves · ◆ moves the part, ◇ only changes its drawing</td></tr>
+    <tr><td>time</td><td><kbd>space</kbd> play / pause · <kbd>←</kbd> <kbd>→</kbd> one frame · click the ruler to jump</td></tr>
+    <tr><td>parts</td><td>the eye hides a part while you work (it is still saved and exported) · parts marked (code) are made in scene.ts</td></tr>
+    <tr><td>file</td><td><kbd>cmd</kbd>+<kbd>z</kbd> undo · <kbd>shift</kbd>+<kbd>cmd</kbd>+<kbd>z</kbd> redo · <kbd>cmd</kbd>+<kbd>s</kbd> save</td></tr>
+    <tr><td>this help</td><td><kbd>?</kbd> or <kbd>esc</kbd></td></tr>
+  </table>
+  <p class="dim">A change that would break the scene is undone and the reason is shown in the red box; click the box to dismiss it.</p>
+</div></div>
+<script type="module" src="/@tenten/studio/main.ts"></script>
 </body>

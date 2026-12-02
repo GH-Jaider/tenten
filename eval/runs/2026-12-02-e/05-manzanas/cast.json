@@ -1,0 +1,206 @@
+{
+ "palette": {
+  "B": "#d28d6f",
+  "E": "#090200",
+  "w": "#e8bb6e",
+  "c": "#c9963f",
+  "g": "#93692d",
+  "r": "#c0504a",
+  "k": "#83352f",
+  "l": "#86bf6f",
+  "G": "#5f9a55"
+ },
+ "parts": [
+  { "name": "tree-apple-1", "at": [146, 26], "scale": 3, "frames": { "a": ["kr", "rr"] } },
+  { "name": "tree-apple-2", "at": [180, 50], "scale": 3, "frames": { "a": ["kr", "rr"] } },
+  { "name": "tree-apple-3", "at": [156, 58], "scale": 3, "frames": { "a": ["kr", "rr"] } },
+  {
+   "name": "clawd",
+   "at": [14, 86],
+   "scale": 3,
+   "frames": {
+    "body": [
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB",
+     "BB..BB....BB..BB"
+    ],
+    "step-a": [
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB",
+     "BB........BB...."
+    ],
+    "step-b": [
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB",
+     "....BB........BB"
+    ]
+   },
+   "sway": [ { "axis": "y", "amp": 1, "period": 2 } ],
+   "moves": [
+    { "do": "go", "t": 0.4, "dur": 1.6, "to": [55, 0], "step": 2 },
+    { "do": "jump", "t": 3.9, "dur": 0.5, "height": 12, "bounces": 1 },
+    { "do": "go", "t": 5, "dur": 1.6, "to": [-55, 0], "step": 2 }
+   ],
+   "keys": [
+    { "t": 0, "frame": "body", "at": [0, 0] },
+    { "t": 0.4, "frame": "step-a" },
+    { "t": 0.56, "frame": "step-b" },
+    { "t": 0.72, "frame": "step-a" },
+    { "t": 0.88, "frame": "step-b" },
+    { "t": 1.04, "frame": "step-a" },
+    { "t": 1.2, "frame": "step-b" },
+    { "t": 1.36, "frame": "step-a" },
+    { "t": 1.52, "frame": "step-b" },
+    { "t": 1.68, "frame": "step-a" },
+    { "t": 1.84, "frame": "step-b" },
+    { "t": 2, "frame": "body" },
+    { "t": 3.24, "at": [0, 0] },
+    { "t": 3.32, "at": [0, 3], "ease": "out" },
+    { "t": 3.6, "at": [0, 0], "ease": "inout" },
+    { "t": 5, "frame": "step-a" },
+    { "t": 5.16, "frame": "step-b" },
+    { "t": 5.32, "frame": "step-a" },
+    { "t": 5.48, "frame": "step-b" },
+    { "t": 5.64, "frame": "step-a" },
+    { "t": 5.8, "frame": "step-b" },
+    { "t": 5.96, "frame": "step-a" },
+    { "t": 6.12, "frame": "step-b" },
+    { "t": 6.28, "frame": "step-a" },
+    { "t": 6.44, "frame": "step-b" },
+    { "t": 6.6, "frame": "body" }
+   ]
+  },
+  {
+   "name": "eyes",
+   "parent": "clawd",
+   "at": [3, 2],
+   "frames": {
+    "open": [ "EE........EE", "EE........EE" ],
+    "shut": [ "BB........BB", "EE........EE" ]
+   },
+   "keys": [
+    { "t": 0, "frame": "open", "at": [0, 0] },
+    { "t": 2.16, "at": [0, 0] },
+    { "t": 2.32, "at": [0, -3], "ease": "out" },
+    { "t": 2.68, "at": [0, -3] },
+    { "t": 3.24, "at": [0, 3], "ease": "in" },
+    { "t": 3.44, "at": [0, 3] },
+    { "t": 3.72, "at": [0, 0], "ease": "inout" },
+    { "t": 3.9, "frame": "shut" },
+    { "t": 4.6, "frame": "open" },
+    { "t": 7.4, "frame": "shut" },
+    { "t": 7.52, "frame": "open" }
+   ]
+  },
+  {
+   "name": "arm-left",
+   "parent": "clawd",
+   "at": [-2, 6],
+   "frames": { "nub": [ "BB", "BB", "BB", "BB" ] },
+   "keys": [
+    { "t": 0, "frame": "nub", "at": [0, 0] },
+    { "t": 3.9, "at": [0, 0] },
+    { "t": 4.08, "at": [0, -6], "ease": "out" },
+    { "t": 4.4, "at": [0, -6] },
+    { "t": 4.72, "at": [0, 0], "ease": "inout" }
+   ]
+  },
+  {
+   "name": "arm-right",
+   "parent": "clawd",
+   "at": [16, 6],
+   "frames": { "nub": [ "BB", "BB", "BB", "BB" ] },
+   "anchors": { "hand": [0, 1] },
+   "keys": [
+    { "t": 0, "frame": "nub", "at": [0, 0] },
+    { "t": 2.4, "at": [0, 0] },
+    { "t": 2.64, "at": [0, -3], "ease": "inout" },
+    { "t": 3.28, "at": [0, -3] },
+    { "t": 3.4, "at": [0, 3], "ease": "out" },
+    { "t": 3.76, "at": [0, 0], "ease": "inout" }
+   ]
+  },
+  {
+   "name": "basket-back",
+   "parent": "arm-right.hand",
+   "at": [-2, 0],
+   "frames": {
+    "a": [
+     "..wwww..",
+     ".w....w.",
+     "w......w",
+     "wggggkrw"
+    ]
+   },
+   "anchors": { "handle": [3, 0], "inside": [1, 3] }
+  },
+  {
+   "name": "apple",
+   "at": [120, 62],
+   "scale": 3,
+   "frames": {
+    "a": [ "kr", "rr" ],
+    "tiny": [ "..", ".r" ]
+   },
+   "moves": [ { "do": "shake", "t": 2.2, "dur": 0.44, "by": 2 } ],
+   "keys": [
+    { "t": 0, "frame": "a", "at": [0, 0] },
+    { "t": 2.68, "at": [0, 0] },
+    { "t": 3.24, "at": [0, 55], "ease": "in" },
+    { "t": 3.28, "frame": "none" },
+    { "t": 6.8, "frame": "tiny", "at": [0, 0], "ease": "hold" },
+    { "t": 7.04, "frame": "a" }
+   ]
+  },
+  {
+   "name": "basket-front",
+   "parent": "arm-right.hand",
+   "at": [-2, 4],
+   "frames": {
+    "a": [
+     "cwcwcwcw",
+     "wcwcwcwc",
+     ".wcwcwc."
+    ]
+   }
+  },
+  {
+   "name": "leaves",
+   "emit": { "from": [123, 60], "colors": ["l", "G"], "count": 7, "burst": [2.28],
+    "life": 1.2, "speed": [4, 16], "gravity": 45, "wobble": 3, "size": 2, "spread": [8, 3] }
+  }
+ ]
+}

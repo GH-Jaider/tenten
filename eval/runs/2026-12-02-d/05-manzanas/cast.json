@@ -1,0 +1,133 @@
+{
+ "palette": {
+  "B": "#d28d6f",
+  "E": "#090200",
+  "Y": "#e8b860",
+  "y": "#b98a3a",
+  "N": "#8f6428",
+  "R": "#cf5a52",
+  "D": "#8a3430",
+  "S": "#4a2f1c",
+  "K": "#1c1c1c"
+ },
+ "parts": [
+  { "name": "apple-a", "at": [146, 22], "scale": 3, "frames": { "full": [".S.", "RRD", "RRD"] } },
+  { "name": "apple-b", "at": [176, 50], "scale": 3, "frames": { "full": [".S.", "RRD", "RRD"] } },
+  { "name": "apple-c", "at": [178, 18], "scale": 3, "frames": { "full": [".S.", "RRD", "RRD"] } },
+  {
+   "name": "clawd", "at": [-84, 86], "scale": 3,
+   "frames": {
+    "body": [
+     "BBBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBBB", "BBBBBBBBBBBBBBBB"
+    ]
+   },
+   "moves": [
+    { "do": "go", "t": 0.2, "dur": 2.4, "to": [146, 0], "step": 2 },
+    { "do": "jump", "t": 3.52, "dur": 0.36, "height": 9, "bounces": 1 },
+    { "do": "go", "t": 4.2, "dur": 2.4, "to": [-146, 0], "step": 2 }
+   ]
+  },
+  {
+   "name": "legs", "parent": "clawd", "at": [0, 12], "repeat": 2,
+   "frames": {
+    "stand": ["BB..BB....BB..BB", "BB..BB....BB..BB"],
+    "a": ["BB..BB....BB..BB", "BB........BB...."],
+    "b": ["BB..BB....BB..BB", "....BB........BB"]
+   },
+   "keys": [
+    { "t": 0, "frame": "stand" },
+    { "t": 0.2, "frame": "a" }, { "t": 0.44, "frame": "b" },
+    { "t": 0.68, "frame": "a" }, { "t": 0.92, "frame": "b" },
+    { "t": 1.16, "frame": "a" }, { "t": 1.4, "frame": "b" },
+    { "t": 1.64, "frame": "a" }, { "t": 1.88, "frame": "b" },
+    { "t": 2.12, "frame": "a" }, { "t": 2.36, "frame": "b" },
+    { "t": 2.6, "frame": "stand" }
+   ]
+  },
+  {
+   "name": "eyes", "parent": "clawd", "at": [3, 3],
+   "frames": {
+    "open": ["EE........EE", "EE........EE"],
+    "shut": ["BB........BB", "EE........EE"]
+   },
+   "keys": [
+    { "t": 0, "frame": "open", "at": [0, 0] },
+    { "t": 1.2, "frame": "shut" },
+    { "t": 1.32, "frame": "open" },
+    { "t": 2.64, "at": [0, 0] },
+    { "t": 2.76, "at": [3, -3], "ease": "out" },
+    { "t": 2.92, "at": [3, -3] },
+    { "t": 3.4, "at": [3, 3], "ease": "in" },
+    { "t": 3.56, "frame": "shut" },
+    { "t": 4.04, "frame": "open", "at": [3, 3] },
+    { "t": 4.16, "at": [0, 0], "ease": "inout" }
+   ]
+  },
+  {
+   "name": "arm-left", "parent": "clawd", "at": [-2, 5],
+   "frames": { "nub": ["BB", "BB", "BB"] },
+   "keys": [
+    { "t": 0, "frame": "nub", "at": [0, 0] },
+    { "t": 3.52, "at": [0, 0] },
+    { "t": 3.68, "at": [0, -6], "ease": "out" },
+    { "t": 4.0, "at": [0, -6] },
+    { "t": 4.12, "at": [0, 0], "ease": "in" }
+   ]
+  },
+  {
+   "name": "basket", "parent": "clawd", "at": [0, 0],
+   "frames": { "rig": ["."] },
+   "keys": [
+    { "t": 0, "at": [0, 0] },
+    { "t": 3.4, "at": [0, 0] },
+    { "t": 3.48, "at": [0, 4], "ease": "out" },
+    { "t": 3.64, "at": [0, -1], "ease": "inout" },
+    { "t": 3.72, "at": [0, 0], "ease": "inout" }
+   ]
+  },
+  {
+   "name": "basket-back", "parent": "basket", "at": [18, 4],
+   "frames": {
+    "empty": ["..yyyy..", ".y....y.", "y......y", "yNNNNNNy"],
+    "full":  ["..yyyy..", ".y....y.", "y..RRD.y", "yNNRRDNy"]
+   },
+   "keys": [
+    { "t": 0, "frame": "empty" },
+    { "t": 3.4, "frame": "full" },
+    { "t": 7.6, "frame": "empty" }
+   ]
+  },
+  { "name": "arm-right", "parent": "basket", "at": [16, 4], "frames": { "arm": ["BBBB", "BBBB"] } },
+  {
+   "name": "apple", "at": [125, 55], "scale": 3,
+   "frames": {
+    "full": [".S.", "RRD", "RRD"],
+    "small": [".S.", ".R.", "..."],
+    "bud": [".S.", "...", "..."]
+   },
+   "moves": [
+    { "do": "shake", "t": 1.4, "dur": 0.4, "by": 1 },
+    { "do": "shake", "t": 2.56, "dur": 0.36, "by": 2 }
+   ],
+   "keys": [
+    { "t": 0, "frame": "full", "at": [0, 0] },
+    { "t": 2.92, "at": [0, 0] },
+    { "t": 3.4, "frame": "none", "at": [0, 46], "ease": "in" },
+    { "t": 6.8, "frame": "bud", "at": [0, 0], "ease": "hold" },
+    { "t": 7.04, "frame": "small" },
+    { "t": 7.28, "frame": "full" }
+   ]
+  },
+  {
+   "name": "basket-front", "parent": "basket", "at": [18, 8],
+   "frames": { "weave": ["YYYYYYYY", "yYyYyYyY", "YyYyYyYy", ".YyYyYy."] }
+  },
+  {
+   "name": "leaves",
+   "emit": { "from": [130, 64], "colors": ["K"], "count": 5, "life": 1.3, "burst": [1.4, 2.56],
+    "speed": [2, 9], "angle": [110, 250], "gravity": 26, "size": [1, 2], "spread": 9, "wobble": 3 }
+  }
+ ]
+}

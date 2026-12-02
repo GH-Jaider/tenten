@@ -12,8 +12,8 @@
  "parts": [
   {
    "name": "maru",
-   "at": [12, 16],
-   "scale": 2,
+   "at": [30, 44],
+   "scale": 5,
    "frames": {
     "idle": [
      "....GG......GG......",
@@ -143,41 +143,39 @@
     { "t": 5.2, "frame": "parpadeo" },
     { "t": 5.36, "frame": "idle" },
     { "t": 5.6, "frame": "respira" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.96, "dur": 0.36, "height": 9, "bounces": 1 }
+   ],
+   "sway": [
+    {
+     "axis": "y",
+     "amp": 1,
+     "period": 3
+    }
    ]
   },
   {
    "name": "fly",
-   "at": [50, 24],
+   "at": [226, 20],
    "frames": {
     "buzz": [
      "Z.",
      ".Z"
-    ],
-    "zzub": [
-     ".Z",
-     "Z."
     ]
    },
    "keys": [
-    { "t": 0, "frame": "none", "at": [ 40, -18 ], "ease": "hold" },
+    { "t": 0, "frame": "none" },
     { "t": 1.2, "frame": "buzz" },
-    { "t": 1.28, "frame": "zzub" },
-    { "t": 1.36, "frame": "buzz" },
-    { "t": 1.44, "frame": "zzub" },
-    { "t": 1.52, "frame": "buzz" },
-    { "t": 1.6, "frame": "zzub", "at": [ 10, -10 ], "ease": "out" },
-    { "t": 1.68, "frame": "buzz" },
-    { "t": 1.76, "frame": "zzub" },
-    { "t": 1.84, "frame": "buzz" },
-    { "t": 1.92, "frame": "zzub" },
-    { "t": 2, "frame": "buzz", "at": [ -8, -6 ], "ease": "inout" },
-    { "t": 2.08, "frame": "zzub" },
-    { "t": 2.16, "frame": "buzz" },
-    { "t": 2.24, "frame": "zzub" },
-    { "t": 2.32, "frame": "buzz" },
-    { "t": 2.4, "frame": "zzub", "at": [ 2, -4 ], "ease": "inout" },
-    { "t": 2.56, "frame": "buzz", "at": [ 0, 0 ] },
-    { "t": 2.64, "frame": "none" }
+    { "t": 2.6, "frame": "none" }
+   ],
+   "scale": 3,
+   "moves": [
+    { "do": "orbit", "every": 0.24, "radius": [ 2, 1 ] },
+    { "do": "go", "t": 1.2, "dur": 0.4, "to": [ -75, 20 ], "ease": "out" },
+    { "do": "go", "t": 1.6, "dur": 0.4, "to": [ -45, 10 ] },
+    { "do": "go", "t": 2, "dur": 0.4, "to": [ 25, 5 ] },
+    { "do": "go", "t": 2.4, "dur": 0.16, "to": [ -5, 10 ], "ease": "in" }
    ]
   }
  ]

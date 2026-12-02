@@ -1,0 +1,147 @@
+{
+ "palette": {
+  "B": "#d28d6f",
+  "E": "#090200",
+  "U": "#c9504a",
+  "u": "#9c3a36",
+  "P": "#8a8a8a",
+  "n": "#8fc0d9",
+  "W": "#dfeaf0"
+ },
+ "parts": [
+  {
+   "name": "clawd",
+   "at": [62, 78],
+   "frames": {
+    "body": [
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB",
+     "BB..BB....BB..BB"
+    ]
+   },
+   "scale": 3,
+   "moves": [
+    { "do": "shake", "t": 4.6, "dur": 0.5, "by": 1 }
+   ]
+  },
+  {
+   "name": "eyes",
+   "parent": "clawd",
+   "at": [3, 2],
+   "frames": {
+    "open": [
+     "EE........EE",
+     "EE........EE"
+    ],
+    "shut": [
+     "BB........BB",
+     "EE........EE"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "open", "at": [0, 0] },
+    { "t": 1.2, "frame": "shut" },
+    { "t": 1.32, "frame": "open" },
+    { "t": 2, "at": [0, 0] },
+    { "t": 2.12, "at": [-3, -3], "ease": "out" },
+    { "t": 3.4, "at": [-3, -3] },
+    { "t": 3.52, "at": [0, 0], "ease": "out" },
+    { "t": 4.4, "frame": "shut" },
+    { "t": 4.52, "frame": "open" },
+    { "t": 4.64, "frame": "shut" },
+    { "t": 4.76, "frame": "open" }
+   ]
+  },
+  {
+   "name": "arm-left",
+   "parent": "clawd",
+   "at": [-2, 6],
+   "frames": {
+    "nub": [
+     "BB",
+     "BB",
+     "BB",
+     "BB"
+    ]
+   },
+   "sway": [ { "axis": "y", "amp": 1, "period": 3, "phase": 0.3 } ]
+  },
+  {
+   "name": "arm-right",
+   "parent": "clawd",
+   "at": [16, 4],
+   "frames": {
+    "nub": [
+     "BB",
+     "BB",
+     "BB",
+     "BB"
+    ]
+   },
+   "anchors": { "hand": [0, 1] },
+   "sway": [ { "axis": "y", "amp": 1, "period": 3 } ]
+  },
+  {
+   "name": "umbrella",
+   "parent": "arm-right.hand",
+   "at": [-18, -20],
+   "z": -1,
+   "frames": {
+    "a": [
+     "..................PP..................",
+     "............UUUUUUUUUUUUUU............",
+     "........UUUUUUUUUUUUUUUUUUUUUU........",
+     ".....UUUUUUUUUUUUUUUUUUUUUUUUUUUU.....",
+     "...UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU...",
+     "..UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU..",
+     ".UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU.",
+     "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+     "UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU",
+     "uuuuuu..uuuuuu..uuuuuu..uuuuuu..uuuuuu",
+     "..................PP..................",
+     "..................PP..................",
+     "..................PP..................",
+     "..................PP..................",
+     "..................PP..................",
+     "..................PP..................",
+     "..................PP..................",
+     "..................PP..................",
+     "..................PP..................",
+     "..................PP..................",
+     "..................PP..................",
+     "..................PP..................",
+     "..................PP.PP...............",
+     "..................PPPPP..............."
+    ]
+   },
+   "anchors": {
+    "grip": [18, 20],
+    "tip-left": [1, 10],
+    "tip-right": [36, 10]
+   }
+  },
+  { "name": "rain-left", "emit": { "from": [27, -4], "spread": [27, 0], "colors": ["n", "n", "W"],
+    "count": 270, "life": 0.78, "speed": [152, 164], "angle": [180, 180], "shape": [1, 5], "seed": 1 } },
+  { "name": "rain-right", "emit": { "from": [197, -4], "spread": [23, 0], "colors": ["n", "n", "W"],
+    "count": 230, "life": 0.78, "speed": [152, 164], "angle": [180, 180], "shape": [1, 5], "seed": 2 } },
+  { "name": "drip-left", "emit": { "from": "umbrella.tip-left", "colors": ["n"],
+    "count": 9, "life": 0.72, "gravity": 260, "shape": [1, 2], "size": 2, "seed": 3 } },
+  { "name": "drip-right", "emit": { "from": "umbrella.tip-right", "colors": ["n"],
+    "count": 8, "life": 0.72, "gravity": 260, "shape": [1, 2], "size": 2, "seed": 4 } },
+  { "name": "splash-left", "emit": { "from": [27, 122], "spread": [27, 1], "colors": ["n", "W"],
+    "count": 70, "life": 0.28, "speed": [18, 34], "angle": [-40, 40], "gravity": 150, "seed": 5 } },
+  { "name": "splash-right", "emit": { "from": [197, 122], "spread": [23, 1], "colors": ["n", "W"],
+    "count": 60, "life": 0.28, "speed": [18, 34], "angle": [-40, 40], "gravity": 150, "seed": 6 } }
+ ]
+}

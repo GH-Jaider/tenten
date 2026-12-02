@@ -1,0 +1,213 @@
+{
+ "palette": {
+  "L": "#c0945f",
+  "D": "#704b24",
+  "w": "#e8bb6e",
+  "c": "#c9963f",
+  "g": "#93692d",
+  "r": "#c0504a",
+  "k": "#83352f",
+  "U": "#c9504a",
+  "u": "#9c3a36",
+  "P": "#8a8a8a",
+  "T": "#b9673f",
+  "t": "#8f4a2b",
+  "G": "#5f9a55",
+  "l": "#86bf6f",
+  "S": "#9aa7b3",
+  "s": "#6c7884",
+  "W": "#e8e8e8",
+  "F": "#d94a3a",
+  "p": "#504c8c",
+  "f": "#e5ded3",
+  "n": "#8fc0d9"
+ },
+ "parts": [
+  {
+   "name": "boat",
+   "at": [0, 0],
+   "frames": {
+    "a": [
+     ".LL.............................LL.",
+     "LLDL...........................LDLL",
+     "LDDLLL.......................LLLDDL",
+     "LLDDDLLLLLLLLLLLLLLLLLLLLLLLLLDDDLL",
+     ".LLDDDDDDDDDDDDDDDDDDDDDDDDDDDDDLL.",
+     ".LLLDDDDDDDDDDDDDDDDDDDDDDDDDDDLLL.",
+     "..LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL..",
+     "...LLDDDDDDDDDDDDDDDDDDDDDDDDDLL...",
+     "....LLLLLLLLLLLLLLLLLLLLLLLLLLL....",
+     "......LLLLLLLLLLLLLLLLLLLLLLL......"
+    ]
+   },
+   "anchors": {
+    "seat": [9, 3]
+   }
+  },
+  {
+   "name": "basket",
+   "at": [0, 0],
+   "frames": {
+    "a": [
+     "..wwww..",
+     ".w....w.",
+     "w......w",
+     "wggggggw",
+     "cwcwcwcw",
+     "wcwcwcwc",
+     ".wcwcwc."
+    ]
+   },
+   "anchors": {
+    "handle": [3, 0],
+    "inside": [1, 3]
+   }
+  },
+  {
+   "name": "apple",
+   "at": [0, 0],
+   "frames": {
+    "a": [
+     "kr",
+     "rr"
+    ]
+   }
+  },
+  {
+   "name": "umbrella",
+   "at": [0, 0],
+   "frames": {
+    "a": [
+     ".......UUUUUU.......",
+     "....UUUUUUUUUUUU....",
+     "..UUUUUUUUUUUUUUUU..",
+     ".UUUUUUUUUUUUUUUUUU.",
+     "UUUUUUUUUUUUUUUUUUUU",
+     "uu..uuu..uuuu..uuu..",
+     ".........PP.........",
+     ".........PP.........",
+     ".........PP.........",
+     ".........PP.........",
+     ".........PP.........",
+     ".........PP.........",
+     ".........PP.........",
+     ".........PP.........",
+     "......PP.PP.........",
+     "......PPPPP........."
+    ]
+   },
+   "anchors": {
+    "grip": [9, 11],
+    "tip-left": [0, 5],
+    "tip-right": [19, 5]
+   }
+  },
+  {
+   "name": "pot",
+   "at": [0, 0],
+   "frames": {
+    "a": [
+     "tTTTTTTTTt",
+     "tTTTTTTTTt",
+     ".tTTTTTTt.",
+     ".tTTTTTTt.",
+     ".tTTTTTTt.",
+     "..tTTTTt.."
+    ]
+   },
+   "anchors": {
+    "soil": [4, 0]
+   }
+  },
+  {
+   "name": "sprout",
+   "at": [0, 0],
+   "frames": {
+    "a": [
+     "..ll....",
+     ".lGGl.ll",
+     "..GG.lGl",
+     "...GGGl.",
+     "...GG...",
+     "...GG..."
+    ]
+   },
+   "anchors": {
+    "root": [3, 5]
+   }
+  },
+  {
+   "name": "watering-can",
+   "at": [0, 0],
+   "frames": {
+    "a": [
+     ".......ss....",
+     "......s..s...",
+     "S....SSSSSs..",
+     ".S...SSSSSSs.",
+     "..S..SSSSSSs.",
+     "...SSSSSSSSs.",
+     ".....SSSSSS..",
+     ".....SSSSSS.."
+    ]
+   },
+   "anchors": {
+    "spout": [0, 2],
+    "handle": [10, 3]
+   }
+  },
+  {
+   "name": "book",
+   "at": [0, 0],
+   "frames": {
+    "a": [
+     "...fp.",
+     "ffffp.",
+     "ffffp.",
+     "ppppp.",
+     "ppppp.",
+     "ppppp.",
+     "ppppp."
+    ]
+   }
+  },
+  {
+   "name": "float",
+   "at": [0, 0],
+   "frames": {
+    "a": [
+     "F",
+     "W",
+     "W"
+    ]
+   },
+   "anchors": {
+    "top": [0, 0]
+   }
+  },
+  {
+   "name": "cloud",
+   "at": [0, 0],
+   "frames": {
+    "a": [
+     "....WWWW......",
+     "..WWWWWWWW.WW.",
+     ".WWWWWWWWWWWWW",
+     "WWWWWWWWWWWWWW",
+     ".WWWWWWWWWWWW."
+    ]
+   }
+  },
+  {
+   "name": "star",
+   "at": [0, 0],
+   "frames": {
+    "a": [
+     ".n.",
+     "nnn",
+     ".n."
+    ]
+   }
+  }
+ ]
+}

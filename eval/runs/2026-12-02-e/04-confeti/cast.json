@@ -1,0 +1,652 @@
+{
+ "palette": {
+  "B": "#d28d6f",
+  "H": "#bd7b60",
+  "E": "#090200",
+  "O": "#e8845c",
+  "P": "#c9708f",
+  "U": "#7aa7dc"
+ },
+ "parts": [
+  {
+   "name": "clawd",
+   "at": [
+    72,
+    76
+   ],
+   "scale": 4,
+   "frames": {
+    "body": [
+     "HHHHHHHHHHHHHHHH",
+     "HHHHHHHHHHHHHHHH",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB",
+     "BB..BB....BB..BB"
+    ],
+    "squash": [
+     "................",
+     "HHHHHHHHHHHHHHHH",
+     "HHHHHHHHHHHHHHHH",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BB..BB....BB..BB"
+    ]
+   },
+   "anchors": {
+    "face": {
+     "body": [
+      2,
+      2
+     ],
+     "squash": [
+      2,
+      3
+     ]
+    }
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "body",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.84,
+     "frame": "squash"
+    },
+    {
+     "t": 1.0,
+     "frame": "body"
+    },
+    {
+     "t": 1.56,
+     "frame": "squash"
+    },
+    {
+     "t": 1.68,
+     "frame": "body"
+    }
+   ],
+   "moves": [
+    {
+     "do": "jump",
+     "t": 1.0,
+     "dur": 0.56,
+     "height": 26
+    },
+    {
+     "do": "jump",
+     "t": 2.0,
+     "dur": 0.4,
+     "height": 10
+    },
+    {
+     "do": "jump",
+     "t": 2.6,
+     "dur": 0.4,
+     "height": 10
+    }
+   ],
+   "sway": [
+    {
+     "axis": "y",
+     "amp": 1,
+     "period": 2
+    }
+   ]
+  },
+  {
+   "name": "eyes",
+   "parent": "clawd.face",
+   "at": [
+    0,
+    0
+   ],
+   "frames": {
+    "open": [
+     "EE........EE",
+     "EE........EE"
+    ],
+    "shut": [
+     "BB........BB",
+     "EE........EE"
+    ],
+    "squint": [
+     ".EE......EE.",
+     "E..E....E..E"
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "open"
+    },
+    {
+     "t": 0.4,
+     "frame": "shut"
+    },
+    {
+     "t": 0.52,
+     "frame": "open"
+    },
+    {
+     "t": 0.84,
+     "frame": "squint"
+    },
+    {
+     "t": 3.52,
+     "frame": "open"
+    }
+   ]
+  },
+  {
+   "name": "arm-left",
+   "parent": "clawd",
+   "at": [
+    -3,
+    -2
+   ],
+   "frames": {
+    "nub": [
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     ".BB",
+     ".BB",
+     ".BB",
+     ".BB"
+    ],
+    "up1": [
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     "BB.",
+     "BBB",
+     ".BB",
+     ".BB",
+     ".BB",
+     "..."
+    ],
+    "up2": [
+     "...",
+     "...",
+     "...",
+     "BB.",
+     "BB.",
+     "BBB",
+     ".BB",
+     ".BB",
+     ".BB",
+     ".BB",
+     "...",
+     "..."
+    ],
+    "up3": [
+     "BB.",
+     "BB.",
+     "BB.",
+     "BBB",
+     ".BB",
+     ".BB",
+     ".BB",
+     ".BB",
+     ".BB",
+     "...",
+     "...",
+     "..."
+    ]
+   },
+   "anchors": {
+    "hand": {
+     "nub": [
+      1,
+      10
+     ],
+     "up1": [
+      0,
+      6
+     ],
+     "up2": [
+      0,
+      3
+     ],
+     "up3": [
+      0,
+      0
+     ]
+    }
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "nub",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.84,
+     "at": [
+      0,
+      4
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.0,
+     "frame": "up1",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.04,
+     "frame": "up2"
+    },
+    {
+     "t": 1.08,
+     "frame": "up3"
+    },
+    {
+     "t": 1.56,
+     "frame": "up2",
+     "at": [
+      0,
+      4
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.68,
+     "frame": "up3",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 2.4,
+     "frame": "up2"
+    },
+    {
+     "t": 2.48,
+     "frame": "up3"
+    },
+    {
+     "t": 3.0,
+     "frame": "up2"
+    },
+    {
+     "t": 3.08,
+     "frame": "up3"
+    },
+    {
+     "t": 3.36,
+     "frame": "up2"
+    },
+    {
+     "t": 3.44,
+     "frame": "up1"
+    },
+    {
+     "t": 3.52,
+     "frame": "nub"
+    }
+   ]
+  },
+  {
+   "name": "arm-right",
+   "parent": "clawd",
+   "at": [
+    16,
+    -2
+   ],
+   "flip": true,
+   "frames": {
+    "nub": [
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     ".BB",
+     ".BB",
+     ".BB",
+     ".BB"
+    ],
+    "up1": [
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     "...",
+     "BB.",
+     "BBB",
+     ".BB",
+     ".BB",
+     ".BB",
+     "..."
+    ],
+    "up2": [
+     "...",
+     "...",
+     "...",
+     "BB.",
+     "BB.",
+     "BBB",
+     ".BB",
+     ".BB",
+     ".BB",
+     ".BB",
+     "...",
+     "..."
+    ],
+    "up3": [
+     "BB.",
+     "BB.",
+     "BB.",
+     "BBB",
+     ".BB",
+     ".BB",
+     ".BB",
+     ".BB",
+     ".BB",
+     "...",
+     "...",
+     "..."
+    ]
+   },
+   "anchors": {
+    "hand": {
+     "nub": [
+      1,
+      10
+     ],
+     "up1": [
+      0,
+      6
+     ],
+     "up2": [
+      0,
+      3
+     ],
+     "up3": [
+      0,
+      0
+     ]
+    }
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "nub",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.84,
+     "at": [
+      0,
+      4
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.0,
+     "frame": "up1",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.04,
+     "frame": "up2"
+    },
+    {
+     "t": 1.08,
+     "frame": "up3"
+    },
+    {
+     "t": 1.56,
+     "frame": "up2",
+     "at": [
+      0,
+      4
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.68,
+     "frame": "up3",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 2.4,
+     "frame": "up2"
+    },
+    {
+     "t": 2.48,
+     "frame": "up3"
+    },
+    {
+     "t": 3.0,
+     "frame": "up2"
+    },
+    {
+     "t": 3.08,
+     "frame": "up3"
+    },
+    {
+     "t": 3.36,
+     "frame": "up2"
+    },
+    {
+     "t": 3.44,
+     "frame": "up1"
+    },
+    {
+     "t": 3.52,
+     "frame": "nub"
+    }
+   ]
+  },
+  {
+   "name": "pop-left",
+   "z": 1,
+   "emit": {
+    "from": "arm-left.hand",
+    "burst": [
+     1.12
+    ],
+    "count": 9,
+    "life": 1.5,
+    "colors": [
+     "O",
+     "P",
+     "U"
+    ],
+    "speed": [
+     80,
+     150
+    ],
+    "angle": [
+     -40,
+     5
+    ],
+    "gravity": 260,
+    "size": [
+     3,
+     5
+    ],
+    "wobble": 2,
+    "spread": 3,
+    "seed": 1
+   }
+  },
+  {
+   "name": "pop-right",
+   "z": 1,
+   "emit": {
+    "from": "arm-right.hand",
+    "burst": [
+     1.12
+    ],
+    "count": 9,
+    "life": 1.5,
+    "colors": [
+     "O",
+     "P",
+     "U"
+    ],
+    "speed": [
+     80,
+     150
+    ],
+    "angle": [
+     -5,
+     40
+    ],
+    "gravity": 260,
+    "size": [
+     3,
+     5
+    ],
+    "wobble": 2,
+    "spread": 3,
+    "seed": 2
+   }
+  },
+  {
+   "name": "fall-left",
+   "z": 1,
+   "emit": {
+    "from": [
+     36,
+     -6
+    ],
+    "spread": [
+     32,
+     0
+    ],
+    "between": [
+     1.1,
+     2.4
+    ],
+    "count": 14,
+    "life": 1.6,
+    "colors": [
+     "O",
+     "P",
+     "U"
+    ],
+    "speed": [
+     60,
+     100
+    ],
+    "angle": [
+     172,
+     188
+    ],
+    "gravity": 60,
+    "size": [
+     3,
+     4
+    ],
+    "shape": [
+     1,
+     2
+    ],
+    "wobble": 3,
+    "seed": 3
+   }
+  },
+  {
+   "name": "fall-right",
+   "z": 1,
+   "emit": {
+    "from": [
+     172,
+     -6
+    ],
+    "spread": [
+     32,
+     0
+    ],
+    "between": [
+     1.1,
+     2.4
+    ],
+    "count": 14,
+    "life": 1.6,
+    "colors": [
+     "O",
+     "P",
+     "U"
+    ],
+    "speed": [
+     60,
+     100
+    ],
+    "angle": [
+     172,
+     188
+    ],
+    "gravity": 60,
+    "size": [
+     3,
+     4
+    ],
+    "shape": [
+     2,
+     1
+    ],
+    "wobble": 3,
+    "seed": 4
+   }
+  }
+ ]
+}

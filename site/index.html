@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tenten — looping pixel-art animations, written by an agent</title>
+<meta name="description" content="Tenten makes short looping pixel-art animations: a flat character over a background of living dots. An AI agent writes them; you retouch them by hand in a Studio.">
+<meta property="og:title" content="tenten">
+<meta property="og:description" content="Looping pixel-art animations, written by an AI agent and retouched by hand.">
+<meta property="og:image" content="media/card.png">
+<link rel="icon" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script type="importmap">{"imports":{"tenten":"./core/index.js"}}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <span class="brand">tenten</span>
+    <span class="grow"></span>
+    <a class="quiet" href="https://github.com/GH-Jaider/tenten">GitHub</a>
+    <button id="lang" class="chip" type="button" aria-label="Cambiar idioma">ES</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="screen">
+      <canvas id="hero" width="340" height="150" aria-label="The five characters of Tenten introduce themselves"></canvas>
+    </div>
+    <h1>tenten</h1>
+    <p class="tag" data-es="Animaciones pixel art en bucle: un personaje plano sobre un fondo de puntitos vivos. Las escribe un agente de IA; tú las retocas a mano.">Looping pixel-art animations: a flat character over a background of living dots. An AI agent writes them; you retouch them by hand.</p>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <section>
+    <h2 data-es="Qué es">What it is</h2>
+    <p data-es="Tenten es una herramienta de línea de comandos y un Studio web. Una escena son dos archivos: los personajes son <b>datos</b> (dibujos, movimientos, claves en el tiempo) y el fondo es <b>código</b> (una función que dice cuánto brilla cada punto en cada instante). El agente escribe los dos, mira el resultado en una sola imagen y corrige; después tú abres el Studio y mueves lo que no te convenza.">Tenten is a command-line tool and a web Studio. A scene is two files: the characters are <b>data</b> (drawings, moves, keys in time) and the background is <b>code</b> (a function that says how bright each dot is at each moment). The agent writes both, judges the result in a single picture and fixes it; then you open the Studio and move whatever you don't like.</p>
+    <p class="note" data-es="Todo lo que se mueve en esta página lo está dibujando tu navegador ahora mismo con el núcleo de Tenten. No hay ni un video ni un GIF.">Everything moving on this page is being drawn by your browser right now with Tenten's core. There is not one video or GIF.</p>
+
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>my-animations/</span></div>
+<pre><b>scenes/lake/</b>
+  <em>›</em> <u>cast.json</u> <s data-es="— los personajes: dibujos, movimientos, claves, líneas, partículas">— the characters: drawings, moves, keys, lines, particles</s>
+  <em>›</em> <u>scene.ts</u>  <s data-es="— lienzo, bucle y el fondo de puntos (código)">— canvas, loop and the background of dots (code)</s>
+<b>characters/</b>
+  <em>›</em> <u>maru.json</u> <u>koten.json</u> <u>tenbo.json</u> <u>piyo.json</u> <u>moku.json</u>
+  <em>›</em> <u>props.json</u> <s data-es="— bote, paraguas, manzana, regadera…">— boat, umbrella, apple, watering can…</s>
+<b>.claude/skills/tenten/</b>
+  <em>›</em> <u>SKILL.md</u>  <s data-es="— lo que el agente lee antes de animar">— what the agent reads before animating</s></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-es="Cómo se usa">How to use</h2>
+    <ol class="steps">
+      <li>
+        <h3 data-es="Instálalo">Install it</h3>
+        <p data-es="Necesita Node 24 o más nuevo. Nada más: el núcleo no tiene dependencias.">Needs Node 24 or newer. Nothing else: the core has no dependencies.</p>
+        <div class="term small"><button class="copy" type="button" data-copy="npm install -g github:GH-Jaider/tenten">copy</button><pre><em>$</em> npm install -g github:GH-Jaider/tenten</pre></div>
+      </li>
+      <li>
+        <h3 data-es="Enséñale a tu agente">Teach your agent</h3>
+        <p data-es="En la carpeta donde vas a guardar tus animaciones. Escribe el skill que Claude Code lee solo cuando le pides una escena.">In the folder where your animations will live. It writes the skill Claude Code picks up by itself when you ask for a scene.</p>
+        <div class="term small"><button class="copy" type="button" data-copy="tenten init">copy</button><pre><em>$</em> tenten init</pre></div>
+      </li>
+      <li>
+        <h3 data-es="Describe una escena">Describe a scene</h3>
+        <p data-es="Una línea basta. El agente elige personaje y utilería, dibuja lo que falte, anima, se revisa con <code>tenten look</code> y te entrega un GIF.">One line is enough. The agent picks a character and props, draws what is missing, animates, checks itself with <code>tenten look</code> and hands you a GIF.</p>
+        <ul class="asks">
+          <li data-es="«maru pescando desde un nenúfar, de noche»">"maru fishing from a lily pad at night"</li>
+          <li data-es="«koten se hace la muerta cuando le cae una hoja en la nariz»">"koten plays dead when a leaf lands on its nose"</li>
+          <li data-es="«piyo persigue una luciérnaga al amanecer»">"piyo chases a firefly at dawn"</li>
+          <li data-es="«moku llueve sobre un brote hasta que florece»">"moku rains on a sprout until it blooms"</li>
+        </ul>
+      </li>
+      <li>
+        <h3 data-es="Retócala a mano">Retouch it by hand</h3>
+        <p data-es="El Studio abre la escena en el navegador: arrastras personajes, pintas píxeles, mueves claves en la línea de tiempo y guardas sobre el mismo archivo que escribió el agente.">The Studio opens the scene in the browser: drag characters, paint pixels, move keys on the timeline and save onto the very file the agent wrote.</p>
+        <img class="shot" src="media/studio.jpg" width="1512" height="808" loading="lazy" alt="The Studio: parts on the left, the stage in the middle, drawings and palette on the right, the timeline below">
+        <div class="term small"><pre><em>$</em> tenten studio scenes/lake/scene.ts
+<em>$</em> tenten export scenes/lake/scene.ts -o lake.gif   <s data-es="# también .mp4 y .png"># also .mp4 and .png</s></pre></div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 data-es="El elenco">The cast</h2>
+    <p data-es="Cinco personajes listos, cada uno una sola parte con muchos dibujos. Comparten los nombres de pose (idle, feliz, sorpresa, corre-a…), así que una escena escrita para uno le sirve a otro.">Five characters ready to use, each a single part with many drawings. They share pose names (idle, feliz, sorpresa, corre-a…), so a scene written for one fits another.</p>
+    <div id="cast" class="cast"></div>
+  </section>
+
+  <section>
+    <h2 data-es="Galería">Gallery</h2>
+    <p data-es="Ocho escenas con maru, escritas por agentes sin ayuda humana. Corren mientras están en pantalla.">Eight scenes with maru, written by agents with no human help. They play while they are on screen.</p>
+    <div id="gallery" class="gallery"></div>
+  </section>
+
+  <section>
+    <h2 data-es="Un corto">A short film</h2>
+    <p data-es="«La luciérnaga»: 47 segundos, seis escenas encadenadas, una pantalla de protagonismo para cada personaje.">"La luciérnaga" (the firefly): 47 seconds, six scenes in a row, one starring screen for each character.</p>
+    <div class="screen film">
+      <canvas id="film" width="320" height="180" aria-label="La luciérnaga, a short film in six scenes"></canvas>
+    </div>
+    <div class="reel">
+      <button id="film-play" class="chip" type="button">pause</button>
+      <div id="chapters" class="chapters"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap foot">
+  <p data-es="Tenten es un proyecto independiente, hecho con Claude Code. El estilo es un homenaje a las animaciones de Clawd, la mascota de Anthropic; este proyecto no está afiliado a Anthropic.">Tenten is an independent project, built with Claude Code. The style is a tribute to the animations of Clawd, Anthropic's mascot; this project is not affiliated with Anthropic.</p>
+</footer>
+
+<script type="module" src="site.js"></script>
+</body>
+</html>

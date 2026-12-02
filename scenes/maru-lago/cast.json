@@ -1,0 +1,601 @@
+{
+ "palette": {
+  "G": "#6aa05e",
+  "L": "#d9e8b0",
+  "W": "#f2efe4",
+  "E": "#1c1710",
+  "P": "#e08a8a",
+  "K": "#e8c46a",
+  "Y": "#fff3b0",
+  "T": "#c0945f",
+  "D": "#704b24",
+  "R": "#9a5a44",
+  "O": "#e3c48f",
+  "J": "#9fbcc4",
+  "V": "#2b4a30",
+  "U": "#4a7a45",
+  "F": "#efc3d2",
+  "A": "#cfe6ee"
+ },
+ "parts": [
+  {
+   "name": "luciernagas",
+   "emit": {
+    "from": [196, 130],
+    "colors": [
+     "K",
+     "Y"
+    ],
+    "count": 36,
+    "life": [2.5, 4.5],
+    "speed": [1, 4],
+    "angle": [-90, 90],
+    "gravity": -1.5,
+    "spread": [178, 20],
+    "wobble": 2,
+    "blink": 1.3,
+    "size": [1, 2],
+    "seed": 3
+   }
+  },
+  {
+   "name": "hoja-1",
+   "at": [104, 199],
+   "scale": 2,
+   "frames": {
+    "hoja": [
+     ".UUUUUUUU.",
+     "VVVVVVVVVV"
+    ]
+   },
+   "sway": [
+    { "axis": "y", "amp": 1, "period": 4, "phase": 0.1 }
+   ]
+  },
+  {
+   "name": "hoja-2",
+   "at": [262, 183],
+   "scale": 2,
+   "frames": {
+    "flor": [
+     "...F.F....",
+     "...FKF....",
+     ".UUUUUUUU.",
+     "VVVVVVVVVV"
+    ]
+   },
+   "sway": [
+    { "axis": "y", "amp": 1, "period": 4, "phase": 0.55 }
+   ]
+  },
+  {
+   "name": "hoja-3",
+   "at": [324, 196],
+   "scale": 2,
+   "frames": {
+    "hoja": [
+     ".UUUUU.",
+     "VVVVVVV"
+    ]
+   },
+   "sway": [
+    { "axis": "y", "amp": 1, "period": 4, "phase": 0.8 }
+   ]
+  },
+  {
+   "name": "barca",
+   "at": [162, 176],
+   "scale": 2,
+   "z": 1,
+   "frames": {
+    "casco": [
+     "...................................TT.",
+     "TT................................TDT.",
+     "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.",
+     "TDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDT..",
+     "TRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRT...",
+     ".TDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDT....",
+     "..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......",
+     "....DDDDDDDDDDDDDDDDDDDDDDDDD........."
+    ]
+   },
+   "sway": [
+    { "axis": "y", "amp": 1, "period": 4 }
+   ],
+   "rock": {
+    "amp": 1,
+    "period": 4,
+    "phase": 0.25
+   }
+  },
+  {
+   "name": "frasco",
+   "parent": "barca",
+   "at": [1, -3],
+   "frames": {
+    "a": [
+     ".DDD.",
+     ".JJJ.",
+     "JKYKJ",
+     "JKKKJ",
+     "JYKKJ",
+     ".JJJ."
+    ],
+    "b": [
+     ".DDD.",
+     ".JJJ.",
+     "JKKKJ",
+     "JKKYJ",
+     "JKYKJ",
+     ".JJJ."
+    ],
+    "c": [
+     ".DDD.",
+     ".JJJ.",
+     "JYKKJ",
+     "JKYKJ",
+     "JKKKJ",
+     ".JJJ."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "a" },
+    { "t": 0.28, "frame": "b" },
+    { "t": 0.52, "frame": "c" }
+   ],
+   "repeat": 10
+  },
+  {
+   "name": "maru",
+   "parent": "barca",
+   "at": [6, -5],
+   "frames": {
+    "rema": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "rema-alza": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "rema-parpadeo": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "mira-luz": [
+     "....GG......GG......",
+     "...GWEG....GWEG.....",
+     "...GWWG....GWWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "lengua": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GWEG....GWEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGGPPPY",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "traga": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGGGGGGGGGGGGGG...",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "mastica-izq": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "mastica-der": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGGG...",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "feliz": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ]
+   },
+   "anchors": {
+    "hand": {
+     "rema": [18, 5],
+     "rema-alza": [18, 4],
+     "rema-parpadeo": [18, 5],
+     "mira-luz": [18, 5],
+     "lengua": [18, 5],
+     "traga": [18, 5],
+     "mastica-izq": [18, 5],
+     "mastica-der": [18, 5],
+     "feliz": [18, 5]
+    }
+   },
+   "keys": [
+    { "t": 0, "frame": "rema", "at": [ 2, 1 ], "ease": "inout" },
+    { "t": 1.24, "frame": "rema-alza", "at": [ -1, 0 ], "ease": "inout" },
+    { "t": 2, "frame": "rema", "at": [ 2, 1 ], "ease": "inout" },
+    { "t": 2.6, "frame": "rema-parpadeo" },
+    { "t": 2.72, "frame": "rema" },
+    { "t": 3.24, "frame": "rema-alza", "at": [ -1, 0 ], "ease": "inout" },
+    { "t": 4, "frame": "rema", "at": [ 2, 1 ], "ease": "inout" },
+    { "t": 4.08, "frame": "mira-luz" },
+    { "t": 4.48, "at": [ 3, -1 ], "ease": "inout" },
+    { "t": 4.72, "frame": "lengua" },
+    { "t": 4.84, "frame": "traga" },
+    { "t": 5, "frame": "mastica-izq", "at": [ 2, 0 ], "ease": "inout" },
+    { "t": 5.16, "frame": "mastica-der" },
+    { "t": 5.32, "frame": "mastica-izq" },
+    { "t": 5.48, "frame": "mastica-der" },
+    { "t": 5.64, "frame": "feliz" },
+    { "t": 6, "frame": "rema", "at": [ 2, 1 ], "ease": "inout" },
+    { "t": 6.48, "frame": "rema-parpadeo" },
+    { "t": 6.6, "frame": "rema" },
+    { "t": 7.24, "frame": "rema-alza", "at": [ -1, 0 ], "ease": "inout" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 5.64, "dur": 0.28, "height": 4 }
+   ]
+  },
+  {
+   "name": "remo",
+   "parent": "maru.hand",
+   "at": [-6, -2],
+   "z": 2,
+   "frames": {
+    "o0": [
+     "..............",
+     ".....O........",
+     "......O.......",
+     ".......O......",
+     ".......O......",
+     "........O.....",
+     "........O.....",
+     ".........O....",
+     ".........O....",
+     "..........O...",
+     "...........OO.",
+     "...........OO.",
+     "............OO",
+     ".............."
+    ],
+    "o1": [
+     "..............",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     ".......O......",
+     ".......O......",
+     "........O.....",
+     "........O.....",
+     ".........O....",
+     ".........O....",
+     "..........OO..",
+     "..........OO..",
+     "..........OO..",
+     ".............."
+    ],
+    "o2": [
+     "..............",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     ".......O......",
+     ".......O......",
+     ".......O......",
+     ".......O......",
+     "........O.....",
+     "........O.....",
+     "........OO....",
+     "........OO....",
+     ".........OO..."
+    ],
+    "o3": [
+     "..............",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......OO......",
+     "......OO......",
+     "......OO......"
+    ],
+    "o4": [
+     "..............",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     ".....O........",
+     ".....O........",
+     ".....O........",
+     ".....O........",
+     ".....O........",
+     ".....O........",
+     "....OO........",
+     "....OO........",
+     "....OO........"
+    ],
+    "o5": [
+     "..............",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     ".....O........",
+     ".....O........",
+     ".....O........",
+     "....O.........",
+     "....O.........",
+     "....O.........",
+     "...OO.........",
+     "...OO.........",
+     "...OO.........",
+     ".............."
+    ],
+    "o6": [
+     "..............",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     ".....O........",
+     ".....O........",
+     "....O.........",
+     "....O.........",
+     "...O..........",
+     "...O..........",
+     "..OO..........",
+     "..OO..........",
+     ".OO...........",
+     ".............."
+    ],
+    "o7": [
+     ".......O......",
+     ".......O......",
+     "......O.......",
+     ".....O........",
+     ".....O........",
+     "....O.........",
+     "....O.........",
+     "...O..........",
+     "...O..........",
+     "..OO..........",
+     "..OO..........",
+     ".OO...........",
+     "..............",
+     ".............."
+    ],
+    "o8": [
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     ".....O........",
+     ".....O........",
+     ".....O........",
+     ".....O........",
+     "....O.........",
+     "....OO........",
+     "....OO........",
+     "....OO........",
+     ".............."
+    ],
+    "o9": [
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......OO......",
+     "......OO......",
+     "......OO......",
+     ".............."
+    ],
+    "o10": [
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     ".......O......",
+     ".......O......",
+     ".......O......",
+     ".......O......",
+     "........O.....",
+     "........OO....",
+     "........OO....",
+     "........OO....",
+     ".............."
+    ],
+    "o11": [
+     ".....O........",
+     "......O.......",
+     "......O.......",
+     "......O.......",
+     ".......O......",
+     ".......O......",
+     "........O.....",
+     "........O.....",
+     ".........O....",
+     ".........OO...",
+     "..........OO..",
+     "..........OO..",
+     "..............",
+     ".............."
+    ]
+   },
+   "anchors": {
+    "agua": {
+     "o0": [11, 10],
+     "o1": [10, 10],
+     "o2": [8, 10],
+     "o3": [6, 10],
+     "o4": [5, 10],
+     "o5": [3, 10],
+     "o6": [2, 10],
+     "o7": [2, 10],
+     "o8": [4, 10],
+     "o9": [6, 10],
+     "o10": [8, 10],
+     "o11": [10, 10]
+    }
+   },
+   "keys": [
+    { "t": 0, "frame": "o0" },
+    { "t": 0.16, "frame": "o1" },
+    { "t": 0.32, "frame": "o2" },
+    { "t": 0.52, "frame": "o3" },
+    { "t": 0.72, "frame": "o4" },
+    { "t": 0.92, "frame": "o5" },
+    { "t": 1.08, "frame": "o6" },
+    { "t": 1.24, "frame": "o7" },
+    { "t": 1.4, "frame": "o8" },
+    { "t": 1.56, "frame": "o9" },
+    { "t": 1.72, "frame": "o10" },
+    { "t": 1.88, "frame": "o11" },
+    { "t": 2, "frame": "o0" },
+    { "t": 2.16, "frame": "o1" },
+    { "t": 2.32, "frame": "o2" },
+    { "t": 2.52, "frame": "o3" },
+    { "t": 2.72, "frame": "o4" },
+    { "t": 2.92, "frame": "o5" },
+    { "t": 3.08, "frame": "o6" },
+    { "t": 3.24, "frame": "o7" },
+    { "t": 3.4, "frame": "o8" },
+    { "t": 3.56, "frame": "o9" },
+    { "t": 3.72, "frame": "o10" },
+    { "t": 3.88, "frame": "o11" },
+    { "t": 4, "frame": "o0" },
+    { "t": 6, "frame": "o0" },
+    { "t": 6.16, "frame": "o1" },
+    { "t": 6.32, "frame": "o2" },
+    { "t": 6.52, "frame": "o3" },
+    { "t": 6.72, "frame": "o4" },
+    { "t": 6.92, "frame": "o5" },
+    { "t": 7.08, "frame": "o6" },
+    { "t": 7.24, "frame": "o7" },
+    { "t": 7.4, "frame": "o8" },
+    { "t": 7.56, "frame": "o9" },
+    { "t": 7.72, "frame": "o10" },
+    { "t": 7.88, "frame": "o11" }
+   ]
+  },
+  {
+   "name": "luz",
+   "at": [255, 140],
+   "scale": 2,
+   "frames": {
+    "on": [
+     "Y"
+    ],
+    "dim": [
+     "K"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 3, "frame": "on" },
+    { "t": 3.24, "frame": "dim" },
+    { "t": 3.4, "frame": "on" },
+    { "t": 3.76, "frame": "dim" },
+    { "t": 3.88, "frame": "on" },
+    { "t": 4.2, "frame": "dim" },
+    { "t": 4.32, "frame": "on" },
+    { "t": 4.72, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "orbit", "every": 0.4, "radius": [ 2, 1 ] },
+    { "do": "go", "t": 3, "dur": 0.5, "to": [ -16, 12 ], "ease": "out" },
+    { "do": "go", "t": 3.5, "dur": 0.4, "to": [ 6, 8 ] },
+    { "do": "go", "t": 3.9, "dur": 0.4, "to": [ -18, 6 ] },
+    { "do": "go", "t": 4.3, "dur": 0.34, "to": [ -10, 6 ] }
+   ]
+  },
+  {
+   "name": "salpica",
+   "z": 3,
+   "emit": {
+    "from": "remo.agua",
+    "colors": [
+     "A",
+     "W"
+    ],
+    "count": 8,
+    "burst": [
+     0,
+     2,
+     4
+    ],
+    "life": [0.25, 0.45],
+    "speed": [16, 30],
+    "angle": [-55, 55],
+    "gravity": 120,
+    "seed": 5
+   }
+  }
+ ]
+}

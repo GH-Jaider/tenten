@@ -6,7 +6,7 @@
  * plus a few lines of text for what an image cannot say.
  */
 import { readFileSync } from "node:fs";
-import { frameCount, INK_LEVELS, isLine, pose, render, toRGBA, type Scene } from "../core/index.ts";
+import { frameCount, INK_LEVELS, isEmit, isLine, isSprite, pose, render, toRGBA, type Scene } from "../core/index.ts";
 import { decodePng, encodePng } from "./png.ts";
 
 export interface LookOpts {
@@ -121,7 +121,7 @@ function lineage(s: Scene, name: string): string[] {
     const p = s.cast.parts.find((q) => q.name === n);
     if (!p) break;
     out.push(p.name);
-    n = isLine(p) ? undefined : p.parent?.split(".")[0];
+    n = isSprite(p) ? p.parent?.split(".")[0] : undefined;
   }
   return out;
 }
@@ -135,8 +135,21 @@ function castReport(s: Scene, focus?: string): { box: Box | null; lines: string[
   }
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   const seen = new Map<string, { xs: Set<number>; ys: Set<number>; frames: Set<string[] | null>; last?: [number, number]; step: number }>();
+  const emitters = new Map(s.cast.parts.filter(isEmit).map((p) => [p.name, { on: 0, emit: p.emit }]));
   for (let i = 0; i < frameCount(s); i++) {
     for (const p of pose(s.cast, i / s.fps, s.loop)) {
+      const em = emitters.get(p.part.name);
+      if (em) {
+        if (p.frame) em.on++;
+        // particles fly far: they only stretch the box when asked for by name
+        if (p.frame && focus === p.part.name) {
+          x0 = Math.min(x0, p.x);
+          y0 = Math.min(y0, p.y);
+          x1 = Math.max(x1, p.x + p.w);
+          y1 = Math.max(y1, p.y + p.h);
+        }
+        continue;
+      }
       let e = seen.get(p.part.name);
       if (!e) seen.set(p.part.name, (e = { xs: new Set(), ys: new Set(), frames: new Set(), step: 0 }));
       e.xs.add(p.x);
@@ -171,7 +184,7 @@ function castReport(s: Scene, focus?: string): { box: Box | null; lines: string[
     const dy = Math.max(...es.map((e) => span(e.ys)));
     const drawings = Math.max(...es.map((e) => e.frames.size));
     const found = s.cast.parts.find((p) => p.name === names[0])!;
-    const part = isLine(found) ? { rock: undefined } : found;
+    const part = isSprite(found) ? found : { rock: undefined };
     if (dx || dy || drawings > 1 || part.rock) moving++;
     const label = names.length > 1 ? `${stem}* ×${names.length}` : names[0];
     const bits = dx || dy ? [`travels ${dx} across, ${dy} up/down`] : ["stays put"];
@@ -181,7 +194,13 @@ function castReport(s: Scene, focus?: string): { box: Box | null; lines: string[
     if (part.rock) bits.push(`rocks ±${part.rock.amp}`);
     lines.push(`  ${label.padEnd(14)} ${bits.join(", ")}`);
   }
-  if (seen.size && !moving) lines.push("  ← nothing in the cast moves: add keys, a sway or a rock");
+  for (const [name, { on, emit }] of emitters) {
+    if (on) moving++;
+    const share = Math.round((100 * on) / frameCount(s));
+    lines.push(`  ${name.padEnd(14)} particles: ${emit.count} per ${emit.burst ? "burst" : "loop"}, living ${typeof emit.life === "number" ? emit.life : emit.life.join("–")}s, on screen ${share}% of the loop${on ? "" : " (none ever show: is the source hidden, or `life` too short?)"}`);
+  }
+  lines.push(...holds(s));
+  if (seen.size && !moving) lines.push("  ← nothing in the cast moves: add moves (jump, go, swing…), keys, a sway or a rock");
   if (x0 === Infinity) return { box: null, lines };
   const pad = focus ? 4 : 8;
   x0 = Math.max(0, x0 - pad);
@@ -191,12 +210,63 @@ function castReport(s: Scene, focus?: string): { box: Box | null; lines: string[
   return { box: [x0, y0, x1 - x0, y1 - y0], lines };
 }
 
+/** Things that break a body: a part that touches its parent in some frames
+ *  and floats free of it in others, and a straight line (a stick, a rod)
+ *  whose length changes. */
+function holds(s: Scene): string[] {
+  const out: string[] = [];
+  const n = frameCount(s);
+  const gaps = new Map<string, { touch: number; worst: number; when: number }>();
+  const spans = new Map<string, { min: number; max: number }>();
+  const straight = new Set(s.cast.parts.filter((p) => isLine(p) && p.line.sag === undefined && p.line.length === undefined).map((p) => p.name));
+  const box = (p: { x: number; y: number; scale: number; frame: string[] | null }): Box | null => {
+    if (!p.frame) return null;
+    const [ix, iy, iw, ih] = ink(p.frame);
+    return iw ? [p.x + ix * p.scale, p.y + iy * p.scale, iw * p.scale, ih * p.scale] : null;
+  };
+  for (let i = 0; i < n; i++) {
+    const posed = pose(s.cast, i / s.fps, s.loop);
+    const byName = new Map(posed.map((p) => [p.part.name, p]));
+    for (const p of posed) {
+      const src = s.cast.parts.find((q) => q.name === p.part.name)!;
+      if (isLine(src)) {
+        if (!straight.has(src.name) || !p.frame) continue;
+        const len = Math.round(Math.hypot(p.w - (src.line.width ?? 1), p.h - (src.line.width ?? 1)));
+        const e = spans.get(src.name) ?? { min: Infinity, max: 0 };
+        spans.set(src.name, { min: Math.min(e.min, len), max: Math.max(e.max, len) });
+        continue;
+      }
+      if (!isSprite(src) || !src.parent) continue;
+      const parent = byName.get(src.parent.split(".")[0]);
+      const a = box(p);
+      const b = parent && box(parent);
+      if (!a || !b) continue;
+      const gap = Math.max(a[0] - (b[0] + b[2]), b[0] - (a[0] + a[2]), a[1] - (b[1] + b[3]), b[1] - (a[1] + a[3]), 0);
+      const e = gaps.get(src.name) ?? { touch: 0, worst: 0, when: 0 };
+      if (gap === 0) e.touch++;
+      else if (gap > e.worst) Object.assign(e, { worst: gap, when: i / s.fps });
+      gaps.set(src.name, e);
+    }
+  }
+  for (const [name, e] of gaps) {
+    if (e.touch && e.worst) out.push(`  ← ${name} comes off its parent: ${e.worst} px of air at ${+e.when.toFixed(2)}s. A limb stays joined: move it less, or draw longer reaching drawings`);
+  }
+  for (const [name, e] of spans) {
+    if (e.max - e.min > Math.max(2, e.max * 0.15)) out.push(`  ← ${name} is ${e.min} px long at one moment and ${e.max} at another. A stick does not stretch: move its far end with a "swing" (a fixed \`length\` from the hand) instead of free keys`);
+  }
+  return out;
+}
+
 /** Frames around the cast, each tinted where the cast was a moment before. */
 function strip(s: Scene, box: Box, n: number, from: number, to: number, width: number): Image {
   // as large as fits: the full width, but no taller than a panel
   const scale = Math.max(1, Math.min(Math.floor((width - (n - 1) * GAP) / n / box[2]), Math.floor(420 / box[3])));
   const [cx, cy, cw, ch] = box.map((v) => v * scale);
-  const out: Image = { width, height: ch, rgba: new Uint8ClampedArray(width * ch * 4).fill(255) };
+  // a wide cast on a wide canvas does not fit n across even at 1×: wrap
+  const perRow = Math.max(1, Math.min(n, Math.floor((width + GAP) / (cw + GAP))));
+  const rows = Math.ceil(n / perRow);
+  const height = rows * ch + (rows - 1) * GAP;
+  const out: Image = { width, height, rgba: new Uint8ClampedArray(width * height * 4).fill(255) };
   const dt = (to - from) / n;
   for (let k = 0; k < n; k++) {
     const t = from + dt * k;
@@ -207,7 +277,7 @@ function strip(s: Scene, box: Box, n: number, from: number, to: number, width: n
       const was = crop({ ...full, rgba: maskOf(s, t - back, scale) }, cx, cy, cw, ch).rgba;
       for (let i = 0; i < was.length; i += 4) if (was[i] && !now[i]) cell.rgba.set(TRAIL, i);
     }
-    paste(out, cell, k * (cw + GAP), 0);
+    paste(out, cell, (k % perRow) * (cw + GAP), Math.floor(k / perRow) * (ch + GAP));
   }
   return out;
 }
@@ -221,6 +291,7 @@ function maskOf(s: Scene, t: number, scale: number): Uint8ClampedArray {
 
 function paste(dst: Image, src: Image, dx: number, dy: number): void {
   const w = Math.min(src.width, dst.width - dx);
+  if (w <= 0) return;
   for (let y = 0; y < Math.min(src.height, dst.height - dy); y++) {
     dst.rgba.set(src.rgba.subarray(y * src.width * 4, (y * src.width + w) * 4), ((dy + y) * dst.width + dx) * 4);
   }

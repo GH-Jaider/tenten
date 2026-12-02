@@ -1,0 +1,280 @@
+{
+ "palette": {
+  "G": "#6aa05e",
+  "L": "#d9e8b0",
+  "W": "#f2efe4",
+  "E": "#1c1710",
+  "P": "#e08a8a",
+  "K": "#e8c46a",
+  "F": "#e5ded3",
+  "R": "#b5524a",
+  "r": "#7e3532",
+  "M": "#8a5a7a",
+  "m": "#b88aa8",
+  "O": "#c08a3e",
+  "o": "#8a5f26",
+  "U": "#504c8c",
+  "u": "#7f7bc0",
+  "N": "#4f86a8",
+  "n": "#86b8d4",
+  "Y": "#d9a441",
+  "y": "#9c7024",
+  "T": "#3f8a84",
+  "t": "#2b625e"
+ },
+ "parts": [
+  {
+   "name": "books-left",
+   "at": [10, 30],
+   "scale": 4,
+   "frames": {
+    "pile": [
+     "..MMmMMMM.",
+     "..MMmMFFF.",
+     "..MMmMMMM.",
+     ".OOoOOOOO.",
+     ".OOoOOFFF.",
+     ".OOoOOOOO.",
+     "RRrRrRRRR.",
+     "RRrRrRFF..",
+     "RRrRrRRRR.",
+     "UUuUUUUUUU",
+     "UUuUUUFFF.",
+     "UUuUUUUUUU"
+    ]
+   }
+  },
+  {
+   "name": "books-right",
+   "at": [144, 42],
+   "scale": 4,
+   "frames": {
+    "pile": [
+     "..NNnNNNN..",
+     "..NNnNFFF..",
+     "..NNnNNNN..",
+     ".MMMmMMMMM.",
+     ".MMMmMFFFF.",
+     ".MMMmMMMMM.",
+     "YYYyYyYYYYY",
+     "YYYyYyFFFF.",
+     "YYYyYyYYYYY"
+    ]
+   }
+  },
+  {
+   "name": "seat",
+   "at": [56, 66],
+   "scale": 4,
+   "frames": {
+    "book": [
+     "TTtTtTTTTTTTTTTTTTTT",
+     "TTtTtTFFFFFFFFFFFFF.",
+     "TTtTtTTTTTTTTTTTTTTT"
+    ]
+   }
+  },
+  {
+   "name": "maru",
+   "at": [60, 32],
+   "scale": 4,
+   "frames": {
+    "idle": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "lee-izq": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GEWG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "lee-der": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GWEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "parpadeo": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "feliz": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG....",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "lame-1": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGGP...",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "lame-2": [
+     "....GG......GG......",
+     "...GEEG....GEEG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG.P..",
+     "..GGGGGGGGGGGGGGPP..",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "lee-izq", "at": [0, 0] },
+    { "t": 0.48, "frame": "idle" },
+    { "t": 0.96, "frame": "lee-der" },
+    { "t": 1.52, "frame": "idle" },
+    { "t": 1.6, "frame": "lee-izq" },
+    { "t": 1.84, "frame": "parpadeo" },
+    { "t": 1.96, "frame": "lee-izq" },
+    { "t": 2.32, "frame": "idle" },
+    { "t": 2.68, "frame": "lee-der" },
+    { "t": 3, "frame": "lame-1" },
+    { "t": 3.08, "frame": "lame-2" },
+    { "t": 3.2, "frame": "lame-1" },
+    { "t": 3.28, "frame": "lee-der" },
+    { "t": 3.44, "frame": "idle" },
+    { "t": 3.52, "frame": "lee-izq" },
+    { "t": 3.6, "frame": "parpadeo" },
+    { "t": 3.68, "frame": "idle" },
+    { "t": 3.92, "frame": "lee-izq" },
+    { "t": 4.2, "frame": "idle" },
+    { "t": 4.48, "frame": "lee-der" },
+    { "t": 4.64, "frame": "parpadeo" },
+    { "t": 4.76, "frame": "lee-der" },
+    { "t": 4.88, "frame": "parpadeo", "at": [0, 0] },
+    { "t": 5, "at": [0, 2], "ease": "inout" },
+    { "t": 5.08, "at": [0, 0], "ease": "out" },
+    { "t": 5.32, "at": [0, 0] },
+    { "t": 5.36, "frame": "feliz", "at": [0, 2], "ease": "in" },
+    { "t": 5.52, "at": [0, 0], "ease": "out" },
+    { "t": 5.72, "frame": "idle" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 5.04, "dur": 0.28, "height": 7 }
+   ],
+   "sway": [
+    { "axis": "y", "amp": 1, "period": 3 }
+   ]
+  },
+  {
+   "name": "glasses",
+   "parent": "maru",
+   "at": [2, -1],
+   "frames": {
+    "on": [
+     ".KKKK....KKKK.",
+     "K....K..K....K",
+     "K....KKKK....K",
+     "K....K..K....K",
+     ".KKKK....KKKK."
+    ]
+   },
+   "keys": [
+    { "t": 0, "at": [0, 0] },
+    { "t": 3.44, "at": [0, 0] },
+    { "t": 3.6, "at": [0, 4], "ease": "in" },
+    { "t": 5.12, "at": [0, 4] },
+    { "t": 5.24, "at": [0, -2], "ease": "out" },
+    { "t": 5.4, "at": [0, 0], "ease": "inout" }
+   ]
+  },
+  {
+   "name": "book",
+   "parent": "maru",
+   "at": [3, 4],
+   "frames": {
+    "held": [
+     ".FFFF..FFFF.",
+     ".RRRRrrRRRR.",
+     "GGRRRrrRRRGG",
+     "GGRRRrrRRRGG",
+     ".RRRRrrRRRR."
+    ]
+   },
+   "keys": [
+    { "t": 0, "at": [0, 0] },
+    { "t": 1.36, "at": [0, 0] },
+    { "t": 1.48, "at": [0, -2], "ease": "out" },
+    { "t": 1.76, "at": [0, -2] },
+    { "t": 1.92, "at": [0, 0], "ease": "inout" },
+    { "t": 3.28, "at": [0, 0] },
+    { "t": 3.4, "at": [0, -2], "ease": "out" },
+    { "t": 3.68, "at": [0, -2] },
+    { "t": 3.84, "at": [0, 0], "ease": "inout" },
+    { "t": 5.36, "at": [0, 0] },
+    { "t": 5.44, "at": [0, 2], "ease": "in" },
+    { "t": 5.56, "at": [0, -1], "ease": "out" },
+    { "t": 5.68, "at": [0, 0], "ease": "inout" }
+   ]
+  },
+  {
+   "name": "page",
+   "parent": "book",
+   "at": [0, -2],
+   "frames": {
+    "der": [
+     ".......FF...",
+     "......FF...."
+    ],
+    "arriba": [
+     ".....FF.....",
+     ".....FF....."
+    ],
+    "izq": [
+     "...FF.......",
+     "....FF......"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 1.44, "frame": "der" },
+    { "t": 1.52, "frame": "arriba" },
+    { "t": 1.6, "frame": "izq" },
+    { "t": 1.68, "frame": "none" },
+    { "t": 3.36, "frame": "der" },
+    { "t": 3.44, "frame": "arriba" },
+    { "t": 3.52, "frame": "izq" },
+    { "t": 3.6, "frame": "none" }
+   ]
+  }
+ ]
+}

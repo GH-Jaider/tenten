@@ -1,0 +1,380 @@
+{
+ "palette": {
+  "G": "#6aa05e",
+  "L": "#d9e8b0",
+  "W": "#f2efe4",
+  "E": "#1c1710",
+  "Z": "#cfcfcf",
+  "H": "#2f6150",
+  "J": "#3f7a62",
+  "h": "#214539",
+  "R": "#c8b06a",
+  "F": "#d94a3a",
+  "S": "#7fb3c8",
+  "j": "#4f7d45",
+  "c": "#8a5a36",
+  "Y": "#e8e27a"
+ },
+ "parts": [
+  {
+   "name": "reeds",
+   "at": [8, 48],
+   "scale": 2,
+   "frames": {
+    "a": [
+     ".c......",
+     "cc....c.",
+     "cc...cc.",
+     "cc...cc.",
+     "cc...cc.",
+     "cc...cc.",
+     ".j...cc.",
+     ".j....j.",
+     ".j....j.",
+     ".j....j.",
+     ".j...j..",
+     ".j...j..",
+     "j.j..j..",
+     "j.j.j...",
+     "j..jj...",
+     "j..jj..j",
+     ".j.j..j.",
+     ".jjj..j.",
+     "..jj.j..",
+     "..jjjj..",
+     "..jjj...",
+     "...jj..."
+    ]
+   },
+   "sway": [
+    { "axis": "x", "amp": 1, "period": 4 }
+   ]
+  },
+  {
+   "name": "pad",
+   "at": [40, 82],
+   "scale": 2,
+   "frames": {
+    "a": [
+     "..........JJJJJJJJJJJJ..........",
+     "....JJJJJJHHHHHHHHHHHHJJJJJJ....",
+     ".JJJHHHHHHHHHHHHHHHHHHHHHHHHJJJ.",
+     "JHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHJ",
+     "hHHHHHHHHHHHHHHHHHHHHHHH.HHHHHHh",
+     ".hhhhhhhhhhhhhhhhhhhhhh...hhhhh."
+    ]
+   },
+   "sway": [
+    { "axis": "y", "amp": 1, "period": 4 }
+   ],
+   "rock": { "amp": 1, "period": 4, "phase": 0.25 }
+  },
+  {
+   "name": "maru",
+   "parent": "pad",
+   "at": [6, -5],
+   "frames": {
+    "lista": [
+     "....GG......GG......",
+     "...GWEG....GWEG.....",
+     "...GWWG....GWWG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG.GG.",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "atras": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GWEG....GWEG..GG.",
+     "..GGGGGGGGGGGGGG.GG.",
+     "..GGGGGGGGGGGGGGGG..",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "lanza": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GWEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG..GG",
+     ".GGGLLLLLLLLLLGGGGGG",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "sujeta": [
+     "....GG......GG......",
+     "...GWWG....GWWG.....",
+     "...GWEG....GWEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG.GG.",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "parpadeo": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GGGG....GGGG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG.GG.",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "modorra": [
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GWEG....GWEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG.GG.",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "duerme-1": [
+     "....GG......GG......",
+     "...GGGG....GGGG..Z..",
+     "...GEEG....GEEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG.GG.",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "duerme-2": [
+     "....GG......GG....Z.",
+     "...GGGG....GGGG.....",
+     "...GEEG....GEEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG.GG.",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "sorpresa": [
+     "...GGGG....GGGG.....",
+     "...GWWG....GWWG.....",
+     "...GWEG....GWEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG.GG.",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "tira": [
+     "...GGGG....GGGG.....",
+     "...GWWG....GWWG.....",
+     "...GWEG....GWEG.....",
+     "..GGGGGGGGGGGGGG....",
+     "..GGGGGGGGGGGGGG..GG",
+     ".GGGLLLLLLLLLLGGGGGG",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "arranca": [
+     "....GG......GG......",
+     "...GWEG....GWEG.....",
+     "...GWWG....GWWG..GG.",
+     "..GGGGGGGGGGGGGG.GG.",
+     "..GGGGGGGGGGGGGGGG..",
+     ".GGGLLLLLLLLLLGGG...",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ],
+    "triste": [
+     "....................",
+     "....GG......GG......",
+     "...GGGG....GGGG.....",
+     "...GWEG....GEWG.....",
+     "..GGGGGGGGGGGGGG.GG.",
+     ".GGGLLLLLLLLLLGGGGG.",
+     ".GGGLLLLLLLLLLGGG...",
+     "GGGGLLLLLLLLLLGGGG..",
+     "GGGG.GG....GG.GGGG.."
+    ]
+   },
+   "anchors": {
+    "hand": {
+     "lista": [18, 4],
+     "atras": [18, 2],
+     "arranca": [18, 2],
+     "lanza": [19, 4],
+     "tira": [19, 4]
+    }
+   },
+   "keys": [
+    { "t": 0, "frame": "lista", "at": [0, 0] },
+    { "t": 0.2, "frame": "atras" },
+    { "t": 0.4, "at": [-2, 0] },
+    { "t": 0.52, "frame": "lanza" },
+    { "t": 0.64, "at": [2, 0] },
+    { "t": 0.88, "frame": "sujeta" },
+    { "t": 1.2, "at": [0, 0] },
+    { "t": 2, "frame": "parpadeo" },
+    { "t": 2.16, "frame": "modorra" },
+    { "t": 2.4, "frame": "duerme-1" },
+    { "t": 2.64, "frame": "duerme-2" },
+    { "t": 2.88, "frame": "duerme-1" },
+    { "t": 3.04, "frame": "duerme-2" },
+    { "t": 3.24, "frame": "sorpresa" },
+    { "t": 3.6, "frame": "sujeta" },
+    { "t": 3.84, "at": [0, 0] },
+    { "t": 3.96, "at": [1, 0], "ease": "out" },
+    { "t": 4.32, "at": [0, 0], "ease": "inout" },
+    { "t": 4.4, "frame": "parpadeo" },
+    { "t": 4.56, "frame": "sujeta" },
+    { "t": 5.6, "frame": "tira", "at": [0, 0] },
+    { "t": 5.76, "at": [2, 0], "ease": "hold" },
+    { "t": 6, "frame": "arranca" },
+    { "t": 6.08, "at": [-2, 0] },
+    { "t": 6.8, "frame": "triste", "at": [0, 0], "ease": "inout" },
+    { "t": 7.36, "frame": "parpadeo" },
+    { "t": 7.52, "frame": "lista" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.24, "dur": 0.24, "height": 4 }
+   ]
+  },
+  {
+   "name": "tip",
+   "parent": "maru.hand",
+   "at": [0, 0],
+   "frames": {
+    "dot": [
+     "."
+    ]
+   },
+   "keys": [
+    { "t": 0, "at": [21, -34] },
+    { "t": 0.2, "at": [8, -39] },
+    { "t": 0.4, "at": [-7, -39] },
+    { "t": 0.52, "at": [15, -37] },
+    { "t": 0.64, "at": [32, -24] },
+    { "t": 1.2, "at": [22, -33], "ease": "out" },
+    { "t": 2.16, "at": [22, -33] },
+    { "t": 3.04, "at": [27, -29], "ease": "inout" },
+    { "t": 3.2, "at": [27, -29] },
+    { "t": 3.28, "at": [29, -28] },
+    { "t": 3.36, "at": [20, -35] },
+    { "t": 3.6, "at": [22, -33], "ease": "inout" },
+    { "t": 3.84, "at": [22, -33] },
+    { "t": 3.92, "at": [24, -32] },
+    { "t": 4.08, "at": [22, -33] },
+    { "t": 5.6, "at": [22, -33] },
+    { "t": 5.68, "at": [28, -28], "ease": "hold" },
+    { "t": 5.76, "at": [31, -25] },
+    { "t": 5.84, "at": [30, -27] },
+    { "t": 5.92, "at": [31, -25] },
+    { "t": 6, "at": [21, -34] },
+    { "t": 6.08, "at": [7, -39] },
+    { "t": 6.8, "at": [21, -34], "ease": "inout" }
+   ]
+  },
+  {
+   "name": "rod",
+   "z": -1,
+   "line": {
+    "from": "maru.hand",
+    "to": "tip",
+    "color": "R",
+    "width": 2
+   }
+  },
+  {
+   "name": "float",
+   "at": [166, 88],
+   "scale": 2,
+   "frames": {
+    "up": [
+     "FF",
+     "FF",
+     "WW"
+    ],
+    "dip": [
+     "..",
+     "..",
+     "FF"
+    ],
+    "air": [
+     "FF",
+     "FF",
+     "WW"
+    ]
+   },
+   "anchors": {
+    "top": [0, 0]
+   },
+   "keys": [
+    { "t": 0, "frame": "air", "at": [-40, -36] },
+    { "t": 0.4, "at": [-68, -48] },
+    { "t": 0.64, "at": [-56, -40] },
+    { "t": 0.88, "at": [-16, -40], "ease": "out" },
+    { "t": 1.2, "frame": "up", "at": [0, 0], "ease": "in" },
+    { "t": 3.2, "frame": "dip" },
+    { "t": 3.36, "frame": "up" },
+    { "t": 3.84, "frame": "dip" },
+    { "t": 4, "frame": "up" },
+    { "t": 5.6, "frame": "dip", "at": [0, 0] },
+    { "t": 5.76, "at": [4, 2] },
+    { "t": 5.92, "frame": "air", "at": [0, 0] },
+    { "t": 6.24, "at": [-28, -48], "ease": "out" },
+    { "t": 6.8, "at": [-40, -36], "ease": "inout" }
+   ],
+   "sway": [
+    { "axis": "y", "amp": 2, "period": 2 }
+   ]
+  },
+  {
+   "name": "string",
+   "line": {
+    "from": "tip",
+    "to": "float.top",
+    "color": "W",
+    "length": 80
+   }
+  },
+  {
+   "name": "splash",
+   "emit": {
+    "from": "float.top",
+    "burst": [1.2, 5.92],
+    "count": 10,
+    "life": 0.5,
+    "colors": ["W", "S"],
+    "speed": [20, 45],
+    "angle": [-50, 50],
+    "gravity": 160,
+    "size": [1, 2],
+    "spread": 2
+   }
+  },
+  {
+   "name": "fireflies",
+   "emit": {
+    "from": [24, 50],
+    "colors": ["Y"],
+    "count": 10,
+    "life": [2, 3],
+    "speed": [2, 5],
+    "gravity": -1,
+    "spread": [20, 14],
+    "wobble": 2,
+    "blink": 0.9
+   }
+  }
+ ]
+}

@@ -7,7 +7,11 @@ import { watch } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { stripTypeScriptTypes } from "node:module";
-import { extname, join, sep } from "node:path";
+import { extname, join, resolve, sep } from "node:path";
+
+/** Tenten's own source, served to the page under /@tenten/ wherever the
+ *  project lives (the browser always gets the .ts, stripped on the way). */
+export const OWN = resolve(import.meta.dirname, "../../src");
 
 const TYPES: Record<string, string> = {
   ".ts": "text/javascript",
@@ -19,8 +23,9 @@ const TYPES: Record<string, string> = {
 };
 
 export interface Dev {
-  /** Files served from memory instead of disk (absolute path → text): the
-   *  Studio's unsaved draft. */
+  /** Files served from memory instead of disk: the Studio's unsaved draft.
+   *  Keyed by `draftKey(client, file)`, so two open tabs never see each
+   *  other's draft. */
   overlay: Map<string, string>;
 }
 
@@ -29,8 +34,10 @@ export interface ServeOpts {
   html: string;
   ready: string;
   /** Extra routes; return true when the request was handled. */
-  api?: (req: IncomingMessage, res: ServerResponse, path: string, dev: Dev) => Promise<boolean>;
+  api?: (req: IncomingMessage, res: ServerResponse, path: string, dev: Dev, query: URLSearchParams) => Promise<boolean>;
 }
+
+export const draftKey = (client: string | null, file: string): string => `${client ?? ""}\n${file}`;
 
 export const body = async (req: IncomingMessage): Promise<string> => {
   const chunks: Buffer[] = [];
@@ -67,17 +74,21 @@ export function serve(opts: ServeOpts): Dev {
         req.on("close", () => clients.delete(res));
         return;
       }
-      if (opts.api && (await opts.api(req, res, path, dev))) return;
-      const file = join(root, path);
+      if (opts.api && (await opts.api(req, res, path, dev, url.searchParams))) return;
+      const own = path.startsWith("/@tenten/");
+      const base = own ? OWN : root;
+      const file = join(base, own ? path.slice(9) : path);
       const type = TYPES[extname(file)];
-      if (!file.startsWith(root + sep) || !type) return void send(404, "text/plain", "");
-      const text = dev.overlay.get(file) ?? (await readFile(file));
+      if (!file.startsWith(base + sep) || !type) return void send(404, "text/plain", "");
+      const client = url.searchParams.get("c");
+      const text = dev.overlay.get(draftKey(client, file)) ?? (await readFile(file));
       if (!file.endsWith(".ts")) return void send(200, type, text);
       let js = stripTypeScriptTypes(text.toString("utf8"));
       // a versioned request passes its version on to what it imports, so a
       // re-import really reloads the scene and its cast
       const v = url.searchParams.get("v");
-      if (v) js = js.replace(/(from\s+["'])(\.{1,2}\/[^"']+)(["'])/g, `$1$2?v=${v}$3`);
+      const pass = `v=${v}${client ? `&c=${encodeURIComponent(client)}` : ""}`;
+      if (v) js = js.replace(/(from\s+["'])(\.{1,2}\/[^"']+)(["'])/g, `$1$2?${pass}$3`);
       send(200, type, js);
     } catch (e) {
       // a syntax error mid-edit lands here: let the page show it

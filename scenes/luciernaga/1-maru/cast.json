@@ -1,0 +1,373 @@
+{
+ "palette": {
+  "a": "#2f6b57",
+  "b": "#245245",
+  "c": "#6aa05e",
+  "d": "#d9e8b0",
+  "e": "#f2efe4",
+  "f": "#1c1710",
+  "g": "#e08a8a",
+  "h": "#3a3a3a",
+  "i": "#8fc0d9",
+  "j": "#e8c46a",
+  "k": "#f6d75a",
+  "l": "#fff6c8"
+ },
+ "parts": [
+  {
+   "name": "hoja-cerca",
+   "at": [82, 140],
+   "scale": 6,
+   "frames": {
+    "a": [
+     ".aaaaaaaaaaaaaaaaaaaaaaaa.",
+     "aaaaaaaaaaaaaaaaaaaaaaaaaa",
+     ".bbbbbbbbbbbbbbbbbbbbbbbb.",
+     "...bbbbbbbbbbbbbbbbbb....."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "a" },
+    { "t": 4.4, "frame": "none" }
+   ],
+   "z": -1
+  },
+  {
+   "name": "maru-cerca",
+   "at": [100, 92],
+   "scale": 6,
+   "frames": {
+    "idle": [
+     "....cc......cc......",
+     "...ceec....ceec.....",
+     "...cefc....cfec.....",
+     "..cccccccccccccc....",
+     "..cccccccccccccc....",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "entrecerrada": [
+     "....cc......cc......",
+     "...cccc....cccc.....",
+     "...cefc....cfec.....",
+     "..cccccccccccccc....",
+     "..cccccccccccccc....",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "duerme-1": [
+     "....................",
+     "....cc......cc...h..",
+     "...cccc....cccc.....",
+     "...cccc....cccc.....",
+     "..cccccccccccccc....",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "duerme-2": [
+     "..................h.",
+     "....cc......cc......",
+     "...cccc....cccc.....",
+     "...cccc....cccc.....",
+     "..cccccccccccccc....",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "mira-arriba": [
+     "....cc......cc......",
+     "...cefc....cfec.....",
+     "...ceec....ceec.....",
+     "..cccccccccccccc....",
+     "..cccccccccccccc....",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "reojo": [
+     "....cc......cc......",
+     "...cefc....ceec.....",
+     "...ceec....cfec.....",
+     "..cccccccccccccc....",
+     "..cccccccccccccc....",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "triste": [
+     "....................",
+     "....cc......cc......",
+     "...cccc....cccc.....",
+     "...cefc....cfec.....",
+     "..cccccccccccccc....",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "sorpresa": [
+     "...cccc....cccc.....",
+     "...ceec....ceec.....",
+     "...cefc....cfec.....",
+     "..cccccccccccccc....",
+     "..cccccccccccccc....",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "lengua": [
+     "....cc......cc......",
+     "...ceec....ceec.....",
+     "...cefc....cfec.....",
+     "..cccccccccccccc....",
+     "..ccccccccccccccgggh",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "agachada": [
+     "....................",
+     "....................",
+     "....cc......cc......",
+     "...ceec....ceec.....",
+     "...cefc....cfec.....",
+     ".cccccccccccccccc...",
+     "ccccddddddddddddccc.",
+     "ccccddddddddddddccc.",
+     "cccc.cc....cc.ccccc."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "duerme-1" },
+    { "t": 0.8, "frame": "duerme-2" },
+    { "t": 1.6, "frame": "entrecerrada" },
+    { "t": 2, "frame": "reojo" },
+    { "t": 2.4, "frame": "agachada" },
+    { "t": 2.56, "frame": "lengua" },
+    { "t": 2.84, "frame": "sorpresa" },
+    { "t": 3.28, "frame": "triste" },
+    { "t": 3.8, "frame": "mira-arriba" },
+    { "t": 4.4, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "shake", "t": 2.84, "dur": 0.3, "by": 2 }
+   ]
+  },
+  {
+   "name": "luz-cerca",
+   "at": [0, 0],
+   "scale": 4,
+   "z": 3,
+   "frames": {
+    "a": [
+     "k"
+    ]
+   },
+   "keys": [
+    { "t": 0.6, "at": [ -8, 40 ], "frame": "a" },
+    { "t": 1.52, "at": [ 120, 34 ], "ease": "inout" },
+    { "t": 2.08, "at": [ 236, 96 ], "ease": "inout" },
+    { "t": 2.48, "at": [ 240, 112 ] },
+    { "t": 2.64, "at": [ 244, 108 ], "ease": "hold" },
+    { "t": 2.88, "at": [ 262, 56 ], "ease": "out" },
+    { "t": 3.6, "at": [ 250, 44 ], "ease": "inout" },
+    { "t": 4.36, "at": [ 256, 50 ], "ease": "inout" },
+    { "t": 4.4, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "orbit", "every": 0.5, "radius": [ 2, 1.5 ] }
+   ]
+  },
+  {
+   "name": "luz-cerca-chispas",
+   "z": 3,
+   "emit": {
+    "from": "luz-cerca",
+    "count": 112,
+    "life": [0.25, 0.5],
+    "colors": [
+     "k",
+     "l"
+    ],
+    "speed": [2, 9],
+    "gravity": 10,
+    "size": [1, 2],
+    "shrink": true,
+    "blink": 0.12
+   }
+  },
+  {
+   "name": "tag-maru",
+   "at": [134, 14],
+   "scale": 3,
+   "z": 4,
+   "frames": {
+    "a": [
+     "c...c..c..cc..c.c",
+     "cc.cc.c.c.c.c.c.c",
+     "c.c.c.ccc.cc..c.c",
+     "c...c.c.c.c.c.c.c",
+     "c...c.c.c.c.c.ccc"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 0.48, "frame": "a" },
+    { "t": 4.2, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 0.48, "dur": 0.3, "height": 4 }
+   ]
+  },
+  {
+   "name": "hoja",
+   "at": [81, 134],
+   "scale": 3,
+   "frames": {
+    "a": [
+     ".aaaaaaaaaaaaaaaaaaaaaaaa.",
+     "aaaaaaaaaaaaaaaaaaaaaaaaaa",
+     ".bbbbbbbbbbbbbbbbbbbbbbbb.",
+     "...bbbbbbbbbbbbbbbbbb....."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 4.4, "frame": "a" }
+   ],
+   "z": -1
+  },
+  {
+   "name": "maru",
+   "at": [90, 110],
+   "scale": 3,
+   "frames": {
+    "idle": [
+     "....cc......cc......",
+     "...ceec....ceec.....",
+     "...cefc....cfec.....",
+     "..cccccccccccccc....",
+     "..cccccccccccccc....",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "mira-arriba": [
+     "....cc......cc......",
+     "...cefc....cfec.....",
+     "...ceec....ceec.....",
+     "..cccccccccccccc....",
+     "..cccccccccccccc....",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "reojo": [
+     "....cc......cc......",
+     "...cefc....ceec.....",
+     "...ceec....cfec.....",
+     "..cccccccccccccc....",
+     "..cccccccccccccc....",
+     ".cccddddddddddccc...",
+     ".cccddddddddddccc...",
+     "ccccddddddddddcccc..",
+     "cccc.cc....cc.cccc.."
+    ],
+    "agachada": [
+     "....................",
+     "....................",
+     "....cc......cc......",
+     "...ceec....ceec.....",
+     "...cefc....cfec.....",
+     ".cccccccccccccccc...",
+     "ccccddddddddddddccc.",
+     "ccccddddddddddddccc.",
+     "cccc.cc....cc.ccccc."
+    ],
+    "aire": [
+     "....cc......cc......",
+     "...ceec....ceec.....",
+     "...cefc....cfec.....",
+     "..cccccccccccccc....",
+     "..cccccccccccccc....",
+     "..ccddddddddddcc....",
+     "..ccddddddddddcc....",
+     "...ccc......ccc.....",
+     "...................."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 4.4, "frame": "mira-arriba" },
+    { "t": 4.88, "frame": "reojo" },
+    { "t": 5.2, "frame": "agachada" },
+    { "t": 5.28, "frame": "aire" },
+    { "t": 5.76, "frame": "agachada" },
+    { "t": 5.84, "frame": "aire" },
+    { "t": 6.24, "frame": "agachada" },
+    { "t": 6.32, "frame": "aire" },
+    { "t": 6.76, "frame": "agachada" },
+    { "t": 6.84, "frame": "aire" },
+    { "t": 7.28, "frame": "idle" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 5.28, "dur": 0.44, "height": 14, "to": [ 64, 0 ] },
+    { "do": "jump", "t": 5.84, "dur": 0.44, "height": 14, "to": [ 64, 0 ] },
+    { "do": "jump", "t": 6.32, "dur": 0.44, "height": 14, "to": [ 64, 0 ] },
+    { "do": "jump", "t": 6.84, "dur": 0.44, "height": 14, "to": [ 64, 0 ] }
+   ]
+  },
+  {
+   "name": "luz",
+   "at": [0, 0],
+   "scale": 3,
+   "z": 3,
+   "frames": {
+    "a": [
+     "k"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 4.4, "at": [ 150, 62 ], "frame": "a" },
+    { "t": 5.2, "at": [ 214, 74 ], "ease": "inout" },
+    { "t": 5.92, "at": [ 250, 56 ], "ease": "inout" },
+    { "t": 6.8, "at": [ 334, 48 ], "ease": "in" }
+   ],
+   "moves": [
+    { "do": "orbit", "every": 0.5, "radius": [ 2, 1.5 ] }
+   ]
+  },
+  {
+   "name": "luz-chispas",
+   "z": 3,
+   "emit": {
+    "from": "luz",
+    "count": 112,
+    "life": [0.25, 0.5],
+    "colors": [
+     "k",
+     "l"
+    ],
+    "speed": [2, 9],
+    "gravity": 10,
+    "size": [1, 2],
+    "shrink": true,
+    "blink": 0.12
+   }
+  }
+ ]
+}

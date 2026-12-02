@@ -1,0 +1,836 @@
+{
+ "palette": {
+  "a": "#6aa05e",
+  "b": "#d9e8b0",
+  "c": "#f2efe4",
+  "d": "#1c1710",
+  "e": "#e08a8a",
+  "f": "#3a3a3a",
+  "g": "#8fc0d9",
+  "h": "#e8c46a",
+  "i": "#c99a72",
+  "j": "#f1e4cc",
+  "k": "#221a12",
+  "l": "#d6c6a2",
+  "m": "#262019",
+  "n": "#a9d6e5",
+  "o": "#f5c842",
+  "p": "#e0a033",
+  "q": "#e8722e",
+  "r": "#ee8f80",
+  "s": "#eef1f7",
+  "t": "#b8cae4",
+  "u": "#8f99a8",
+  "v": "#5d9fd8",
+  "w": "#f2cc4b",
+  "x": "#f6d75a",
+  "y": "#fff6c8",
+  "z": "#d28d6f"
+ },
+ "parts": [
+  {
+   "name": "maru",
+   "at": [8, 113],
+   "scale": 3,
+   "frames": {
+    "idle": [
+     "....aa......aa......",
+     "...acca....acca.....",
+     "...acda....adca.....",
+     "..aaaaaaaaaaaaaa....",
+     "..aaaaaaaaaaaaaa....",
+     ".aaabbbbbbbbbbaaa...",
+     ".aaabbbbbbbbbbaaa...",
+     "aaaabbbbbbbbbbaaaa..",
+     "aaaa.aa....aa.aaaa.."
+    ],
+    "mira-arriba": [
+     "....aa......aa......",
+     "...acda....adca.....",
+     "...acca....acca.....",
+     "..aaaaaaaaaaaaaa....",
+     "..aaaaaaaaaaaaaa....",
+     ".aaabbbbbbbbbbaaa...",
+     ".aaabbbbbbbbbbaaa...",
+     "aaaabbbbbbbbbbaaaa..",
+     "aaaa.aa....aa.aaaa.."
+    ],
+    "feliz": [
+     "....aa......aa......",
+     "...adda....adda.....",
+     "...aaaa....aaaa.....",
+     "..aaaaaaaaaaaaaa....",
+     "..aaaaaaaaaaaaaa....",
+     ".aaabbbbbbbbbbaaa...",
+     ".aaabbbbbbbbbbaaa...",
+     "aaaabbbbbbbbbbaaaa..",
+     "aaaa.aa....aa.aaaa.."
+    ],
+    "triste": [
+     "....................",
+     "....aa......aa......",
+     "...aaaa....aaaa.....",
+     "...acda....adca.....",
+     "..aaaaaaaaaaaaaa....",
+     ".aaabbbbbbbbbbaaa...",
+     ".aaabbbbbbbbbbaaa...",
+     "aaaabbbbbbbbbbaaaa..",
+     "aaaa.aa....aa.aaaa.."
+    ],
+    "agachada": [
+     "....................",
+     "....................",
+     "....aa......aa......",
+     "...acca....acca.....",
+     "...acda....adca.....",
+     ".aaaaaaaaaaaaaaaa...",
+     "aaaabbbbbbbbbbbbaaa.",
+     "aaaabbbbbbbbbbbbaaa.",
+     "aaaa.aa....aa.aaaaa."
+    ],
+    "aire": [
+     "....aa......aa......",
+     "...acca....acca.....",
+     "...acda....adca.....",
+     "..aaaaaaaaaaaaaa....",
+     "..aaaaaaaaaaaaaa....",
+     "..aabbbbbbbbbbaa....",
+     "..aabbbbbbbbbbaa....",
+     "...aaa......aaa.....",
+     "...................."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "triste" },
+    { "t": 1.6, "frame": "mira-arriba" },
+    { "t": 2.4, "frame": "feliz" },
+    { "t": 3.28, "frame": "agachada" },
+    { "t": 3.4, "frame": "aire" },
+    { "t": 3.92, "frame": "feliz" },
+    { "t": 4.88, "frame": "agachada" },
+    { "t": 5, "frame": "aire" },
+    { "t": 5.52, "frame": "feliz" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.4, "dur": 0.5, "height": 18, "bounces": 1 },
+    { "do": "jump", "t": 5, "dur": 0.44, "height": 12 }
+   ]
+  },
+  {
+   "name": "koten",
+   "at": [78, 101],
+   "scale": 3,
+   "frames": {
+    "idle": [
+     "................",
+     "................",
+     ".........i...i..",
+     ".........ii.ii..",
+     ".........iiiii..",
+     ".ii......ikiki..",
+     ".iji.....jjkjj..",
+     "..iiiiiiijjjj...",
+     "..iiiiiiiijj....",
+     "..iiiiiiiiii....",
+     "..iiiiiiiiii....",
+     "...ii....ii.....",
+     "...ii....ii....."
+    ],
+    "feliz": [
+     "................",
+     "................",
+     ".........i...i..",
+     ".ii......ii.ii..",
+     ".iji.....iiiii..",
+     "...i.....iiiii..",
+     "...i.....jjkjj..",
+     "..iiiiiiijjej...",
+     "..iiiiiiiijj....",
+     "..iiiiiiiiii....",
+     "..iiiiiiiiii....",
+     "...ii....ii.....",
+     "...ii....ii....."
+    ],
+    "sorpresa": [
+     ".........i...i..",
+     ".........i...i..",
+     "..i......ii.ii..",
+     "..i......iiiii..",
+     "..i......ikiki..",
+     "..i......jjkjj..",
+     "..iiiiiiijjjj...",
+     "..iiiiiiiijj....",
+     "..iiiiiiiiii....",
+     "..iiiiiiiiii....",
+     "...ii....ii.....",
+     "...ii....ii.....",
+     "...ii....ii....."
+    ],
+    "triste": [
+     "................",
+     "................",
+     "................",
+     "................",
+     "................",
+     ".........iiiii..",
+     "........iikikii.",
+     ".iiiiiiiijjkjj..",
+     "i.iiiiiiiijj.g..",
+     "i.iiiiiiiiii....",
+     "..iiiiiiiiii....",
+     "...ii....ii.....",
+     "...ii....ii....."
+    ],
+    "agachada": [
+     "................",
+     "................",
+     "................",
+     ".........i...i..",
+     ".........ii.ii..",
+     ".........iiiii..",
+     ".ii......ikiki..",
+     ".iji.....jjkjj..",
+     "..iiiiiiijjjj...",
+     "..iiiiiiiijj....",
+     ".iiiiiiiiiii....",
+     ".iiiiiiiiiiii...",
+     "..iii....iii...."
+    ],
+    "aire": [
+     "................",
+     ".........i...i..",
+     ".........ii.ii..",
+     ".........iiiii..",
+     ".........ikiki..",
+     "ii.......jjkjj..",
+     ".iiiiiiiijjjj...",
+     "..iiiiiiiijj....",
+     "..iiiiiiiiii....",
+     "..iiiiiiiiii....",
+     ".ii........ii...",
+     "ii..........ii..",
+     "................"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "triste" },
+    { "t": 1.6, "frame": "sorpresa" },
+    { "t": 2.4, "frame": "feliz" },
+    { "t": 3.28, "frame": "agachada" },
+    { "t": 3.4, "frame": "aire" },
+    { "t": 3.92, "frame": "feliz" },
+    { "t": 4.88, "frame": "agachada" },
+    { "t": 5, "frame": "aire" },
+    { "t": 5.52, "frame": "feliz" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.4, "dur": 0.5, "height": 18, "bounces": 1 },
+    { "do": "jump", "t": 5, "dur": 0.44, "height": 12 }
+   ]
+  },
+  {
+   "name": "tenbo",
+   "at": [134, 92],
+   "scale": 3,
+   "frames": {
+    "idle": [
+     "................",
+     "................",
+     "................",
+     "......l.l.......",
+     "......lll.......",
+     "......mlm.......",
+     "......llll......",
+     "......lll.......",
+     "......lll.......",
+     "......lll.......",
+     "l.....lll.......",
+     ".llllllll.......",
+     ".llllllll.......",
+     ".llllllll.......",
+     "..ll...ll.......",
+     "..ll...ll......."
+    ],
+    "feliz": [
+     "................",
+     "................",
+     "................",
+     "......l.l.......",
+     "......lll.......",
+     "......lll.......",
+     "......llll......",
+     "......llle......",
+     "......lll.......",
+     "l.....lll.......",
+     "l.....lll.......",
+     ".llllllll.......",
+     ".llllllll.......",
+     ".llllllll.......",
+     "..ll...lll......",
+     "..ll...l........"
+    ],
+    "triste": [
+     "................",
+     "................",
+     "................",
+     "................",
+     "................",
+     ".....l...l......",
+     "......lll.......",
+     "......lll.......",
+     "......mlm.......",
+     "......llll......",
+     "......lll.......",
+     ".llllllll.......",
+     "lllllllll.......",
+     ".llllllll.......",
+     "..ll...ll.......",
+     "..ll...ll......."
+    ],
+    "agachada": [
+     "................",
+     "................",
+     "................",
+     "................",
+     "................",
+     "................",
+     "......l.l.......",
+     "......lll.......",
+     "......mlm.......",
+     "......llll......",
+     "......lll.......",
+     "l.....lll.......",
+     ".llllllll.......",
+     ".llllllll.......",
+     ".llllllll.......",
+     ".ll.....ll......"
+    ],
+    "aire": [
+     "................",
+     "................",
+     "......l.l.......",
+     "......lll.......",
+     "......mlm.......",
+     "......llll......",
+     "......lll.......",
+     "......lll.......",
+     "......lll.......",
+     "l.....lll.......",
+     ".llllllll.......",
+     ".llllllll.......",
+     ".llllllll.......",
+     ".ll.....ll......",
+     "ll.......ll.....",
+     "................"
+    ],
+    "periscopio": [
+     "......l.l.......",
+     "......lll.......",
+     "......mlm.......",
+     "......llll......",
+     "......lll.......",
+     "......lll.......",
+     "......lll.......",
+     "......lll.......",
+     "......lll.......",
+     "......lll.......",
+     "l.....lll.......",
+     ".llllllll.......",
+     ".llllllll.......",
+     ".llllllll.......",
+     "..ll...ll.......",
+     "..ll...ll......."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "triste" },
+    { "t": 1.6, "frame": "periscopio" },
+    { "t": 2.4, "frame": "feliz" },
+    { "t": 3.28, "frame": "agachada" },
+    { "t": 3.4, "frame": "aire" },
+    { "t": 3.92, "frame": "feliz" },
+    { "t": 4.88, "frame": "agachada" },
+    { "t": 5, "frame": "aire" },
+    { "t": 5.52, "frame": "feliz" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.4, "dur": 0.5, "height": 18, "bounces": 1 },
+    { "do": "jump", "t": 5, "dur": 0.44, "height": 12 }
+   ]
+  },
+  {
+   "name": "piyo",
+   "at": [192, 114],
+   "scale": 2,
+   "frames": {
+    "idle": [
+     "................",
+     ".........oo.....",
+     "........o.......",
+     "......oooooo....",
+     "....oooooooooo..",
+     "...oooooooodoo..",
+     "..ooppppooooooqq",
+     ".ppppppooooooo..",
+     "..opppoooooooo..",
+     "...oooooooooo...",
+     "....oooooooo....",
+     "......q...q.....",
+     "......qq..qq...."
+    ],
+    "feliz": [
+     "................",
+     ".........oo.....",
+     "........o.......",
+     "......oooooo....",
+     "..ppooooooodoo..",
+     "...ppppooododo..",
+     "..ooopppoorrooqq",
+     "..oooooooooooo..",
+     "..oooooooooooo..",
+     "...oooooooooo...",
+     "....oooooooo....",
+     "......q...q.....",
+     "......qq..qq...."
+    ],
+    "sorpresa": [
+     ".........o......",
+     ".pp......o......",
+     ".ppp..oooooo....",
+     "..pppoooooodoo..",
+     "...ppppoooodoo..",
+     "..ooopppooooooqq",
+     "..ooooooooooooq.",
+     "..oooooooooooo..",
+     "...oooooooooo...",
+     "....oooooooo....",
+     "......q...q.....",
+     "......q...q.....",
+     "......qq..qq...."
+    ],
+    "triste": [
+     "................",
+     "................",
+     ".....oo.........",
+     "......oooooo....",
+     "....oooooooooo..",
+     "...ooooooooooo..",
+     "..ooooooooodoo..",
+     "..ooppppooogooqq",
+     "..opppppoooooo..",
+     ".pppooooooooo...",
+     "....oooooooo....",
+     "......q...q.....",
+     "......qq..qq...."
+    ],
+    "agachada": [
+     "................",
+     "................",
+     "................",
+     "....oo..........",
+     "......o.........",
+     ".....ooooooo....",
+     "...oooooooodoo..",
+     "..ooppppooooooqq",
+     ".opppppooooooo..",
+     ".oopppoooooooo..",
+     "..oooooooooooo..",
+     "...oooooooooo...",
+     "......qq..qq...."
+    ],
+    "aire": [
+     ".....oo.........",
+     ".......o........",
+     "......oooooo....",
+     "....oooooooooo..",
+     "pppppppoooodoo..",
+     "..opppppooooooqq",
+     "..oooooooooooo..",
+     "..oooooooooooo..",
+     "...oooooooooo...",
+     "....oooooooo....",
+     "......q...q.....",
+     ".....qq..qq.....",
+     "................"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "triste" },
+    { "t": 1.6, "frame": "sorpresa" },
+    { "t": 2.4, "frame": "feliz" },
+    { "t": 3.28, "frame": "agachada" },
+    { "t": 3.4, "frame": "aire" },
+    { "t": 3.92, "frame": "feliz" },
+    { "t": 4.88, "frame": "agachada" },
+    { "t": 5, "frame": "aire" },
+    { "t": 5.52, "frame": "feliz" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.4, "dur": 0.5, "height": 22, "bounces": 1 },
+    { "do": "jump", "t": 5, "dur": 0.44, "height": 16 }
+   ]
+  },
+  {
+   "name": "moku",
+   "at": [236, 99],
+   "scale": 3,
+   "frames": {
+    "idle": [
+     "....................",
+     "....................",
+     ".........ssss.......",
+     "........ssssss.ss...",
+     "....sss.sssssssss...",
+     "...sssssssssssssss..",
+     "...ssssssddssddsss..",
+     "...ssssssddssddsss..",
+     ".ttsssssssssssssss..",
+     "t...sssssssssssss...",
+     ".....t....tt...t....",
+     "...................."
+    ],
+    "feliz": [
+     "....................",
+     ".........ssss.......",
+     "........ssssss.ss...",
+     "....sss.sssssssss...",
+     "...sssssssssssssss..",
+     "...sssssssssssssss..",
+     "...ssssssddssddsss..",
+     "t..sssssssssssssss..",
+     ".ttsssssssssssssss..",
+     "....sssssssssssss...",
+     ".....t....tt...t....",
+     "...................."
+    ],
+    "sorpresa": [
+     ".........ssss.......",
+     "........ssssss.ss...",
+     "....sss.sssssssss...",
+     "...sssssssssssssss..",
+     "...sssssssssssssss..",
+     "...ssssssddssddsss..",
+     "...ssssssddssddsss..",
+     "...ssssssddssddsss..",
+     "tttsssssssssssssss..",
+     "....sssssssssssss...",
+     ".....t....tt...t....",
+     "...................."
+    ],
+    "triste": [
+     "....................",
+     "....................",
+     "....................",
+     ".........uuuu.......",
+     "....uuuuuuuuuuuuu...",
+     "...uuuuuuuuuuuuuuu..",
+     "...uuuuuuuuuuuuuuu..",
+     "...uuuuuuuduuduuuu..",
+     "..uuuuuuudduudduuu..",
+     ".u..uuuuuuuuuuvuu...",
+     ".u...u....u...v.u...",
+     "...................."
+    ],
+    "agachada": [
+     "....................",
+     "....................",
+     "....................",
+     "....................",
+     "....................",
+     "....................",
+     ".........ssss.......",
+     "....sss.sssssssss...",
+     "..sssssssssssssssss.",
+     ".ssssssssddssddssss.",
+     ".ssssssssddssddssss.",
+     "ttssssssssssssssssst"
+    ],
+    "aire": [
+     "..........sss.......",
+     ".........sssss.ss...",
+     "......ss.ssssssss...",
+     ".....ssssssssssss...",
+     ".....ssssddssddss...",
+     ".....ssssddssddss...",
+     ".....ssssssssssss...",
+     ".....ssssssssssss...",
+     "....ttssssssssss....",
+     "...t...t...tt..t....",
+     ".......t....t..t....",
+     "...................."
+    ],
+    "infla": [
+     "........sssss.......",
+     "...sss.sssssss.sss..",
+     "..sssssssssssssssss.",
+     ".ssssssssssssssssss.",
+     ".ssssssssssssssssss.",
+     ".ssssssssddssddssss.",
+     ".ssssssssddssddssss.",
+     ".ssssssssssssssssss.",
+     "tssssssssssssssssss.",
+     "..ssssssssssssssss..",
+     "....t....tt....t....",
+     "...................."
+    ],
+    "llueve": [
+     "....................",
+     ".........uuuu.......",
+     "........uuuuuu.uu...",
+     "....uuu.uuuuuuuuu...",
+     "...uuuuuuuuuuuuuuu..",
+     "...uuuuuuuuuuuuuuu..",
+     "...uuuuuudduudduuu..",
+     ".uuuuuuuuuuuuuuuuu..",
+     "u...uuuuuuuuuuuuu...",
+     "......v.....v.......",
+     "......v..v..v..v....",
+     "...................."
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "llueve" },
+    { "t": 0.88, "frame": "triste" },
+    { "t": 1.6, "frame": "sorpresa" },
+    { "t": 2.2, "frame": "idle" },
+    { "t": 2.6, "frame": "infla" },
+    { "t": 3, "frame": "feliz" },
+    { "t": 3.28, "frame": "agachada" },
+    { "t": 3.4, "frame": "aire" },
+    { "t": 3.92, "frame": "feliz" },
+    { "t": 4.88, "frame": "agachada" },
+    { "t": 5, "frame": "aire" },
+    { "t": 5.52, "frame": "feliz" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.4, "dur": 0.5, "height": 14, "bounces": 1 },
+    { "do": "jump", "t": 5, "dur": 0.44, "height": 10 }
+   ],
+   "sway": [
+    {
+     "axis": "y",
+     "amp": 2,
+     "period": 1.75
+    }
+   ]
+  },
+  {
+   "name": "lluvia",
+   "emit": {
+    "from": [266, 112],
+    "between": [0, 0.9],
+    "count": 22,
+    "life": 0.22,
+    "colors": [
+     "v"
+    ],
+    "speed": [120, 140],
+    "angle": 180,
+    "size": 1,
+    "shape": [1, 3],
+    "spread": [22, 0]
+   },
+   "z": 2
+  },
+  {
+   "name": "luz",
+   "at": [0, 0],
+   "scale": 3,
+   "z": 3,
+   "frames": {
+    "a": [
+     "x"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 1, "at": [ 334, 24 ], "frame": "a" },
+    { "t": 1.8, "at": [ 160, 58 ], "ease": "out" },
+    { "t": 3, "at": [ 150, 50 ], "ease": "inout" },
+    { "t": 4.4, "at": [ 176, 62 ], "ease": "inout" },
+    { "t": 5.8, "at": [ 156, 52 ], "ease": "inout" },
+    { "t": 6.6, "at": [ 166, 58 ], "ease": "inout" }
+   ],
+   "moves": [
+    { "do": "orbit", "every": 0.5, "radius": [ 2, 1.5 ] }
+   ]
+  },
+  {
+   "name": "luz-chispas",
+   "z": 3,
+   "emit": {
+    "from": "luz",
+    "count": 98,
+    "life": [0.25, 0.5],
+    "colors": [
+     "x",
+     "y"
+    ],
+    "speed": [2, 9],
+    "gravity": 10,
+    "size": [1, 2],
+    "shrink": true,
+    "blink": 0.12
+   }
+  },
+  {
+   "name": "luces",
+   "emit": {
+    "from": [160, 150],
+    "between": [1.7, 5],
+    "count": 240,
+    "life": [1.5, 2],
+    "colors": [
+     "x",
+     "y"
+    ],
+    "speed": [30, 72],
+    "angle": [-14, 14],
+    "gravity": -14,
+    "size": [1, 2],
+    "blink": 0.3,
+    "wobble": 3,
+    "spread": [165, 8]
+   },
+   "z": -1
+  },
+  {
+   "name": "titulo",
+   "at": [106, 14],
+   "scale": 4,
+   "z": 4,
+   "frames": {
+    "a": [
+     "zzz.zzz.z...z.zzz.zzz.z...z",
+     ".z..z...zz..z..z..z...zz..z",
+     ".z..zz..z.z.z..z..zz..z.z.z",
+     ".z..z...z..zz..z..z...z..zz",
+     ".z..zzz.z...z..z..zzz.z...z"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 3.4, "frame": "a" },
+    { "t": 6.68, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.4, "dur": 0.4, "height": 8, "bounces": 1 }
+   ]
+  },
+  {
+   "name": "tag-maru",
+   "at": [21, 158],
+   "scale": 2,
+   "z": 4,
+   "frames": {
+    "a": [
+     "a...a..a..aa..a.a",
+     "aa.aa.a.a.a.a.a.a",
+     "a.a.a.aaa.aa..a.a",
+     "a...a.a.a.a.a.a.a",
+     "a...a.a.a.a.a.aaa"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 3.4, "frame": "a" },
+    { "t": 6.68, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.4, "dur": 0.3, "height": 4 }
+   ]
+  },
+  {
+   "name": "tag-koten",
+   "at": [81, 158],
+   "scale": 2,
+   "z": 4,
+   "frames": {
+    "a": [
+     "i.i.iii.iii.iii.i...i",
+     "i.i.i.i..i..i...ii..i",
+     "ii..i.i..i..ii..i.i.i",
+     "i.i.i.i..i..i...i..ii",
+     "i.i.iii..i..iii.i...i"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 3.52, "frame": "a" },
+    { "t": 6.68, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.52, "dur": 0.3, "height": 4 }
+   ]
+  },
+  {
+   "name": "tag-tenbo",
+   "at": [137, 158],
+   "scale": 2,
+   "z": 4,
+   "frames": {
+    "a": [
+     "lll.lll.l...l.ll..lll",
+     ".l..l...ll..l.l.l.l.l",
+     ".l..ll..l.l.l.ll..l.l",
+     ".l..l...l..ll.l.l.l.l",
+     ".l..lll.l...l.ll..lll"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 3.6, "frame": "a" },
+    { "t": 6.68, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.6, "dur": 0.3, "height": 4 }
+   ]
+  },
+  {
+   "name": "tag-piyo",
+   "at": [193, 158],
+   "scale": 2,
+   "z": 4,
+   "frames": {
+    "a": [
+     "oo..ooo.o.o.ooo",
+     "o.o..o..o.o.o.o",
+     "oo...o...o..o.o",
+     "o....o...o..o.o",
+     "o...ooo..o..ooo"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 3.68, "frame": "a" },
+    { "t": 6.68, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.68, "dur": 0.3, "height": 4 }
+   ]
+  },
+  {
+   "name": "tag-moku",
+   "at": [249, 158],
+   "scale": 2,
+   "z": 4,
+   "frames": {
+    "a": [
+     "s...s.sss.s.s.s.s",
+     "ss.ss.s.s.s.s.s.s",
+     "s.s.s.s.s.ss..s.s",
+     "s...s.s.s.s.s.s.s",
+     "s...s.sss.s.s.sss"
+    ]
+   },
+   "keys": [
+    { "t": 0, "frame": "none" },
+    { "t": 3.8, "frame": "a" },
+    { "t": 6.68, "frame": "none" }
+   ],
+   "moves": [
+    { "do": "jump", "t": 3.8, "dur": 0.3, "height": 4 }
+   ]
+  }
+ ]
+}

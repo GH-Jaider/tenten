@@ -1,0 +1,1066 @@
+{
+ "palette": {
+  "B": "#d98c6c",
+  "D": "#c07a5e",
+  "E": "#090200",
+  "O": "#e08a5c",
+  "P": "#c9708a",
+  "L": "#7ba3d6"
+ },
+ "parts": [
+  {
+   "name": "fall-left",
+   "emit": {
+    "from": [
+     34,
+     -40
+    ],
+    "colors": [
+     "O",
+     "P",
+     "L"
+    ],
+    "count": 9,
+    "life": 2.0,
+    "between": [
+     0.9,
+     2.0
+    ],
+    "speed": [
+     70,
+     100
+    ],
+    "angle": [
+     172,
+     188
+    ],
+    "gravity": 30,
+    "size": [
+     3,
+     4
+    ],
+    "spread": 36,
+    "wobble": 3,
+    "seed": 1
+   }
+  },
+  {
+   "name": "fall-mid",
+   "emit": {
+    "from": [
+     104,
+     -40
+    ],
+    "colors": [
+     "O",
+     "P",
+     "L"
+    ],
+    "count": 9,
+    "life": 2.0,
+    "between": [
+     0.9,
+     2.0
+    ],
+    "speed": [
+     70,
+     100
+    ],
+    "angle": [
+     172,
+     188
+    ],
+    "gravity": 30,
+    "size": [
+     3,
+     4
+    ],
+    "spread": 36,
+    "wobble": 3,
+    "seed": 2
+   }
+  },
+  {
+   "name": "fall-right",
+   "emit": {
+    "from": [
+     174,
+     -40
+    ],
+    "colors": [
+     "O",
+     "P",
+     "L"
+    ],
+    "count": 9,
+    "life": 2.0,
+    "between": [
+     0.9,
+     2.0
+    ],
+    "speed": [
+     70,
+     100
+    ],
+    "angle": [
+     172,
+     188
+    ],
+    "gravity": 30,
+    "size": [
+     3,
+     4
+    ],
+    "spread": 36,
+    "wobble": 3,
+    "seed": 3
+   }
+  },
+  {
+   "name": "clawd",
+   "at": [
+    72,
+    88
+   ],
+   "scale": 4,
+   "frames": {
+    "body": [
+     "DDDDDDDDDDDDDDDD",
+     "DDDDDDDDDDDDDDDD",
+     "DDDDDDDDDDDDDDDD",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "DD..DD....DD..DD",
+     "BB..BB....BB..BB"
+    ],
+    "low": [
+     "................",
+     "DDDDDDDDDDDDDDDD",
+     "DDDDDDDDDDDDDDDD",
+     "DDDDDDDDDDDDDDDD",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "BBBBBBBBBBBBBBBB",
+     "DD..DD....DD..DD",
+     "BB..BB....BB..BB"
+    ]
+   },
+   "anchors": {
+    "face": {
+     "body": [
+      2,
+      6
+     ],
+     "low": [
+      2,
+      7
+     ]
+    }
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "body",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.6,
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.72,
+     "frame": "low"
+    },
+    {
+     "t": 0.76,
+     "at": [
+      0,
+      2
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 0.88,
+     "frame": "body",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 1.84,
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 1.96,
+     "at": [
+      0,
+      2
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 2.04,
+     "at": [
+      0,
+      0
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 2.8,
+     "frame": "low"
+    },
+    {
+     "t": 2.92,
+     "frame": "body"
+    }
+   ],
+   "moves": [
+    {
+     "do": "jump",
+     "t": 0.88,
+     "dur": 0.56,
+     "height": 18,
+     "bounces": 1
+    },
+    {
+     "do": "jump",
+     "t": 2.04,
+     "dur": 0.44,
+     "height": 10,
+     "bounces": 1
+    }
+   ]
+  },
+  {
+   "name": "eyes",
+   "parent": "clawd.face",
+   "at": [
+    0,
+    0
+   ],
+   "frames": {
+    "open": [
+     ".EE......EE.",
+     ".EE......EE."
+    ],
+    "shut": [
+     "............",
+     ".EE......EE."
+    ],
+    "squint": [
+     ".EE......EE.",
+     "E..E....E..E"
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "open"
+    },
+    {
+     "t": 0.4,
+     "frame": "shut"
+    },
+    {
+     "t": 0.48,
+     "frame": "open"
+    },
+    {
+     "t": 0.8,
+     "frame": "squint"
+    },
+    {
+     "t": 3.24,
+     "frame": "shut"
+    },
+    {
+     "t": 3.32,
+     "frame": "open"
+    }
+   ]
+  },
+  {
+   "name": "arm-left",
+   "parent": "clawd",
+   "at": [
+    -6,
+    3
+   ],
+   "frames": {
+    "down": [
+     "......",
+     "......",
+     "......",
+     "......",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB"
+    ],
+    "a": [
+     "......",
+     "......",
+     "......",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "......"
+    ],
+    "b": [
+     "......",
+     "......",
+     "..BB..",
+     "..BB..",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB"
+    ],
+    "up": [
+     "..BB..",
+     "..BB..",
+     "..BB..",
+     "..BB..",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB"
+    ],
+    "wave": [
+     "BB....",
+     "BB....",
+     ".BB...",
+     ".BB...",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB"
+    ]
+   },
+   "anchors": {
+    "hand": {
+     "down": [
+      2,
+      4
+     ],
+     "up": [
+      2,
+      0
+     ],
+     "wave": [
+      0,
+      0
+     ]
+    }
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "down",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.84,
+     "frame": "a"
+    },
+    {
+     "t": 0.88,
+     "frame": "b",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.96,
+     "frame": "up",
+     "at": [
+      0,
+      -3
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 1.08,
+     "at": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1.2,
+     "frame": "wave"
+    },
+    {
+     "t": 1.4,
+     "frame": "up"
+    },
+    {
+     "t": 1.6,
+     "frame": "wave"
+    },
+    {
+     "t": 1.8,
+     "frame": "up"
+    },
+    {
+     "t": 2.0,
+     "frame": "wave"
+    },
+    {
+     "t": 2.2,
+     "frame": "up"
+    },
+    {
+     "t": 2.4,
+     "frame": "wave"
+    },
+    {
+     "t": 2.6,
+     "frame": "up"
+    },
+    {
+     "t": 2.8,
+     "frame": "wave"
+    },
+    {
+     "t": 3.0,
+     "frame": "b"
+    },
+    {
+     "t": 3.08,
+     "frame": "a"
+    },
+    {
+     "t": 3.16,
+     "frame": "down"
+    }
+   ]
+  },
+  {
+   "name": "arm-right",
+   "parent": "clawd",
+   "at": [
+    16,
+    3
+   ],
+   "flip": true,
+   "delay": 0.04,
+   "frames": {
+    "down": [
+     "......",
+     "......",
+     "......",
+     "......",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB"
+    ],
+    "a": [
+     "......",
+     "......",
+     "......",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "......"
+    ],
+    "b": [
+     "......",
+     "......",
+     "..BB..",
+     "..BB..",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB"
+    ],
+    "up": [
+     "..BB..",
+     "..BB..",
+     "..BB..",
+     "..BB..",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB"
+    ],
+    "wave": [
+     "BB....",
+     "BB....",
+     ".BB...",
+     ".BB...",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB",
+     "..BBBB"
+    ]
+   },
+   "anchors": {
+    "hand": {
+     "down": [
+      2,
+      4
+     ],
+     "up": [
+      2,
+      0
+     ],
+     "wave": [
+      0,
+      0
+     ]
+    }
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "down",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.84,
+     "frame": "a"
+    },
+    {
+     "t": 0.88,
+     "frame": "b",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.96,
+     "frame": "up",
+     "at": [
+      0,
+      -3
+     ],
+     "ease": "out"
+    },
+    {
+     "t": 1.08,
+     "at": [
+      0,
+      0
+     ],
+     "ease": "inout"
+    },
+    {
+     "t": 1.2,
+     "frame": "wave"
+    },
+    {
+     "t": 1.4,
+     "frame": "up"
+    },
+    {
+     "t": 1.6,
+     "frame": "wave"
+    },
+    {
+     "t": 1.8,
+     "frame": "up"
+    },
+    {
+     "t": 2.0,
+     "frame": "wave"
+    },
+    {
+     "t": 2.2,
+     "frame": "up"
+    },
+    {
+     "t": 2.4,
+     "frame": "wave"
+    },
+    {
+     "t": 2.6,
+     "frame": "up"
+    },
+    {
+     "t": 2.8,
+     "frame": "wave"
+    },
+    {
+     "t": 3.0,
+     "frame": "b"
+    },
+    {
+     "t": 3.08,
+     "frame": "a"
+    },
+    {
+     "t": 3.16,
+     "frame": "down"
+    }
+   ]
+  },
+  {
+   "name": "pop-left",
+   "emit": {
+    "from": "arm-left.hand",
+    "colors": [
+     "O",
+     "P",
+     "L"
+    ],
+    "count": 9,
+    "life": 1.6,
+    "burst": [
+     0.96,
+     2.12
+    ],
+    "speed": [
+     40,
+     95
+    ],
+    "angle": [
+     -50,
+     15
+    ],
+    "gravity": 120,
+    "size": [
+     2,
+     4
+    ],
+    "wobble": 2,
+    "seed": 11
+   }
+  },
+  {
+   "name": "pop-right",
+   "emit": {
+    "from": "arm-right.hand",
+    "colors": [
+     "O",
+     "P",
+     "L"
+    ],
+    "count": 9,
+    "life": 1.6,
+    "burst": [
+     0.96,
+     2.12
+    ],
+    "speed": [
+     40,
+     95
+    ],
+    "angle": [
+     -15,
+     50
+    ],
+    "gravity": 120,
+    "size": [
+     2,
+     4
+    ],
+    "wobble": 2,
+    "seed": 12
+   }
+  },
+  {
+   "name": "piece-1",
+   "at": [
+    16,
+    -10
+   ],
+   "scale": 4,
+   "frames": {
+    "tall": [
+     "P.",
+     "P."
+    ],
+    "wide": [
+     "PP",
+     ".."
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "none",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.9,
+     "frame": "tall",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.3,
+     "frame": "wide"
+    },
+    {
+     "t": 1.7,
+     "frame": "tall"
+    },
+    {
+     "t": 2.1,
+     "frame": "wide"
+    },
+    {
+     "t": 2.5,
+     "frame": "tall"
+    },
+    {
+     "t": 2.9,
+     "at": [
+      0,
+      180
+     ]
+    },
+    {
+     "t": 2.94,
+     "frame": "none"
+    }
+   ],
+   "delay": 0,
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 1,
+     "phase": 0
+    }
+   ]
+  },
+  {
+   "name": "piece-2",
+   "at": [
+    46,
+    -10
+   ],
+   "scale": 4,
+   "frames": {
+    "diag": [
+     ".L",
+     "L."
+    ],
+    "dot": [
+     "L.",
+     ".."
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "none",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.9,
+     "frame": "diag",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.3,
+     "frame": "dot"
+    },
+    {
+     "t": 1.7,
+     "frame": "diag"
+    },
+    {
+     "t": 2.1,
+     "frame": "dot"
+    },
+    {
+     "t": 2.5,
+     "frame": "diag"
+    },
+    {
+     "t": 2.9,
+     "at": [
+      0,
+      180
+     ]
+    },
+    {
+     "t": 2.94,
+     "frame": "none"
+    }
+   ],
+   "delay": 0.36,
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 1,
+     "phase": 0.3
+    }
+   ]
+  },
+  {
+   "name": "piece-3",
+   "at": [
+    150,
+    -10
+   ],
+   "scale": 4,
+   "frames": {
+    "wide": [
+     "OO",
+     ".."
+    ],
+    "tall": [
+     "O.",
+     "O."
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "none",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.9,
+     "frame": "wide",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.3,
+     "frame": "tall"
+    },
+    {
+     "t": 1.7,
+     "frame": "wide"
+    },
+    {
+     "t": 2.1,
+     "frame": "tall"
+    },
+    {
+     "t": 2.5,
+     "frame": "wide"
+    },
+    {
+     "t": 2.9,
+     "at": [
+      0,
+      180
+     ]
+    },
+    {
+     "t": 2.94,
+     "frame": "none"
+    }
+   ],
+   "delay": 0.16,
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 1,
+     "phase": 0.6
+    }
+   ]
+  },
+  {
+   "name": "piece-4",
+   "at": [
+    186,
+    -10
+   ],
+   "scale": 4,
+   "frames": {
+    "tall": [
+     "L.",
+     "L."
+    ],
+    "diag": [
+     ".L",
+     "L."
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "none",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.9,
+     "frame": "tall",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.3,
+     "frame": "diag"
+    },
+    {
+     "t": 1.7,
+     "frame": "tall"
+    },
+    {
+     "t": 2.1,
+     "frame": "diag"
+    },
+    {
+     "t": 2.5,
+     "frame": "tall"
+    },
+    {
+     "t": 2.9,
+     "at": [
+      0,
+      180
+     ]
+    },
+    {
+     "t": 2.94,
+     "frame": "none"
+    }
+   ],
+   "delay": 0.52,
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 1,
+     "phase": 0.1
+    }
+   ]
+  },
+  {
+   "name": "piece-5",
+   "at": [
+    118,
+    -10
+   ],
+   "scale": 4,
+   "frames": {
+    "dot": [
+     "P.",
+     ".."
+    ],
+    "diag": [
+     ".P",
+     "P."
+    ]
+   },
+   "keys": [
+    {
+     "t": 0,
+     "frame": "none",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "t": 0.9,
+     "frame": "dot",
+     "at": [
+      0,
+      0
+     ],
+     "ease": "hold"
+    },
+    {
+     "t": 1.3,
+     "frame": "diag"
+    },
+    {
+     "t": 1.7,
+     "frame": "dot"
+    },
+    {
+     "t": 2.1,
+     "frame": "diag"
+    },
+    {
+     "t": 2.5,
+     "frame": "dot"
+    },
+    {
+     "t": 2.9,
+     "at": [
+      0,
+      180
+     ]
+    },
+    {
+     "t": 2.94,
+     "frame": "none"
+    }
+   ],
+   "delay": 0.28,
+   "sway": [
+    {
+     "axis": "x",
+     "amp": 3,
+     "period": 1,
+     "phase": 0.8
+    }
+   ]
+  }
+ ]
+}
