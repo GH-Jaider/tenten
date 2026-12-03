@@ -12,7 +12,7 @@
   "scripts": {
     "tenten": "node src/node/cli.ts",
     "build": "node scripts/build.js",
-    "prepare": "node scripts/build.js",
+    "postinstall": "node scripts/build.js",
     "site": "node scripts/site.js",
     "check": "tsc --noEmit",
     "test": "node --test tests/*.test.ts"

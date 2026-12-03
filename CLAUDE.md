@@ -57,11 +57,16 @@ copiar y pegar), movimientos, emisores, líneas, puntos con nombre, deshacer
 y guardar. No edita fondos (son código).
 
 Empaquetado (paso 5): `tenten` corre los `.ts` tal cual en el repo; instalado
-bajo `node_modules` usa `dist/` (lo genera `scripts/build.js` en `prepare`).
+bajo `node_modules` usa `dist/` (lo genera `scripts/build.js` en
+`postinstall`). Se instala con `npm install -g
+https://github.com/GH-Jaider/tenten/archive/main.tar.gz`; la forma
+`github:GH-Jaider/tenten` deja un enlace roto con npm 11 (probado
+2026-12-03).
 El comando resuelve `import "tenten"` para cualquier escena, así que una
 carpeta de escenas no necesita instalar nada. `tenten init` escribe el skill
 en la carpeta actual. El servidor sirve lo propio bajo `/@tenten/`. No está
-publicado en npm y el repo de GitHub es privado.
+publicado en npm (el nombre `tenten` está libre); el repo es público desde
+2026-12-03.
 
 Web (2026-12-02): `site/` es la página (inglés/español) y `npm run site`
 la arma en `_site/` junto con el núcleo y diez escenas pasadas a JavaScript,

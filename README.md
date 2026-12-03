@@ -25,12 +25,15 @@ Website, with every scene playing live in the browser:
 Needs Node 24 or newer.
 
 ```
-npm install -g github:GH-Jaider/tenten
+npm install -g https://github.com/GH-Jaider/tenten/archive/main.tar.gz
 ```
 
-Installing builds a plain JavaScript copy in `dist/`, because Node does not
-run TypeScript under `node_modules`. To work on Tenten itself, clone it
-instead: nothing is built, the TypeScript runs as it is.
+That installs the current `main` from its source tarball; a step after the
+install builds a plain JavaScript copy in `dist/`, because Node does not run
+TypeScript under `node_modules`. (`npm install -g github:GH-Jaider/tenten`
+looks shorter but npm 11 leaves a dangling link behind; use the address
+above.) To work on Tenten itself, clone it instead: the TypeScript runs as it
+is.
 
 ```
 git clone https://github.com/GH-Jaider/tenten && cd tenten
