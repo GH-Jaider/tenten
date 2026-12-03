@@ -1,8 +1,8 @@
 /**
  * La luciérnaga, 2 of 6. koten sits, very proud; the firefly touches her
- * nose and she drops dead on her back, then opens one eye to see who is
- * watching. Wide shot: maru hops in and stares; koten gets up as if nothing
- * had happened and runs ahead.
+ * nose: she jumps, tilts her head at it, barks at it twice and ends up
+ * wagging. Wide shot: maru hops in; koten barks, play-bows to him and runs
+ * ahead.
  */
 import { halftone, scene, twinkle, type Cast } from "tenten";
 import { GROUND, HEIGHT, shots, stars, WIDTH } from "../common.ts";

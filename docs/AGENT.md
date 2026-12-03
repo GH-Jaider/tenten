@@ -97,7 +97,10 @@ umbrella: one emitter each side of it. Give `z` beside `emit`, not inside. See `
 **The timeline: `keys`.** For everything the moves do not cover: changes of
 drawing, and paths with their own shape. Each key says "at second `t`, show this drawing
 and/or be at this offset". Drawing and position are two separate tracks
-written in one list:
+written in one list, one key per `t`: to change both at the same moment, put
+`frame` and `at` in the same key. For something that falls, keys with
+`"ease": "in"` speed up on the way down; `jump` with `to` lands at an even
+pace.
 
 ```json
 { "name": "apple", "at": [40, 10], "frames": { "red": ["RR", "RR"] },
@@ -189,6 +192,42 @@ and `corre-b` alternating under a `go`; a jump is `agachada`, then `aire`
 under a `jump`. All but maru face right: enter from the right with
 `"flip": true` and turn with a key. See `scenes/mosca` and
 `scenes/presentacion`.
+
+### Making a character
+
+`tenten character <name>` writes `characters/<name>.json` in the user's
+folder: one part and the thirteen shared drawings, every one the same
+placeholder blob. Making the character is redrawing them:
+
+1. *Who it is, first.* One line: the animal or thing, its temper, and two or
+   three things it does that are truly its own. Check them against the real
+   creature: a shiba tilts its head, barks and wags; it does not faint like a
+   goat. Those become its extra drawings and its `"about"` line.
+2. *Size and palette.* 16×13 suits most (up to 20 wide; taller for a long
+   neck). Every drawing has the same size: pad with `.`. Three to five
+   colors: body, a lighter belly or face, a dark eye, one accent.
+3. *`idle` before anything else.* It faces right, feet on the bottom row.
+   One feature must say what it is at scale 3 (ears, a neck, a tuft, a
+   tail). Run `tenten sheet characters/<name>.json` and look before going on (a
+   dark character gets a paper sheet by itself; `--bg #hex` picks one).
+4. *The rest come from `idle`, a few pixels apart.* `respira`: the body one
+   row lower. `parpadeo`: eyes in the body color. `mira-lado`: pupils or
+   head turned. `feliz`, `triste`, `sorpresa`: mouth, ears, tail, a taller
+   or lower stance. `agachada` squashed, `aire` stretched with legs off the
+   ground. `corre-a` and `corre-b`: legs apart, legs together. `duerme-1`
+   and `duerme-2`: lying down, breathing. Feet stay on the bottom row in
+   every standing drawing, or it slides when the drawings swap.
+5. *Its own drawings*, as many as what it does needs (a sitting pose, a
+   paw that reaches, a yawn), named in its language like the rest. Put
+   `"scale": 4` on the part if 3 does not suit it: `tenten new --with`
+   keeps it.
+6. *Check and try.* `tenten sheet` once more: the set must read as one
+   animal. Then `tenten new scenes/<x> --with <name>` puts it in a scene,
+   breathing and blinking. The user retouches the drawings by hand with
+   `tenten studio characters/<name>.json`.
+
+A scene holds its own copy of the character: after changing the file, copy
+the changed drawings into the casts that use it.
 
 `characters/clawd.json` is Clawd (body 16×14, eyes, two arm nubs): copy its
 palette and parts into your cast, move the root with `at`, set `"scale"` on

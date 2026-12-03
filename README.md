@@ -52,7 +52,7 @@ for a scene in one line:
 
 > maru fishing from a lily pad at night
 >
-> koten plays dead when a leaf lands on its nose
+> koten barks at a leaf that lands on its nose
 >
 > moku rains on a sprout until it blooms
 
@@ -62,14 +62,17 @@ you a GIF. The whole guide it follows is [`docs/AGENT.md`](docs/AGENT.md).
 
 ## Commands
 
-Run from the folder that holds your scenes.
+Run from the folder that holds your scenes. `tenten` alone lists the commands
+by what they are for, `tenten help <command>` shows a command's options, and a
+scene can be named by its folder (`tenten view scenes/lake`).
 
 ```
 tenten init                             set up the agent skill in this folder
-tenten new <folder>                     start a scene
+tenten new <folder> [--with koten]      start a scene with a character in it (maru by default)
+tenten character <name>                 start a character of your own
 tenten look <folder>/scene.ts           one PNG to judge it (see --ref, --at, --focus)
 tenten view <folder>/scene.ts           play it in the browser, reloading on save
-tenten studio <folder>/scene.ts         retouch its cast.json by hand
+tenten studio <folder>/scene.ts         retouch its cast.json by hand (or a character.json)
 tenten export <folder>/scene.ts -o x.gif    also .mp4 (needs ffmpeg) and .png
 tenten trace picture.png --grid x,y,cell --size cols,rows
 tenten sheet characters/maru.json       every drawing of a character in one PNG
@@ -127,12 +130,18 @@ umbrella, apple, watering can…).
 | | |
 |---|---|
 | **maru**, a lazy frog | ![maru](docs/media/maru.png) |
-| **koten**, a dramatic shiba pup | ![koten](docs/media/koten.png) |
+| **koten**, a proud, stubborn shiba pup | ![koten](docs/media/koten.png) |
 | **tenbo**, a nosy llama | ![tenbo](docs/media/tenbo.png) |
 | **piyo**, a nervous chick | ![piyo](docs/media/piyo.png) |
 | **moku**, a shy cloud | ![moku](docs/media/moku.png) |
 
 `tenten sheet characters/maru.json` draws a sheet like these.
+
+To make your own: `tenten character gato` writes `characters/gato.json` with
+the shared poses as placeholders. Ask the agent to draw it ("gato is a lazy
+black cat who knocks things off tables") or draw it yourself with
+`tenten studio characters/gato.json`, then `tenten new scenes/first --with
+gato` puts it in a scene, breathing and blinking.
 
 ## The Studio
 
@@ -185,6 +194,10 @@ docs/         the brief, the agent guide, the reference images
 - A part cannot change its parent in the middle of a loop.
 - Particles die by time, not by hitting something.
 - The Studio does not edit backgrounds.
+
+## License
+
+[MIT](LICENSE).
 
 ## Credits
 

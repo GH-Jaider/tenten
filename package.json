@@ -1,6 +1,9 @@
 {
   "name": "tenten",
   "version": "0.1.0",
+  "license": "MIT",
+  "repository": "github:GH-Jaider/tenten",
+  "homepage": "https://gh-jaider.github.io/tenten/",
   "private": true,
   "type": "module",
   "engines": {

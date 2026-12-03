@@ -68,6 +68,15 @@ propios (nada de Clawd). `.github/workflows/pages.yml` la publica en GitHub
 Pages al empujar a `main`; `docs/media/` son las imágenes del README.
 `scenes/luciernaga` es el corto largo (seis escenas encadenadas).
 
+CLI (2026-12-03): `tenten` solo muestra una cabecera (un personaje en
+medios bloques y el título), los comandos en una línea cada uno y el paso
+que sigue según la carpeta; `tenten help <comando>` da las opciones. Los
+colores y dibujos viven en `src/node/term.ts` y se apagan fuera de una
+terminal. `tenten character <nombre>` empieza un personaje, `new --with`
+lo mete en una escena y el Studio abre `characters/x.json` directo. El
+comando global en la máquina del dueño es `npm link` de este repo.
+Licencia MIT.
+
 Pendiente del dueño: su veredicto del movimiento (nadie más lo ha visto
 moverse) y del Studio; `docs/PROBAR.md` lista qué recorrer y separa lo
 probado en navegador de lo que solo está escrito. Límites conocidos: sin
@@ -80,6 +89,7 @@ Comandos (desde la raíz):
 - `node src/node/cli.ts export scenes/lago/scene.ts -o out/lago.gif` (o `.mp4`, `.png`)
 - `node src/node/cli.ts view scenes/lago/scene.ts` (visor con recarga en vivo)
 - `node src/node/cli.ts studio scenes/libros/scene.ts` (Studio, puerto 4174)
+- `node src/node/cli.ts character gato` (personaje nuevo), `... new scenes/x --with gato` (maru por defecto), `... studio characters/gato.json`
 - `node src/node/cli.ts new scenes/x` y `... trace imagen.png --grid … --size …`
-- `node src/node/cli.ts init` (skill en la carpeta actual)
-- `npm run check` (tipos), `npm test` (16 pruebas del núcleo), `npm run build` (`dist/`), `npm run site` (`_site/`)
+- `node src/node/cli.ts init` (skill en la carpeta actual; NO correrlo en este repo: pisa el skill propio)
+- `npm run check` (tipos), `npm test` (20 pruebas: núcleo y comandos), `npm run build` (`dist/`), `npm run site` (`_site/`)

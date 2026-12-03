@@ -13,7 +13,7 @@ import type { Cast, Emit, Key, Line, Move, Part, Range as Span, Scene } from "..
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 const SCENE = document.body.dataset.scene!;
-const CAST_PATH = SCENE.replace(/[^/]+$/, "cast.json");
+const CAST_PATH = document.body.dataset.cast ?? SCENE.replace(/[^/]+$/, "cast.json");
 const KEYS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 const ACCENT = "#d28d6f";
 /** One draft per tab: two open Studios never overwrite each other. */

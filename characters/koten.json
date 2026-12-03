@@ -1,5 +1,5 @@
 {
- "about": "Koten is a little tan shiba pup, proud and a total drama queen: at the slightest fright it drops dead on its back with its legs straight up (tiesa), then cracks one eye open to see if anyone is watching (espia); it also play-bows (reverencia), sits (sentada) and goes flat to refuse to move (berrinche). Use scale 3 (2 in a landscape).",
+ "about": "Koten is a little tan shiba pup, proud and stubborn: it tilts its head at anything new (ladea), barks at it (ladra), sniffs the ground after it (olfatea) and wags when it is pleased (feliz and cola, swapped fast); it also play-bows (reverencia), sits (sentada) and goes flat to refuse to move (berrinche). Use scale 3 (2 in a landscape).",
  "palette": {
   "C": "#c99a72",
   "L": "#f1e4cc",
@@ -11,7 +11,10 @@
  "parts": [
   {
    "name": "koten",
-   "at": [0, 0],
+   "at": [
+    0,
+    0
+   ],
    "frames": {
     "idle": [
      "................",
@@ -208,35 +211,65 @@
      ".CLCCCCCCCLLELL.",
      ".CCCCCCCCCCCCCC."
     ],
-    "tiesa": [
+    "ladea": [
      "................",
      "................",
-     "................",
-     "................",
-     "................",
-     "................",
-     "..C.C..C.C......",
-     "..C.C..C.C...P..",
-     "..C.C..C.C.LLELL",
-     ".LLLLLLLLLLCCCCC",
-     ".CCCCCCCCCCCCCCC",
-     "CCCCCCCCCCCCC.CC",
-     ".CCCCCCCCCCC...C"
+     "..........C.....",
+     "..........CC...C",
+     "..........CCC.CC",
+     ".CC.......CECCCC",
+     ".CLC.....LLLCEC.",
+     "..CCCCCCCLLELL..",
+     "..CCCCCCCCLLL...",
+     "..CCCCCCCCCC....",
+     "..CCCCCCCCCC....",
+     "...CC....CC.....",
+     "...CC....CC....."
     ],
-    "espia": [
+    "ladra": [
+     "................",
+     ".........C...C..",
+     ".........CC.CC..",
+     ".........CCCCC..",
+     ".CC......CECEC..",
+     ".CLC.....LLELL..",
+     "...C.....LPPLL..",
+     "..CCCCCCCLLLL...",
+     "..CCCCCCCCLL....",
+     "..CCCCCCCCCC....",
+     "..CCCCCCCCCC....",
+     "...CC....CC.....",
+     "...CC....CC....."
+    ],
+    "olfatea": [
      "................",
      "................",
      "................",
+     ".CC.............",
+     ".CLC............",
+     "...C............",
+     "...C............",
+     "..CCCCCCCC.C...C",
+     "..CCCCCCCCCCC.CC",
+     "..CCCCCCCCCCCCCC",
+     "..CCCCCCCC.CECEC",
+     "...CC...CC.LLELL",
+     "...CC...CC..LLL."
+    ],
+    "cola": [
      "................",
      "................",
-     "................",
-     "..C.C..C.C......",
-     "..C.C..C.C...P..",
-     "..C.C..C.C.LLELL",
-     ".LLLLLLLLLLCCCEC",
-     ".CCCCCCCCCCCCCCC",
-     "CCCCCCCCCCCCC.CC",
-     ".CCCCCCCCCCC...C"
+     ".........C...C..",
+     ".........CC.CC..",
+     ".........CCCCC..",
+     ".........CCCCC..",
+     "CC.......LLELL..",
+     "CLCCCCCCCLLPL...",
+     "..CCCCCCCCLL....",
+     "..CCCCCCCCCC....",
+     "..CCCCCCCCCC....",
+     "...CC....CC.....",
+     "...CC....CC....."
     ],
     "reverencia": [
      "................",
@@ -285,9 +318,18 @@
     ]
    },
    "keys": [
-    { "t": 0, "frame": "idle" },
-    { "t": 2.4, "frame": "parpadeo" },
-    { "t": 2.56, "frame": "idle" }
+    {
+     "t": 0,
+     "frame": "idle"
+    },
+    {
+     "t": 2.4,
+     "frame": "parpadeo"
+    },
+    {
+     "t": 2.56,
+     "frame": "idle"
+    }
    ]
   }
  ]

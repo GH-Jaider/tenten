@@ -19,4 +19,8 @@ description: Make or change a Tenten animation (a looping pixel-art scene with a
 5. Finish with `node src/node/cli.ts export scenes/<name>/scene.ts -o out/<name>.gif`
    and tell the user the path. They judge the motion; you only saw stills.
 
+A character of the user's own: `node src/node/cli.ts character <name>`
+starts `characters/<name>.json`; "Making a character" in the guide says how
+to draw it, and `new scenes/<x> --with <name>` puts it in a scene.
+
 Do not commit or publish unless asked.
