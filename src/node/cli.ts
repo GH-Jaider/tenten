@@ -229,8 +229,8 @@ Tenten is installed at \`${HOME}\`. Run it as \`tenten <command>\`.
 1. Read \`${HOME}/docs/AGENT.md\`. It is the whole guide: the cast, moves,
    particles, keys, the background, and the commands. The types it names are
    in \`${HOME}/src/core/\`, the examples in \`${HOME}/scenes/\`, ready
-   characters and props in \`${HOME}/characters/\`, the style references in
-   \`${HOME}/docs/refs/\`. Read them there; do not edit them.
+   characters and props in \`${HOME}/characters/\`. Read them there; do not
+   edit them.
 2. Start with \`tenten new scenes/<name> --with <character>\` (run from this folder).
 3. Keep drawings and timing in \`cast.json\`; put only the background and
    what must be computed in \`scene.ts\`.

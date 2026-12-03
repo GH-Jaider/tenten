@@ -8,3 +8,6 @@ eval/runs/**/look.png
 eval/runs/**/judge/*.png
 dist
 _site
+
+# reference captures of Clawd: not ours to publish; they stay on the owner's disk
+docs/refs

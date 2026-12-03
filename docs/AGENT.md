@@ -5,8 +5,8 @@ over a background of living dots. You write a scene, look at it as an image,
 and fix what you see. Look often; do not reason about pixels blind.
 
 `tenten` is the command (inside the Tenten repository itself, run it as
-`node src/node/cli.ts`). Paths like `scenes/`, `characters/`, `src/core/` and
-`docs/refs/` are in Tenten's own folder: this file sits in its `docs/`.
+`node src/node/cli.ts`). Paths like `scenes/`, `characters/` and `src/core/`
+are in Tenten's own folder: this file sits in its `docs/`.
 
 ## A scene
 
@@ -403,5 +403,3 @@ looks should be enough.
 A human retouches `cast.json` in the Studio (`tenten studio
 <folder>/scene.ts`): pixels, parts, keys, moves and emitters. They cannot
 move a part to another parent in mid-loop either: hide one and show its twin. Keep drawings there so they can.
-
-References for the house style are in `docs/refs/`.

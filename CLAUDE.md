@@ -16,7 +16,9 @@ Reglas que no se discuten:
 - Sin render en terminal y sin MCP.
 - Purgar antes que añadir.
 - Un paso a la vez; cada paso termina con una imagen o GIF para el dueño.
-- El criterio de aceptación es comparar contra `docs/refs/`.
+- El criterio de aceptación es comparar contra `docs/refs/` (capturas de
+  Clawd: solo en el disco del dueño, fuera de git desde 2026-12-03 porque el
+  repo es público y no son nuestras).
 - No commitear ni publicar sin que el dueño lo pida.
 
 Estado (2026-12-02): los cinco pasos del brief están construidos.

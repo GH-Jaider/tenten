@@ -185,7 +185,7 @@ characters/   maru, koten, tenbo, piyo, moku, props (and Clawd, for reference)
 site/         the website
 scripts/      the builds: dist/ for installs, _site/ for the website
 eval/         briefs and results of the agent evaluation
-docs/         the brief, the agent guide, the reference images
+docs/         the brief, the agent guide, the README's pictures
 ```
 
 ## Known limits
